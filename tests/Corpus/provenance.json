@@ -1,0 +1,2853 @@
+{
+  "sources": {
+    "spatial-decoder": {
+      "revision": "e38aa927c9f1788ef38e3056460316c5f392a8b4",
+      "files": {
+        "tests/Functional/Postgis/Ewkb/corpus.json": "c431fdf3eb2492c5fb571c6252115e0bec6dc50924ce341e2627bcc5698b257e",
+        "tests/Functional/Postgis/Ewkb/generate.sql": "34309fedb034fd6fa74509fd82799b7735bf02e8852694c75a8ce56823456161"
+      }
+    },
+    "spatial-encoder": {
+      "revision": "0ab48d219cb453caf6c6d0acdf70a8efbb0a93f6",
+      "files": {
+        "tests/Unit/Strategy/MySQL/GeometryCoordinateOrderTest.php": "ef3d349d3c53ed7ce3731c1e29e7f3a7fd9fea9faaf8cb9a20d9cb525135e1fc",
+        "tests/Unit/Strategy/Wkt/Examples/GeometryXyTest.php": "6c0cc1ea5f6efb9f0b7394c1cac75cfbdace0ae78117bfb60600f53c78a0b9f5",
+        "tests/Unit/Strategy/Wkb/Examples/GeometryXyzTest.php": "5762be383f2b32063bf4f4ecd7744bf42823b7ad5f1b32855fb3cb2bafb61884"
+      }
+    }
+  },
+  "counts": {
+    "Wkt": 56,
+    "Ewkt": 136,
+    "Wkb": 68,
+    "Ewkb": 136,
+    "MySQL": 26
+  },
+  "excluded": [
+    {
+      "strategy": "Wkt",
+      "id": "CIRCULARSTRING-XY-0-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "CIRCULARSTRING-XY-0-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "CIRCULARSTRING-XY-4326-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "CIRCULARSTRING-XY-4326-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "CIRCULARSTRING-XYM-0-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "CIRCULARSTRING-XYM-0-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "CIRCULARSTRING-XYM-4326-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "CIRCULARSTRING-XYM-4326-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "CIRCULARSTRING-XYZ-0-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "CIRCULARSTRING-XYZ-0-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "CIRCULARSTRING-XYZ-4326-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "CIRCULARSTRING-XYZ-4326-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "CIRCULARSTRING-XYZM-0-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "CIRCULARSTRING-XYZM-0-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "CIRCULARSTRING-XYZM-4326-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "CIRCULARSTRING-XYZM-4326-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "COMPOUNDCURVE-XY-0-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "COMPOUNDCURVE-XY-0-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "COMPOUNDCURVE-XY-4326-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "COMPOUNDCURVE-XY-4326-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "COMPOUNDCURVE-XYM-0-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "COMPOUNDCURVE-XYM-0-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "COMPOUNDCURVE-XYM-4326-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "COMPOUNDCURVE-XYM-4326-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "COMPOUNDCURVE-XYZ-0-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "COMPOUNDCURVE-XYZ-0-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "COMPOUNDCURVE-XYZ-4326-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "COMPOUNDCURVE-XYZ-4326-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "COMPOUNDCURVE-XYZM-0-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "COMPOUNDCURVE-XYZM-0-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "COMPOUNDCURVE-XYZM-4326-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "COMPOUNDCURVE-XYZM-4326-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "CURVEPOLYGON-XY-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "CURVEPOLYGON-XY-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "CURVEPOLYGON-XY-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "CURVEPOLYGON-XY-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "CURVEPOLYGON-XYM-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "CURVEPOLYGON-XYM-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "CURVEPOLYGON-XYM-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "CURVEPOLYGON-XYM-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "CURVEPOLYGON-XYZ-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "CURVEPOLYGON-XYZ-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "CURVEPOLYGON-XYZ-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "CURVEPOLYGON-XYZ-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "CURVEPOLYGON-XYZM-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "CURVEPOLYGON-XYZM-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "CURVEPOLYGON-XYZM-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "CURVEPOLYGON-XYZM-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "GEOMETRYCOLLECTION-XY-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "GEOMETRYCOLLECTION-XY-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "GEOMETRYCOLLECTION-XYM-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "GEOMETRYCOLLECTION-XYM-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "GEOMETRYCOLLECTION-XYZ-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "GEOMETRYCOLLECTION-XYZ-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "GEOMETRYCOLLECTION-XYZM-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "GEOMETRYCOLLECTION-XYZM-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "LINESTRING-XY-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "LINESTRING-XY-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "LINESTRING-XYM-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "LINESTRING-XYM-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "LINESTRING-XYZ-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "LINESTRING-XYZ-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "LINESTRING-XYZM-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "LINESTRING-XYZM-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTICURVE-XY-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTICURVE-XY-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTICURVE-XY-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTICURVE-XY-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTICURVE-XYM-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTICURVE-XYM-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTICURVE-XYM-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTICURVE-XYM-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTICURVE-XYZ-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTICURVE-XYZ-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTICURVE-XYZ-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTICURVE-XYZ-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTICURVE-XYZM-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTICURVE-XYZM-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTICURVE-XYZM-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTICURVE-XYZM-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTILINESTRING-XY-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTILINESTRING-XY-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTILINESTRING-XYM-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTILINESTRING-XYM-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTILINESTRING-XYZ-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTILINESTRING-XYZ-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTILINESTRING-XYZM-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTILINESTRING-XYZM-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTIPOINT-XY-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTIPOINT-XY-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTIPOINT-XYM-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTIPOINT-XYM-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTIPOINT-XYZ-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTIPOINT-XYZ-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTIPOINT-XYZM-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTIPOINT-XYZM-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTIPOLYGON-XY-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTIPOLYGON-XY-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTIPOLYGON-XYM-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTIPOLYGON-XYM-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTIPOLYGON-XYZ-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTIPOLYGON-XYZ-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTIPOLYGON-XYZM-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTIPOLYGON-XYZM-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTISURFACE-XY-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTISURFACE-XY-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTISURFACE-XY-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTISURFACE-XY-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTISURFACE-XYM-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTISURFACE-XYM-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTISURFACE-XYM-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTISURFACE-XYM-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTISURFACE-XYZ-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTISURFACE-XYZ-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTISURFACE-XYZ-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTISURFACE-XYZ-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTISURFACE-XYZM-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTISURFACE-XYZM-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTISURFACE-XYZM-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "MULTISURFACE-XYZM-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "POINT-XY-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "POINT-XY-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "POINT-XYM-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "POINT-XYM-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "POINT-XYZ-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "POINT-XYZ-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "POINT-XYZM-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "POINT-XYZM-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "POLYGON-XY-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "POLYGON-XY-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "POLYGON-XYM-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "POLYGON-XYM-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "POLYGON-XYZ-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "POLYGON-XYZ-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "POLYGON-XYZM-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "POLYGON-XYZM-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "POLYHEDRALSURFACE-XY-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "POLYHEDRALSURFACE-XY-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "POLYHEDRALSURFACE-XY-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "POLYHEDRALSURFACE-XY-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "POLYHEDRALSURFACE-XYM-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "POLYHEDRALSURFACE-XYM-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "POLYHEDRALSURFACE-XYM-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "POLYHEDRALSURFACE-XYM-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "POLYHEDRALSURFACE-XYZ-0-populated",
+      "reason": "WKT decoder supports these only through EWKT"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "POLYHEDRALSURFACE-XYZ-0-empty",
+      "reason": "WKT decoder supports these only through EWKT"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "POLYHEDRALSURFACE-XYZ-4326-populated",
+      "reason": "WKT decoder supports these only through EWKT"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "POLYHEDRALSURFACE-XYZ-4326-empty",
+      "reason": "WKT decoder supports these only through EWKT"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "POLYHEDRALSURFACE-XYZM-0-populated",
+      "reason": "WKT decoder supports these only through EWKT"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "POLYHEDRALSURFACE-XYZM-0-empty",
+      "reason": "WKT decoder supports these only through EWKT"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "POLYHEDRALSURFACE-XYZM-4326-populated",
+      "reason": "WKT decoder supports these only through EWKT"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "POLYHEDRALSURFACE-XYZM-4326-empty",
+      "reason": "WKT decoder supports these only through EWKT"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "TIN-XY-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "TIN-XY-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "TIN-XY-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "TIN-XY-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "TIN-XYM-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "TIN-XYM-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "TIN-XYM-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "TIN-XYM-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "TIN-XYZ-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "TIN-XYZ-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "TIN-XYZ-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "TIN-XYZ-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "TIN-XYZM-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "TIN-XYZM-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "TIN-XYZM-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "TIN-XYZM-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "TRIANGLE-XY-0-populated",
+      "reason": "WKT decoder supports these only through EWKT"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "TRIANGLE-XY-0-empty",
+      "reason": "WKT decoder supports these only through EWKT"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "TRIANGLE-XY-4326-populated",
+      "reason": "WKT decoder supports these only through EWKT"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "TRIANGLE-XY-4326-empty",
+      "reason": "WKT decoder supports these only through EWKT"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "TRIANGLE-XYM-0-populated",
+      "reason": "WKT decoder supports these only through EWKT"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "TRIANGLE-XYM-0-empty",
+      "reason": "WKT decoder supports these only through EWKT"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "TRIANGLE-XYM-4326-populated",
+      "reason": "WKT decoder supports these only through EWKT"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "TRIANGLE-XYM-4326-empty",
+      "reason": "WKT decoder supports these only through EWKT"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "TRIANGLE-XYZ-0-populated",
+      "reason": "WKT decoder supports these only through EWKT"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "TRIANGLE-XYZ-0-empty",
+      "reason": "WKT decoder supports these only through EWKT"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "TRIANGLE-XYZ-4326-populated",
+      "reason": "WKT decoder supports these only through EWKT"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "TRIANGLE-XYZ-4326-empty",
+      "reason": "WKT decoder supports these only through EWKT"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "TRIANGLE-XYZM-0-populated",
+      "reason": "WKT decoder supports these only through EWKT"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "TRIANGLE-XYZM-0-empty",
+      "reason": "WKT decoder supports these only through EWKT"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "TRIANGLE-XYZM-4326-populated",
+      "reason": "WKT decoder supports these only through EWKT"
+    },
+    {
+      "strategy": "Wkt",
+      "id": "TRIANGLE-XYZM-4326-empty",
+      "reason": "WKT decoder supports these only through EWKT"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "CIRCULARSTRING-XY-0-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "CIRCULARSTRING-XY-0-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "CIRCULARSTRING-XY-4326-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "CIRCULARSTRING-XY-4326-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "CIRCULARSTRING-XYM-0-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "CIRCULARSTRING-XYM-0-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "CIRCULARSTRING-XYM-4326-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "CIRCULARSTRING-XYM-4326-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "CIRCULARSTRING-XYZ-0-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "CIRCULARSTRING-XYZ-0-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "CIRCULARSTRING-XYZ-4326-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "CIRCULARSTRING-XYZ-4326-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "CIRCULARSTRING-XYZM-0-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "CIRCULARSTRING-XYZM-0-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "CIRCULARSTRING-XYZM-4326-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "CIRCULARSTRING-XYZM-4326-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "COMPOUNDCURVE-XY-0-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "COMPOUNDCURVE-XY-0-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "COMPOUNDCURVE-XY-4326-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "COMPOUNDCURVE-XY-4326-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "COMPOUNDCURVE-XYM-0-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "COMPOUNDCURVE-XYM-0-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "COMPOUNDCURVE-XYM-4326-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "COMPOUNDCURVE-XYM-4326-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "COMPOUNDCURVE-XYZ-0-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "COMPOUNDCURVE-XYZ-0-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "COMPOUNDCURVE-XYZ-4326-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "COMPOUNDCURVE-XYZ-4326-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "COMPOUNDCURVE-XYZM-0-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "COMPOUNDCURVE-XYZM-0-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "COMPOUNDCURVE-XYZM-4326-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "COMPOUNDCURVE-XYZM-4326-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "CURVEPOLYGON-XY-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "CURVEPOLYGON-XY-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "CURVEPOLYGON-XY-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "CURVEPOLYGON-XY-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "CURVEPOLYGON-XYM-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "CURVEPOLYGON-XYM-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "CURVEPOLYGON-XYM-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "CURVEPOLYGON-XYM-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "CURVEPOLYGON-XYZ-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "CURVEPOLYGON-XYZ-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "CURVEPOLYGON-XYZ-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "CURVEPOLYGON-XYZ-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "CURVEPOLYGON-XYZM-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "CURVEPOLYGON-XYZM-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "CURVEPOLYGON-XYZM-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "CURVEPOLYGON-XYZM-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "MULTICURVE-XY-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "MULTICURVE-XY-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "MULTICURVE-XY-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "MULTICURVE-XY-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "MULTICURVE-XYM-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "MULTICURVE-XYM-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "MULTICURVE-XYM-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "MULTICURVE-XYM-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "MULTICURVE-XYZ-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "MULTICURVE-XYZ-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "MULTICURVE-XYZ-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "MULTICURVE-XYZ-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "MULTICURVE-XYZM-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "MULTICURVE-XYZM-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "MULTICURVE-XYZM-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "MULTICURVE-XYZM-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "MULTISURFACE-XY-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "MULTISURFACE-XY-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "MULTISURFACE-XY-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "MULTISURFACE-XY-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "MULTISURFACE-XYM-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "MULTISURFACE-XYM-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "MULTISURFACE-XYM-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "MULTISURFACE-XYM-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "MULTISURFACE-XYZ-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "MULTISURFACE-XYZ-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "MULTISURFACE-XYZ-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "MULTISURFACE-XYZ-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "MULTISURFACE-XYZM-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "MULTISURFACE-XYZM-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "MULTISURFACE-XYZM-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "MULTISURFACE-XYZM-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "POLYHEDRALSURFACE-XY-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "POLYHEDRALSURFACE-XY-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "POLYHEDRALSURFACE-XY-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "POLYHEDRALSURFACE-XY-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "POLYHEDRALSURFACE-XYM-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "POLYHEDRALSURFACE-XYM-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "POLYHEDRALSURFACE-XYM-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "POLYHEDRALSURFACE-XYM-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "TIN-XY-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "TIN-XY-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "TIN-XY-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "TIN-XY-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "TIN-XYM-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "TIN-XYM-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "TIN-XYM-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "TIN-XYM-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "TIN-XYZ-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "TIN-XYZ-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "TIN-XYZ-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "TIN-XYZ-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "TIN-XYZM-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "TIN-XYZM-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "TIN-XYZM-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkt",
+      "id": "TIN-XYZM-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "CIRCULARSTRING-XY-0-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "CIRCULARSTRING-XY-0-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "CIRCULARSTRING-XY-4326-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "CIRCULARSTRING-XY-4326-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "CIRCULARSTRING-XYM-0-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "CIRCULARSTRING-XYM-0-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "CIRCULARSTRING-XYM-4326-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "CIRCULARSTRING-XYM-4326-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "CIRCULARSTRING-XYZ-0-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "CIRCULARSTRING-XYZ-0-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "CIRCULARSTRING-XYZ-4326-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "CIRCULARSTRING-XYZ-4326-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "CIRCULARSTRING-XYZM-0-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "CIRCULARSTRING-XYZM-0-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "CIRCULARSTRING-XYZM-4326-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "CIRCULARSTRING-XYZM-4326-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "COMPOUNDCURVE-XY-0-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "COMPOUNDCURVE-XY-0-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "COMPOUNDCURVE-XY-4326-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "COMPOUNDCURVE-XY-4326-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "COMPOUNDCURVE-XYM-0-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "COMPOUNDCURVE-XYM-0-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "COMPOUNDCURVE-XYM-4326-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "COMPOUNDCURVE-XYM-4326-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "COMPOUNDCURVE-XYZ-0-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "COMPOUNDCURVE-XYZ-0-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "COMPOUNDCURVE-XYZ-4326-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "COMPOUNDCURVE-XYZ-4326-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "COMPOUNDCURVE-XYZM-0-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "COMPOUNDCURVE-XYZM-0-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "COMPOUNDCURVE-XYZM-4326-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "COMPOUNDCURVE-XYZM-4326-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "CURVEPOLYGON-XY-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "CURVEPOLYGON-XY-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "CURVEPOLYGON-XY-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "CURVEPOLYGON-XY-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "CURVEPOLYGON-XYM-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "CURVEPOLYGON-XYM-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "CURVEPOLYGON-XYM-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "CURVEPOLYGON-XYM-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "CURVEPOLYGON-XYZ-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "CURVEPOLYGON-XYZ-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "CURVEPOLYGON-XYZ-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "CURVEPOLYGON-XYZ-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "CURVEPOLYGON-XYZM-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "CURVEPOLYGON-XYZM-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "CURVEPOLYGON-XYZM-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "CURVEPOLYGON-XYZM-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "GEOMETRYCOLLECTION-XY-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "GEOMETRYCOLLECTION-XY-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "GEOMETRYCOLLECTION-XYM-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "GEOMETRYCOLLECTION-XYM-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "GEOMETRYCOLLECTION-XYZ-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "GEOMETRYCOLLECTION-XYZ-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "GEOMETRYCOLLECTION-XYZM-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "GEOMETRYCOLLECTION-XYZM-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "LINESTRING-XY-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "LINESTRING-XY-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "LINESTRING-XYM-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "LINESTRING-XYM-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "LINESTRING-XYZ-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "LINESTRING-XYZ-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "LINESTRING-XYZM-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "LINESTRING-XYZM-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTICURVE-XY-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTICURVE-XY-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTICURVE-XY-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTICURVE-XY-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTICURVE-XYM-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTICURVE-XYM-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTICURVE-XYM-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTICURVE-XYM-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTICURVE-XYZ-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTICURVE-XYZ-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTICURVE-XYZ-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTICURVE-XYZ-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTICURVE-XYZM-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTICURVE-XYZM-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTICURVE-XYZM-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTICURVE-XYZM-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTILINESTRING-XY-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTILINESTRING-XY-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTILINESTRING-XYM-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTILINESTRING-XYM-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTILINESTRING-XYZ-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTILINESTRING-XYZ-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTILINESTRING-XYZM-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTILINESTRING-XYZM-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTIPOINT-XY-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTIPOINT-XY-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTIPOINT-XYM-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTIPOINT-XYM-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTIPOINT-XYZ-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTIPOINT-XYZ-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTIPOINT-XYZM-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTIPOINT-XYZM-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTIPOLYGON-XY-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTIPOLYGON-XY-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTIPOLYGON-XYM-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTIPOLYGON-XYM-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTIPOLYGON-XYZ-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTIPOLYGON-XYZ-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTIPOLYGON-XYZM-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTIPOLYGON-XYZM-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTISURFACE-XY-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTISURFACE-XY-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTISURFACE-XY-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTISURFACE-XY-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTISURFACE-XYM-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTISURFACE-XYM-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTISURFACE-XYM-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTISURFACE-XYM-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTISURFACE-XYZ-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTISURFACE-XYZ-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTISURFACE-XYZ-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTISURFACE-XYZ-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTISURFACE-XYZM-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTISURFACE-XYZM-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTISURFACE-XYZM-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "MULTISURFACE-XYZM-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "POINT-XY-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "POINT-XY-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "POINT-XYM-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "POINT-XYM-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "POINT-XYZ-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "POINT-XYZ-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "POINT-XYZM-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "POINT-XYZM-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "POLYGON-XY-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "POLYGON-XY-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "POLYGON-XYM-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "POLYGON-XYM-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "POLYGON-XYZ-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "POLYGON-XYZ-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "POLYGON-XYZM-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "POLYGON-XYZM-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "POLYHEDRALSURFACE-XY-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "POLYHEDRALSURFACE-XY-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "POLYHEDRALSURFACE-XY-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "POLYHEDRALSURFACE-XY-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "POLYHEDRALSURFACE-XYM-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "POLYHEDRALSURFACE-XYM-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "POLYHEDRALSURFACE-XYM-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "POLYHEDRALSURFACE-XYM-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "POLYHEDRALSURFACE-XYZ-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "POLYHEDRALSURFACE-XYZ-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "POLYHEDRALSURFACE-XYZM-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "POLYHEDRALSURFACE-XYZM-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "TIN-XY-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "TIN-XY-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "TIN-XY-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "TIN-XY-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "TIN-XYM-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "TIN-XYM-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "TIN-XYM-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "TIN-XYM-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "TIN-XYZ-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "TIN-XYZ-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "TIN-XYZ-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "TIN-XYZ-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "TIN-XYZM-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "TIN-XYZM-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "TIN-XYZM-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "TIN-XYZM-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "TRIANGLE-XY-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "TRIANGLE-XY-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "TRIANGLE-XYM-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "TRIANGLE-XYM-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "TRIANGLE-XYZ-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "TRIANGLE-XYZ-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "TRIANGLE-XYZM-4326-populated",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Wkb",
+      "id": "TRIANGLE-XYZM-4326-empty",
+      "reason": "Format does not carry SRID; identical SRID-free case already inventoried"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "CIRCULARSTRING-XY-0-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "CIRCULARSTRING-XY-0-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "CIRCULARSTRING-XY-4326-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "CIRCULARSTRING-XY-4326-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "CIRCULARSTRING-XYM-0-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "CIRCULARSTRING-XYM-0-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "CIRCULARSTRING-XYM-4326-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "CIRCULARSTRING-XYM-4326-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "CIRCULARSTRING-XYZ-0-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "CIRCULARSTRING-XYZ-0-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "CIRCULARSTRING-XYZ-4326-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "CIRCULARSTRING-XYZ-4326-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "CIRCULARSTRING-XYZM-0-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "CIRCULARSTRING-XYZM-0-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "CIRCULARSTRING-XYZM-4326-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "CIRCULARSTRING-XYZM-4326-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "COMPOUNDCURVE-XY-0-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "COMPOUNDCURVE-XY-0-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "COMPOUNDCURVE-XY-4326-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "COMPOUNDCURVE-XY-4326-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "COMPOUNDCURVE-XYM-0-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "COMPOUNDCURVE-XYM-0-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "COMPOUNDCURVE-XYM-4326-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "COMPOUNDCURVE-XYM-4326-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "COMPOUNDCURVE-XYZ-0-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "COMPOUNDCURVE-XYZ-0-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "COMPOUNDCURVE-XYZ-4326-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "COMPOUNDCURVE-XYZ-4326-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "COMPOUNDCURVE-XYZM-0-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "COMPOUNDCURVE-XYZM-0-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "COMPOUNDCURVE-XYZM-4326-populated",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "COMPOUNDCURVE-XYZM-4326-empty",
+      "reason": "Not supported by the locked encoder revision"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "CURVEPOLYGON-XY-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "CURVEPOLYGON-XY-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "CURVEPOLYGON-XY-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "CURVEPOLYGON-XY-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "CURVEPOLYGON-XYM-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "CURVEPOLYGON-XYM-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "CURVEPOLYGON-XYM-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "CURVEPOLYGON-XYM-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "CURVEPOLYGON-XYZ-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "CURVEPOLYGON-XYZ-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "CURVEPOLYGON-XYZ-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "CURVEPOLYGON-XYZ-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "CURVEPOLYGON-XYZM-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "CURVEPOLYGON-XYZM-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "CURVEPOLYGON-XYZM-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "CURVEPOLYGON-XYZM-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "MULTICURVE-XY-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "MULTICURVE-XY-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "MULTICURVE-XY-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "MULTICURVE-XY-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "MULTICURVE-XYM-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "MULTICURVE-XYM-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "MULTICURVE-XYM-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "MULTICURVE-XYM-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "MULTICURVE-XYZ-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "MULTICURVE-XYZ-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "MULTICURVE-XYZ-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "MULTICURVE-XYZ-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "MULTICURVE-XYZM-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "MULTICURVE-XYZM-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "MULTICURVE-XYZM-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "MULTICURVE-XYZM-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "MULTISURFACE-XY-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "MULTISURFACE-XY-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "MULTISURFACE-XY-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "MULTISURFACE-XY-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "MULTISURFACE-XYM-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "MULTISURFACE-XYM-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "MULTISURFACE-XYM-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "MULTISURFACE-XYM-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "MULTISURFACE-XYZ-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "MULTISURFACE-XYZ-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "MULTISURFACE-XYZ-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "MULTISURFACE-XYZ-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "MULTISURFACE-XYZM-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "MULTISURFACE-XYZM-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "MULTISURFACE-XYZM-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "MULTISURFACE-XYZM-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "POLYHEDRALSURFACE-XY-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "POLYHEDRALSURFACE-XY-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "POLYHEDRALSURFACE-XY-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "POLYHEDRALSURFACE-XY-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "POLYHEDRALSURFACE-XYM-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "POLYHEDRALSURFACE-XYM-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "POLYHEDRALSURFACE-XYM-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "POLYHEDRALSURFACE-XYM-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "TIN-XY-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "TIN-XY-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "TIN-XY-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "TIN-XY-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "TIN-XYM-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "TIN-XYM-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "TIN-XYM-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "TIN-XYM-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "TIN-XYZ-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "TIN-XYZ-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "TIN-XYZ-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "TIN-XYZ-4326-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "TIN-XYZM-0-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "TIN-XYZM-0-empty",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "TIN-XYZM-4326-populated",
+      "reason": "Outside decoder model subset"
+    },
+    {
+      "strategy": "Ewkb",
+      "id": "TIN-XYZM-4326-empty",
+      "reason": "Outside decoder model subset"
+    }
+  ],
+  "vendor_versions": {
+    "postgis_version": "3.5.7",
+    "postgresql_version": "16.15",
+    "postgis_full_version": "POSTGIS=\"3.5.7 0\" [EXTENSION] PGSQL=\"160\" GEOS=\"3.14.1-CAPI-1.20.5\" PROJ=\"9.8.1 NETWORK_ENABLED=OFF URL_ENDPOINT=https://cdn.proj.org USER_WRITABLE_DIRECTORY=/var/lib/postgresql/.local/share/proj DATABASE_PATH=/usr/share/proj/proj.db\" (compiled against PROJ 9.8.1) LIBXML=\"2.13.9\" LIBJSON=\"0.18\" LIBPROTOBUF=\"1.5.2\" WAGYU=\"0.5.0 (Internal)\" TOPOLOGY"
+  }
+}

@@ -1,0 +1,5350 @@
+[
+  {
+    "id": "GEOMETRYCOLLECTION-XY-0-populated",
+    "data": "0107000000030000000101000000000000000000f87f000000000000f87f0102000000030000000000000000000000000000000000000000000000000010400000000000000000000000000000000000000000000010400107000000020000000101000000000000000000104000000000000010400103000000010000000400000000000000000000000000000000000000000000000000104000000000000000000000000000000000000000000000104000000000000000000000000000000000",
+    "graph": {
+      "srid": 0,
+      "type": "GEOMETRYCOLLECTION",
+      "children": [
+        {
+          "srid": 0,
+          "type": "POINT",
+          "dimension": "XY",
+          "coordinates": []
+        },
+        {
+          "srid": 0,
+          "type": "LINESTRING",
+          "children": [
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                0,
+                0
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                4,
+                0
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                0,
+                4
+              ]
+            }
+          ],
+          "dimension": "XY"
+        },
+        {
+          "srid": 0,
+          "type": "GEOMETRYCOLLECTION",
+          "children": [
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                4,
+                4
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POLYGON",
+              "children": [
+                {
+                  "srid": 0,
+                  "type": "LINESTRING",
+                  "children": [
+                    {
+                      "srid": 0,
+                      "type": "POINT",
+                      "dimension": "XY",
+                      "coordinates": [
+                        0,
+                        0
+                      ]
+                    },
+                    {
+                      "srid": 0,
+                      "type": "POINT",
+                      "dimension": "XY",
+                      "coordinates": [
+                        4,
+                        0
+                      ]
+                    },
+                    {
+                      "srid": 0,
+                      "type": "POINT",
+                      "dimension": "XY",
+                      "coordinates": [
+                        0,
+                        4
+                      ]
+                    },
+                    {
+                      "srid": 0,
+                      "type": "POINT",
+                      "dimension": "XY",
+                      "coordinates": [
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "dimension": "XY"
+                }
+              ],
+              "dimension": "XY"
+            }
+          ],
+          "dimension": "XY"
+        }
+      ],
+      "dimension": "XY"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#GEOMETRYCOLLECTION-XY-0-populated"
+  },
+  {
+    "id": "GEOMETRYCOLLECTION-XY-0-empty",
+    "data": "010700000000000000",
+    "graph": {
+      "srid": 0,
+      "type": "GEOMETRYCOLLECTION",
+      "children": [],
+      "dimension": "XY"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#GEOMETRYCOLLECTION-XY-0-empty"
+  },
+  {
+    "id": "GEOMETRYCOLLECTION-XY-4326-populated",
+    "data": "0107000020e6100000030000000101000000000000000000f87f000000000000f87f0102000000030000000000000000000000000000000000000000000000000010400000000000000000000000000000000000000000000010400107000000020000000101000000000000000000104000000000000010400103000000010000000400000000000000000000000000000000000000000000000000104000000000000000000000000000000000000000000000104000000000000000000000000000000000",
+    "graph": {
+      "srid": 4326,
+      "type": "GEOMETRYCOLLECTION",
+      "children": [
+        {
+          "srid": 4326,
+          "type": "POINT",
+          "dimension": "XY",
+          "coordinates": []
+        },
+        {
+          "srid": 4326,
+          "type": "LINESTRING",
+          "children": [
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                0,
+                0
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                4,
+                0
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                0,
+                4
+              ]
+            }
+          ],
+          "dimension": "XY"
+        },
+        {
+          "srid": 4326,
+          "type": "GEOMETRYCOLLECTION",
+          "children": [
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                4,
+                4
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POLYGON",
+              "children": [
+                {
+                  "srid": 4326,
+                  "type": "LINESTRING",
+                  "children": [
+                    {
+                      "srid": 4326,
+                      "type": "POINT",
+                      "dimension": "XY",
+                      "coordinates": [
+                        0,
+                        0
+                      ]
+                    },
+                    {
+                      "srid": 4326,
+                      "type": "POINT",
+                      "dimension": "XY",
+                      "coordinates": [
+                        4,
+                        0
+                      ]
+                    },
+                    {
+                      "srid": 4326,
+                      "type": "POINT",
+                      "dimension": "XY",
+                      "coordinates": [
+                        0,
+                        4
+                      ]
+                    },
+                    {
+                      "srid": 4326,
+                      "type": "POINT",
+                      "dimension": "XY",
+                      "coordinates": [
+                        0,
+                        0
+                      ]
+                    }
+                  ],
+                  "dimension": "XY"
+                }
+              ],
+              "dimension": "XY"
+            }
+          ],
+          "dimension": "XY"
+        }
+      ],
+      "dimension": "XY"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#GEOMETRYCOLLECTION-XY-4326-populated"
+  },
+  {
+    "id": "GEOMETRYCOLLECTION-XY-4326-empty",
+    "data": "0107000020e610000000000000",
+    "graph": {
+      "srid": 4326,
+      "type": "GEOMETRYCOLLECTION",
+      "children": [],
+      "dimension": "XY"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#GEOMETRYCOLLECTION-XY-4326-empty"
+  },
+  {
+    "id": "GEOMETRYCOLLECTION-XYM-0-populated",
+    "data": "0107000040030000000101000040000000000000f87f000000000000f87f000000000000f87f010200004003000000000000000000000000000000000000000000000000001dc0000000000000104000000000000000000000000000001dc0000000000000000000000000000010400000000000001dc00107000040020000000101000040000000000000104000000000000010400000000000001dc001030000400100000004000000000000000000000000000000000000000000000000001dc0000000000000104000000000000000000000000000001dc0000000000000000000000000000010400000000000001dc0000000000000000000000000000000000000000000001dc0",
+    "graph": {
+      "srid": 0,
+      "type": "GEOMETRYCOLLECTION",
+      "children": [
+        {
+          "srid": 0,
+          "type": "POINT",
+          "dimension": "XYM",
+          "coordinates": []
+        },
+        {
+          "srid": 0,
+          "type": "LINESTRING",
+          "children": [
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYM",
+              "coordinates": [
+                0,
+                0,
+                -7.25
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYM",
+              "coordinates": [
+                4,
+                0,
+                -7.25
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYM",
+              "coordinates": [
+                0,
+                4,
+                -7.25
+              ]
+            }
+          ],
+          "dimension": "XYM"
+        },
+        {
+          "srid": 0,
+          "type": "GEOMETRYCOLLECTION",
+          "children": [
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYM",
+              "coordinates": [
+                4,
+                4,
+                -7.25
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POLYGON",
+              "children": [
+                {
+                  "srid": 0,
+                  "type": "LINESTRING",
+                  "children": [
+                    {
+                      "srid": 0,
+                      "type": "POINT",
+                      "dimension": "XYM",
+                      "coordinates": [
+                        0,
+                        0,
+                        -7.25
+                      ]
+                    },
+                    {
+                      "srid": 0,
+                      "type": "POINT",
+                      "dimension": "XYM",
+                      "coordinates": [
+                        4,
+                        0,
+                        -7.25
+                      ]
+                    },
+                    {
+                      "srid": 0,
+                      "type": "POINT",
+                      "dimension": "XYM",
+                      "coordinates": [
+                        0,
+                        4,
+                        -7.25
+                      ]
+                    },
+                    {
+                      "srid": 0,
+                      "type": "POINT",
+                      "dimension": "XYM",
+                      "coordinates": [
+                        0,
+                        0,
+                        -7.25
+                      ]
+                    }
+                  ],
+                  "dimension": "XYM"
+                }
+              ],
+              "dimension": "XYM"
+            }
+          ],
+          "dimension": "XYM"
+        }
+      ],
+      "dimension": "XYM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#GEOMETRYCOLLECTION-XYM-0-populated"
+  },
+  {
+    "id": "GEOMETRYCOLLECTION-XYM-0-empty",
+    "data": "010700004000000000",
+    "graph": {
+      "srid": 0,
+      "type": "GEOMETRYCOLLECTION",
+      "children": [],
+      "dimension": "XYM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#GEOMETRYCOLLECTION-XYM-0-empty"
+  },
+  {
+    "id": "GEOMETRYCOLLECTION-XYM-4326-populated",
+    "data": "0107000060e6100000030000000101000040000000000000f87f000000000000f87f000000000000f87f010200004003000000000000000000000000000000000000000000000000001dc0000000000000104000000000000000000000000000001dc0000000000000000000000000000010400000000000001dc00107000040020000000101000040000000000000104000000000000010400000000000001dc001030000400100000004000000000000000000000000000000000000000000000000001dc0000000000000104000000000000000000000000000001dc0000000000000000000000000000010400000000000001dc0000000000000000000000000000000000000000000001dc0",
+    "graph": {
+      "srid": 4326,
+      "type": "GEOMETRYCOLLECTION",
+      "children": [
+        {
+          "srid": 4326,
+          "type": "POINT",
+          "dimension": "XYM",
+          "coordinates": []
+        },
+        {
+          "srid": 4326,
+          "type": "LINESTRING",
+          "children": [
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYM",
+              "coordinates": [
+                0,
+                0,
+                -7.25
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYM",
+              "coordinates": [
+                4,
+                0,
+                -7.25
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYM",
+              "coordinates": [
+                0,
+                4,
+                -7.25
+              ]
+            }
+          ],
+          "dimension": "XYM"
+        },
+        {
+          "srid": 4326,
+          "type": "GEOMETRYCOLLECTION",
+          "children": [
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYM",
+              "coordinates": [
+                4,
+                4,
+                -7.25
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POLYGON",
+              "children": [
+                {
+                  "srid": 4326,
+                  "type": "LINESTRING",
+                  "children": [
+                    {
+                      "srid": 4326,
+                      "type": "POINT",
+                      "dimension": "XYM",
+                      "coordinates": [
+                        0,
+                        0,
+                        -7.25
+                      ]
+                    },
+                    {
+                      "srid": 4326,
+                      "type": "POINT",
+                      "dimension": "XYM",
+                      "coordinates": [
+                        4,
+                        0,
+                        -7.25
+                      ]
+                    },
+                    {
+                      "srid": 4326,
+                      "type": "POINT",
+                      "dimension": "XYM",
+                      "coordinates": [
+                        0,
+                        4,
+                        -7.25
+                      ]
+                    },
+                    {
+                      "srid": 4326,
+                      "type": "POINT",
+                      "dimension": "XYM",
+                      "coordinates": [
+                        0,
+                        0,
+                        -7.25
+                      ]
+                    }
+                  ],
+                  "dimension": "XYM"
+                }
+              ],
+              "dimension": "XYM"
+            }
+          ],
+          "dimension": "XYM"
+        }
+      ],
+      "dimension": "XYM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#GEOMETRYCOLLECTION-XYM-4326-populated"
+  },
+  {
+    "id": "GEOMETRYCOLLECTION-XYM-4326-empty",
+    "data": "0107000060e610000000000000",
+    "graph": {
+      "srid": 4326,
+      "type": "GEOMETRYCOLLECTION",
+      "children": [],
+      "dimension": "XYM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#GEOMETRYCOLLECTION-XYM-4326-empty"
+  },
+  {
+    "id": "GEOMETRYCOLLECTION-XYZ-0-populated",
+    "data": "0107000080030000000101000080000000000000f87f000000000000f87f000000000000f87f010200008003000000000000000000000000000000000000000000000000002940000000000000104000000000000000000000000000002940000000000000000000000000000010400000000000002940010700008002000000010100008000000000000010400000000000001040000000000000294001030000800100000004000000000000000000000000000000000000000000000000002940000000000000104000000000000000000000000000002940000000000000000000000000000010400000000000002940000000000000000000000000000000000000000000002940",
+    "graph": {
+      "srid": 0,
+      "type": "GEOMETRYCOLLECTION",
+      "children": [
+        {
+          "srid": 0,
+          "type": "POINT",
+          "dimension": "XYZ",
+          "coordinates": []
+        },
+        {
+          "srid": 0,
+          "type": "LINESTRING",
+          "children": [
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYZ",
+              "coordinates": [
+                0,
+                0,
+                12.5
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYZ",
+              "coordinates": [
+                4,
+                0,
+                12.5
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYZ",
+              "coordinates": [
+                0,
+                4,
+                12.5
+              ]
+            }
+          ],
+          "dimension": "XYZ"
+        },
+        {
+          "srid": 0,
+          "type": "GEOMETRYCOLLECTION",
+          "children": [
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYZ",
+              "coordinates": [
+                4,
+                4,
+                12.5
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POLYGON",
+              "children": [
+                {
+                  "srid": 0,
+                  "type": "LINESTRING",
+                  "children": [
+                    {
+                      "srid": 0,
+                      "type": "POINT",
+                      "dimension": "XYZ",
+                      "coordinates": [
+                        0,
+                        0,
+                        12.5
+                      ]
+                    },
+                    {
+                      "srid": 0,
+                      "type": "POINT",
+                      "dimension": "XYZ",
+                      "coordinates": [
+                        4,
+                        0,
+                        12.5
+                      ]
+                    },
+                    {
+                      "srid": 0,
+                      "type": "POINT",
+                      "dimension": "XYZ",
+                      "coordinates": [
+                        0,
+                        4,
+                        12.5
+                      ]
+                    },
+                    {
+                      "srid": 0,
+                      "type": "POINT",
+                      "dimension": "XYZ",
+                      "coordinates": [
+                        0,
+                        0,
+                        12.5
+                      ]
+                    }
+                  ],
+                  "dimension": "XYZ"
+                }
+              ],
+              "dimension": "XYZ"
+            }
+          ],
+          "dimension": "XYZ"
+        }
+      ],
+      "dimension": "XYZ"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#GEOMETRYCOLLECTION-XYZ-0-populated"
+  },
+  {
+    "id": "GEOMETRYCOLLECTION-XYZ-0-empty",
+    "data": "010700008000000000",
+    "graph": {
+      "srid": 0,
+      "type": "GEOMETRYCOLLECTION",
+      "children": [],
+      "dimension": "XYZ"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#GEOMETRYCOLLECTION-XYZ-0-empty"
+  },
+  {
+    "id": "GEOMETRYCOLLECTION-XYZ-4326-populated",
+    "data": "01070000a0e6100000030000000101000080000000000000f87f000000000000f87f000000000000f87f010200008003000000000000000000000000000000000000000000000000002940000000000000104000000000000000000000000000002940000000000000000000000000000010400000000000002940010700008002000000010100008000000000000010400000000000001040000000000000294001030000800100000004000000000000000000000000000000000000000000000000002940000000000000104000000000000000000000000000002940000000000000000000000000000010400000000000002940000000000000000000000000000000000000000000002940",
+    "graph": {
+      "srid": 4326,
+      "type": "GEOMETRYCOLLECTION",
+      "children": [
+        {
+          "srid": 4326,
+          "type": "POINT",
+          "dimension": "XYZ",
+          "coordinates": []
+        },
+        {
+          "srid": 4326,
+          "type": "LINESTRING",
+          "children": [
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYZ",
+              "coordinates": [
+                0,
+                0,
+                12.5
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYZ",
+              "coordinates": [
+                4,
+                0,
+                12.5
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYZ",
+              "coordinates": [
+                0,
+                4,
+                12.5
+              ]
+            }
+          ],
+          "dimension": "XYZ"
+        },
+        {
+          "srid": 4326,
+          "type": "GEOMETRYCOLLECTION",
+          "children": [
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYZ",
+              "coordinates": [
+                4,
+                4,
+                12.5
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POLYGON",
+              "children": [
+                {
+                  "srid": 4326,
+                  "type": "LINESTRING",
+                  "children": [
+                    {
+                      "srid": 4326,
+                      "type": "POINT",
+                      "dimension": "XYZ",
+                      "coordinates": [
+                        0,
+                        0,
+                        12.5
+                      ]
+                    },
+                    {
+                      "srid": 4326,
+                      "type": "POINT",
+                      "dimension": "XYZ",
+                      "coordinates": [
+                        4,
+                        0,
+                        12.5
+                      ]
+                    },
+                    {
+                      "srid": 4326,
+                      "type": "POINT",
+                      "dimension": "XYZ",
+                      "coordinates": [
+                        0,
+                        4,
+                        12.5
+                      ]
+                    },
+                    {
+                      "srid": 4326,
+                      "type": "POINT",
+                      "dimension": "XYZ",
+                      "coordinates": [
+                        0,
+                        0,
+                        12.5
+                      ]
+                    }
+                  ],
+                  "dimension": "XYZ"
+                }
+              ],
+              "dimension": "XYZ"
+            }
+          ],
+          "dimension": "XYZ"
+        }
+      ],
+      "dimension": "XYZ"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#GEOMETRYCOLLECTION-XYZ-4326-populated"
+  },
+  {
+    "id": "GEOMETRYCOLLECTION-XYZ-4326-empty",
+    "data": "01070000a0e610000000000000",
+    "graph": {
+      "srid": 4326,
+      "type": "GEOMETRYCOLLECTION",
+      "children": [],
+      "dimension": "XYZ"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#GEOMETRYCOLLECTION-XYZ-4326-empty"
+  },
+  {
+    "id": "GEOMETRYCOLLECTION-XYZM-0-populated",
+    "data": "01070000c00300000001010000c0000000000000f87f000000000000f87f000000000000f87f000000000000f87f01020000c0030000000000000000000000000000000000000000000000000029400000000000001dc00000000000001040000000000000000000000000000029400000000000001dc00000000000000000000000000000104000000000000029400000000000001dc001070000c00200000001010000c00000000000001040000000000000104000000000000029400000000000001dc001030000c001000000040000000000000000000000000000000000000000000000000029400000000000001dc00000000000001040000000000000000000000000000029400000000000001dc00000000000000000000000000000104000000000000029400000000000001dc00000000000000000000000000000000000000000000029400000000000001dc0",
+    "graph": {
+      "srid": 0,
+      "type": "GEOMETRYCOLLECTION",
+      "children": [
+        {
+          "srid": 0,
+          "type": "POINT",
+          "dimension": "XYZM",
+          "coordinates": []
+        },
+        {
+          "srid": 0,
+          "type": "LINESTRING",
+          "children": [
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYZM",
+              "coordinates": [
+                0,
+                0,
+                12.5,
+                -7.25
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYZM",
+              "coordinates": [
+                4,
+                0,
+                12.5,
+                -7.25
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYZM",
+              "coordinates": [
+                0,
+                4,
+                12.5,
+                -7.25
+              ]
+            }
+          ],
+          "dimension": "XYZM"
+        },
+        {
+          "srid": 0,
+          "type": "GEOMETRYCOLLECTION",
+          "children": [
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYZM",
+              "coordinates": [
+                4,
+                4,
+                12.5,
+                -7.25
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POLYGON",
+              "children": [
+                {
+                  "srid": 0,
+                  "type": "LINESTRING",
+                  "children": [
+                    {
+                      "srid": 0,
+                      "type": "POINT",
+                      "dimension": "XYZM",
+                      "coordinates": [
+                        0,
+                        0,
+                        12.5,
+                        -7.25
+                      ]
+                    },
+                    {
+                      "srid": 0,
+                      "type": "POINT",
+                      "dimension": "XYZM",
+                      "coordinates": [
+                        4,
+                        0,
+                        12.5,
+                        -7.25
+                      ]
+                    },
+                    {
+                      "srid": 0,
+                      "type": "POINT",
+                      "dimension": "XYZM",
+                      "coordinates": [
+                        0,
+                        4,
+                        12.5,
+                        -7.25
+                      ]
+                    },
+                    {
+                      "srid": 0,
+                      "type": "POINT",
+                      "dimension": "XYZM",
+                      "coordinates": [
+                        0,
+                        0,
+                        12.5,
+                        -7.25
+                      ]
+                    }
+                  ],
+                  "dimension": "XYZM"
+                }
+              ],
+              "dimension": "XYZM"
+            }
+          ],
+          "dimension": "XYZM"
+        }
+      ],
+      "dimension": "XYZM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#GEOMETRYCOLLECTION-XYZM-0-populated"
+  },
+  {
+    "id": "GEOMETRYCOLLECTION-XYZM-0-empty",
+    "data": "01070000c000000000",
+    "graph": {
+      "srid": 0,
+      "type": "GEOMETRYCOLLECTION",
+      "children": [],
+      "dimension": "XYZM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#GEOMETRYCOLLECTION-XYZM-0-empty"
+  },
+  {
+    "id": "GEOMETRYCOLLECTION-XYZM-4326-populated",
+    "data": "01070000e0e61000000300000001010000c0000000000000f87f000000000000f87f000000000000f87f000000000000f87f01020000c0030000000000000000000000000000000000000000000000000029400000000000001dc00000000000001040000000000000000000000000000029400000000000001dc00000000000000000000000000000104000000000000029400000000000001dc001070000c00200000001010000c00000000000001040000000000000104000000000000029400000000000001dc001030000c001000000040000000000000000000000000000000000000000000000000029400000000000001dc00000000000001040000000000000000000000000000029400000000000001dc00000000000000000000000000000104000000000000029400000000000001dc00000000000000000000000000000000000000000000029400000000000001dc0",
+    "graph": {
+      "srid": 4326,
+      "type": "GEOMETRYCOLLECTION",
+      "children": [
+        {
+          "srid": 4326,
+          "type": "POINT",
+          "dimension": "XYZM",
+          "coordinates": []
+        },
+        {
+          "srid": 4326,
+          "type": "LINESTRING",
+          "children": [
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYZM",
+              "coordinates": [
+                0,
+                0,
+                12.5,
+                -7.25
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYZM",
+              "coordinates": [
+                4,
+                0,
+                12.5,
+                -7.25
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYZM",
+              "coordinates": [
+                0,
+                4,
+                12.5,
+                -7.25
+              ]
+            }
+          ],
+          "dimension": "XYZM"
+        },
+        {
+          "srid": 4326,
+          "type": "GEOMETRYCOLLECTION",
+          "children": [
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYZM",
+              "coordinates": [
+                4,
+                4,
+                12.5,
+                -7.25
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POLYGON",
+              "children": [
+                {
+                  "srid": 4326,
+                  "type": "LINESTRING",
+                  "children": [
+                    {
+                      "srid": 4326,
+                      "type": "POINT",
+                      "dimension": "XYZM",
+                      "coordinates": [
+                        0,
+                        0,
+                        12.5,
+                        -7.25
+                      ]
+                    },
+                    {
+                      "srid": 4326,
+                      "type": "POINT",
+                      "dimension": "XYZM",
+                      "coordinates": [
+                        4,
+                        0,
+                        12.5,
+                        -7.25
+                      ]
+                    },
+                    {
+                      "srid": 4326,
+                      "type": "POINT",
+                      "dimension": "XYZM",
+                      "coordinates": [
+                        0,
+                        4,
+                        12.5,
+                        -7.25
+                      ]
+                    },
+                    {
+                      "srid": 4326,
+                      "type": "POINT",
+                      "dimension": "XYZM",
+                      "coordinates": [
+                        0,
+                        0,
+                        12.5,
+                        -7.25
+                      ]
+                    }
+                  ],
+                  "dimension": "XYZM"
+                }
+              ],
+              "dimension": "XYZM"
+            }
+          ],
+          "dimension": "XYZM"
+        }
+      ],
+      "dimension": "XYZM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#GEOMETRYCOLLECTION-XYZM-4326-populated"
+  },
+  {
+    "id": "GEOMETRYCOLLECTION-XYZM-4326-empty",
+    "data": "01070000e0e610000000000000",
+    "graph": {
+      "srid": 4326,
+      "type": "GEOMETRYCOLLECTION",
+      "children": [],
+      "dimension": "XYZM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#GEOMETRYCOLLECTION-XYZM-4326-empty"
+  },
+  {
+    "id": "LINESTRING-XY-0-populated",
+    "data": "010200000003000000000000000000000000000000000000000000000000001040000000000000000000000000000000000000000000001040",
+    "graph": {
+      "srid": 0,
+      "type": "LINESTRING",
+      "children": [
+        {
+          "srid": 0,
+          "type": "POINT",
+          "dimension": "XY",
+          "coordinates": [
+            0,
+            0
+          ]
+        },
+        {
+          "srid": 0,
+          "type": "POINT",
+          "dimension": "XY",
+          "coordinates": [
+            4,
+            0
+          ]
+        },
+        {
+          "srid": 0,
+          "type": "POINT",
+          "dimension": "XY",
+          "coordinates": [
+            0,
+            4
+          ]
+        }
+      ],
+      "dimension": "XY"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#LINESTRING-XY-0-populated"
+  },
+  {
+    "id": "LINESTRING-XY-0-empty",
+    "data": "010200000000000000",
+    "graph": {
+      "srid": 0,
+      "type": "LINESTRING",
+      "children": [],
+      "dimension": "XY"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#LINESTRING-XY-0-empty"
+  },
+  {
+    "id": "LINESTRING-XY-4326-populated",
+    "data": "0102000020e610000003000000000000000000000000000000000000000000000000001040000000000000000000000000000000000000000000001040",
+    "graph": {
+      "srid": 4326,
+      "type": "LINESTRING",
+      "children": [
+        {
+          "srid": 4326,
+          "type": "POINT",
+          "dimension": "XY",
+          "coordinates": [
+            0,
+            0
+          ]
+        },
+        {
+          "srid": 4326,
+          "type": "POINT",
+          "dimension": "XY",
+          "coordinates": [
+            4,
+            0
+          ]
+        },
+        {
+          "srid": 4326,
+          "type": "POINT",
+          "dimension": "XY",
+          "coordinates": [
+            0,
+            4
+          ]
+        }
+      ],
+      "dimension": "XY"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#LINESTRING-XY-4326-populated"
+  },
+  {
+    "id": "LINESTRING-XY-4326-empty",
+    "data": "0102000020e610000000000000",
+    "graph": {
+      "srid": 4326,
+      "type": "LINESTRING",
+      "children": [],
+      "dimension": "XY"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#LINESTRING-XY-4326-empty"
+  },
+  {
+    "id": "LINESTRING-XYM-0-populated",
+    "data": "010200004003000000000000000000000000000000000000000000000000001dc0000000000000104000000000000000000000000000001dc0000000000000000000000000000010400000000000001dc0",
+    "graph": {
+      "srid": 0,
+      "type": "LINESTRING",
+      "children": [
+        {
+          "srid": 0,
+          "type": "POINT",
+          "dimension": "XYM",
+          "coordinates": [
+            0,
+            0,
+            -7.25
+          ]
+        },
+        {
+          "srid": 0,
+          "type": "POINT",
+          "dimension": "XYM",
+          "coordinates": [
+            4,
+            0,
+            -7.25
+          ]
+        },
+        {
+          "srid": 0,
+          "type": "POINT",
+          "dimension": "XYM",
+          "coordinates": [
+            0,
+            4,
+            -7.25
+          ]
+        }
+      ],
+      "dimension": "XYM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#LINESTRING-XYM-0-populated"
+  },
+  {
+    "id": "LINESTRING-XYM-0-empty",
+    "data": "010200004000000000",
+    "graph": {
+      "srid": 0,
+      "type": "LINESTRING",
+      "children": [],
+      "dimension": "XYM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#LINESTRING-XYM-0-empty"
+  },
+  {
+    "id": "LINESTRING-XYM-4326-populated",
+    "data": "0102000060e610000003000000000000000000000000000000000000000000000000001dc0000000000000104000000000000000000000000000001dc0000000000000000000000000000010400000000000001dc0",
+    "graph": {
+      "srid": 4326,
+      "type": "LINESTRING",
+      "children": [
+        {
+          "srid": 4326,
+          "type": "POINT",
+          "dimension": "XYM",
+          "coordinates": [
+            0,
+            0,
+            -7.25
+          ]
+        },
+        {
+          "srid": 4326,
+          "type": "POINT",
+          "dimension": "XYM",
+          "coordinates": [
+            4,
+            0,
+            -7.25
+          ]
+        },
+        {
+          "srid": 4326,
+          "type": "POINT",
+          "dimension": "XYM",
+          "coordinates": [
+            0,
+            4,
+            -7.25
+          ]
+        }
+      ],
+      "dimension": "XYM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#LINESTRING-XYM-4326-populated"
+  },
+  {
+    "id": "LINESTRING-XYM-4326-empty",
+    "data": "0102000060e610000000000000",
+    "graph": {
+      "srid": 4326,
+      "type": "LINESTRING",
+      "children": [],
+      "dimension": "XYM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#LINESTRING-XYM-4326-empty"
+  },
+  {
+    "id": "LINESTRING-XYZ-0-populated",
+    "data": "010200008003000000000000000000000000000000000000000000000000002940000000000000104000000000000000000000000000002940000000000000000000000000000010400000000000002940",
+    "graph": {
+      "srid": 0,
+      "type": "LINESTRING",
+      "children": [
+        {
+          "srid": 0,
+          "type": "POINT",
+          "dimension": "XYZ",
+          "coordinates": [
+            0,
+            0,
+            12.5
+          ]
+        },
+        {
+          "srid": 0,
+          "type": "POINT",
+          "dimension": "XYZ",
+          "coordinates": [
+            4,
+            0,
+            12.5
+          ]
+        },
+        {
+          "srid": 0,
+          "type": "POINT",
+          "dimension": "XYZ",
+          "coordinates": [
+            0,
+            4,
+            12.5
+          ]
+        }
+      ],
+      "dimension": "XYZ"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#LINESTRING-XYZ-0-populated"
+  },
+  {
+    "id": "LINESTRING-XYZ-0-empty",
+    "data": "010200008000000000",
+    "graph": {
+      "srid": 0,
+      "type": "LINESTRING",
+      "children": [],
+      "dimension": "XYZ"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#LINESTRING-XYZ-0-empty"
+  },
+  {
+    "id": "LINESTRING-XYZ-4326-populated",
+    "data": "01020000a0e610000003000000000000000000000000000000000000000000000000002940000000000000104000000000000000000000000000002940000000000000000000000000000010400000000000002940",
+    "graph": {
+      "srid": 4326,
+      "type": "LINESTRING",
+      "children": [
+        {
+          "srid": 4326,
+          "type": "POINT",
+          "dimension": "XYZ",
+          "coordinates": [
+            0,
+            0,
+            12.5
+          ]
+        },
+        {
+          "srid": 4326,
+          "type": "POINT",
+          "dimension": "XYZ",
+          "coordinates": [
+            4,
+            0,
+            12.5
+          ]
+        },
+        {
+          "srid": 4326,
+          "type": "POINT",
+          "dimension": "XYZ",
+          "coordinates": [
+            0,
+            4,
+            12.5
+          ]
+        }
+      ],
+      "dimension": "XYZ"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#LINESTRING-XYZ-4326-populated"
+  },
+  {
+    "id": "LINESTRING-XYZ-4326-empty",
+    "data": "01020000a0e610000000000000",
+    "graph": {
+      "srid": 4326,
+      "type": "LINESTRING",
+      "children": [],
+      "dimension": "XYZ"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#LINESTRING-XYZ-4326-empty"
+  },
+  {
+    "id": "LINESTRING-XYZM-0-populated",
+    "data": "01020000c0030000000000000000000000000000000000000000000000000029400000000000001dc00000000000001040000000000000000000000000000029400000000000001dc00000000000000000000000000000104000000000000029400000000000001dc0",
+    "graph": {
+      "srid": 0,
+      "type": "LINESTRING",
+      "children": [
+        {
+          "srid": 0,
+          "type": "POINT",
+          "dimension": "XYZM",
+          "coordinates": [
+            0,
+            0,
+            12.5,
+            -7.25
+          ]
+        },
+        {
+          "srid": 0,
+          "type": "POINT",
+          "dimension": "XYZM",
+          "coordinates": [
+            4,
+            0,
+            12.5,
+            -7.25
+          ]
+        },
+        {
+          "srid": 0,
+          "type": "POINT",
+          "dimension": "XYZM",
+          "coordinates": [
+            0,
+            4,
+            12.5,
+            -7.25
+          ]
+        }
+      ],
+      "dimension": "XYZM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#LINESTRING-XYZM-0-populated"
+  },
+  {
+    "id": "LINESTRING-XYZM-0-empty",
+    "data": "01020000c000000000",
+    "graph": {
+      "srid": 0,
+      "type": "LINESTRING",
+      "children": [],
+      "dimension": "XYZM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#LINESTRING-XYZM-0-empty"
+  },
+  {
+    "id": "LINESTRING-XYZM-4326-populated",
+    "data": "01020000e0e6100000030000000000000000000000000000000000000000000000000029400000000000001dc00000000000001040000000000000000000000000000029400000000000001dc00000000000000000000000000000104000000000000029400000000000001dc0",
+    "graph": {
+      "srid": 4326,
+      "type": "LINESTRING",
+      "children": [
+        {
+          "srid": 4326,
+          "type": "POINT",
+          "dimension": "XYZM",
+          "coordinates": [
+            0,
+            0,
+            12.5,
+            -7.25
+          ]
+        },
+        {
+          "srid": 4326,
+          "type": "POINT",
+          "dimension": "XYZM",
+          "coordinates": [
+            4,
+            0,
+            12.5,
+            -7.25
+          ]
+        },
+        {
+          "srid": 4326,
+          "type": "POINT",
+          "dimension": "XYZM",
+          "coordinates": [
+            0,
+            4,
+            12.5,
+            -7.25
+          ]
+        }
+      ],
+      "dimension": "XYZM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#LINESTRING-XYZM-4326-populated"
+  },
+  {
+    "id": "LINESTRING-XYZM-4326-empty",
+    "data": "01020000e0e610000000000000",
+    "graph": {
+      "srid": 4326,
+      "type": "LINESTRING",
+      "children": [],
+      "dimension": "XYZM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#LINESTRING-XYZM-4326-empty"
+  },
+  {
+    "id": "MULTILINESTRING-XY-0-populated",
+    "data": "010500000002000000010200000000000000010200000003000000000000000000000000000000000000000000000000001040000000000000000000000000000000000000000000001040",
+    "graph": {
+      "srid": 0,
+      "type": "MULTILINESTRING",
+      "children": [
+        {
+          "srid": 0,
+          "type": "LINESTRING",
+          "children": [],
+          "dimension": "XY"
+        },
+        {
+          "srid": 0,
+          "type": "LINESTRING",
+          "children": [
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                0,
+                0
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                4,
+                0
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                0,
+                4
+              ]
+            }
+          ],
+          "dimension": "XY"
+        }
+      ],
+      "dimension": "XY"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#MULTILINESTRING-XY-0-populated"
+  },
+  {
+    "id": "MULTILINESTRING-XY-0-empty",
+    "data": "010500000000000000",
+    "graph": {
+      "srid": 0,
+      "type": "MULTILINESTRING",
+      "children": [],
+      "dimension": "XY"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#MULTILINESTRING-XY-0-empty"
+  },
+  {
+    "id": "MULTILINESTRING-XY-4326-populated",
+    "data": "0105000020e610000002000000010200000000000000010200000003000000000000000000000000000000000000000000000000001040000000000000000000000000000000000000000000001040",
+    "graph": {
+      "srid": 4326,
+      "type": "MULTILINESTRING",
+      "children": [
+        {
+          "srid": 4326,
+          "type": "LINESTRING",
+          "children": [],
+          "dimension": "XY"
+        },
+        {
+          "srid": 4326,
+          "type": "LINESTRING",
+          "children": [
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                0,
+                0
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                4,
+                0
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                0,
+                4
+              ]
+            }
+          ],
+          "dimension": "XY"
+        }
+      ],
+      "dimension": "XY"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#MULTILINESTRING-XY-4326-populated"
+  },
+  {
+    "id": "MULTILINESTRING-XY-4326-empty",
+    "data": "0105000020e610000000000000",
+    "graph": {
+      "srid": 4326,
+      "type": "MULTILINESTRING",
+      "children": [],
+      "dimension": "XY"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#MULTILINESTRING-XY-4326-empty"
+  },
+  {
+    "id": "MULTILINESTRING-XYM-0-populated",
+    "data": "010500004002000000010200004000000000010200004003000000000000000000000000000000000000000000000000001dc0000000000000104000000000000000000000000000001dc0000000000000000000000000000010400000000000001dc0",
+    "graph": {
+      "srid": 0,
+      "type": "MULTILINESTRING",
+      "children": [
+        {
+          "srid": 0,
+          "type": "LINESTRING",
+          "children": [],
+          "dimension": "XYM"
+        },
+        {
+          "srid": 0,
+          "type": "LINESTRING",
+          "children": [
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYM",
+              "coordinates": [
+                0,
+                0,
+                -7.25
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYM",
+              "coordinates": [
+                4,
+                0,
+                -7.25
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYM",
+              "coordinates": [
+                0,
+                4,
+                -7.25
+              ]
+            }
+          ],
+          "dimension": "XYM"
+        }
+      ],
+      "dimension": "XYM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#MULTILINESTRING-XYM-0-populated"
+  },
+  {
+    "id": "MULTILINESTRING-XYM-0-empty",
+    "data": "010500004000000000",
+    "graph": {
+      "srid": 0,
+      "type": "MULTILINESTRING",
+      "children": [],
+      "dimension": "XYM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#MULTILINESTRING-XYM-0-empty"
+  },
+  {
+    "id": "MULTILINESTRING-XYM-4326-populated",
+    "data": "0105000060e610000002000000010200004000000000010200004003000000000000000000000000000000000000000000000000001dc0000000000000104000000000000000000000000000001dc0000000000000000000000000000010400000000000001dc0",
+    "graph": {
+      "srid": 4326,
+      "type": "MULTILINESTRING",
+      "children": [
+        {
+          "srid": 4326,
+          "type": "LINESTRING",
+          "children": [],
+          "dimension": "XYM"
+        },
+        {
+          "srid": 4326,
+          "type": "LINESTRING",
+          "children": [
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYM",
+              "coordinates": [
+                0,
+                0,
+                -7.25
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYM",
+              "coordinates": [
+                4,
+                0,
+                -7.25
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYM",
+              "coordinates": [
+                0,
+                4,
+                -7.25
+              ]
+            }
+          ],
+          "dimension": "XYM"
+        }
+      ],
+      "dimension": "XYM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#MULTILINESTRING-XYM-4326-populated"
+  },
+  {
+    "id": "MULTILINESTRING-XYM-4326-empty",
+    "data": "0105000060e610000000000000",
+    "graph": {
+      "srid": 4326,
+      "type": "MULTILINESTRING",
+      "children": [],
+      "dimension": "XYM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#MULTILINESTRING-XYM-4326-empty"
+  },
+  {
+    "id": "MULTILINESTRING-XYZ-0-populated",
+    "data": "010500008002000000010200008000000000010200008003000000000000000000000000000000000000000000000000002940000000000000104000000000000000000000000000002940000000000000000000000000000010400000000000002940",
+    "graph": {
+      "srid": 0,
+      "type": "MULTILINESTRING",
+      "children": [
+        {
+          "srid": 0,
+          "type": "LINESTRING",
+          "children": [],
+          "dimension": "XYZ"
+        },
+        {
+          "srid": 0,
+          "type": "LINESTRING",
+          "children": [
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYZ",
+              "coordinates": [
+                0,
+                0,
+                12.5
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYZ",
+              "coordinates": [
+                4,
+                0,
+                12.5
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYZ",
+              "coordinates": [
+                0,
+                4,
+                12.5
+              ]
+            }
+          ],
+          "dimension": "XYZ"
+        }
+      ],
+      "dimension": "XYZ"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#MULTILINESTRING-XYZ-0-populated"
+  },
+  {
+    "id": "MULTILINESTRING-XYZ-0-empty",
+    "data": "010500008000000000",
+    "graph": {
+      "srid": 0,
+      "type": "MULTILINESTRING",
+      "children": [],
+      "dimension": "XYZ"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#MULTILINESTRING-XYZ-0-empty"
+  },
+  {
+    "id": "MULTILINESTRING-XYZ-4326-populated",
+    "data": "01050000a0e610000002000000010200008000000000010200008003000000000000000000000000000000000000000000000000002940000000000000104000000000000000000000000000002940000000000000000000000000000010400000000000002940",
+    "graph": {
+      "srid": 4326,
+      "type": "MULTILINESTRING",
+      "children": [
+        {
+          "srid": 4326,
+          "type": "LINESTRING",
+          "children": [],
+          "dimension": "XYZ"
+        },
+        {
+          "srid": 4326,
+          "type": "LINESTRING",
+          "children": [
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYZ",
+              "coordinates": [
+                0,
+                0,
+                12.5
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYZ",
+              "coordinates": [
+                4,
+                0,
+                12.5
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYZ",
+              "coordinates": [
+                0,
+                4,
+                12.5
+              ]
+            }
+          ],
+          "dimension": "XYZ"
+        }
+      ],
+      "dimension": "XYZ"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#MULTILINESTRING-XYZ-4326-populated"
+  },
+  {
+    "id": "MULTILINESTRING-XYZ-4326-empty",
+    "data": "01050000a0e610000000000000",
+    "graph": {
+      "srid": 4326,
+      "type": "MULTILINESTRING",
+      "children": [],
+      "dimension": "XYZ"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#MULTILINESTRING-XYZ-4326-empty"
+  },
+  {
+    "id": "MULTILINESTRING-XYZM-0-populated",
+    "data": "01050000c00200000001020000c00000000001020000c0030000000000000000000000000000000000000000000000000029400000000000001dc00000000000001040000000000000000000000000000029400000000000001dc00000000000000000000000000000104000000000000029400000000000001dc0",
+    "graph": {
+      "srid": 0,
+      "type": "MULTILINESTRING",
+      "children": [
+        {
+          "srid": 0,
+          "type": "LINESTRING",
+          "children": [],
+          "dimension": "XYZM"
+        },
+        {
+          "srid": 0,
+          "type": "LINESTRING",
+          "children": [
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYZM",
+              "coordinates": [
+                0,
+                0,
+                12.5,
+                -7.25
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYZM",
+              "coordinates": [
+                4,
+                0,
+                12.5,
+                -7.25
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYZM",
+              "coordinates": [
+                0,
+                4,
+                12.5,
+                -7.25
+              ]
+            }
+          ],
+          "dimension": "XYZM"
+        }
+      ],
+      "dimension": "XYZM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#MULTILINESTRING-XYZM-0-populated"
+  },
+  {
+    "id": "MULTILINESTRING-XYZM-0-empty",
+    "data": "01050000c000000000",
+    "graph": {
+      "srid": 0,
+      "type": "MULTILINESTRING",
+      "children": [],
+      "dimension": "XYZM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#MULTILINESTRING-XYZM-0-empty"
+  },
+  {
+    "id": "MULTILINESTRING-XYZM-4326-populated",
+    "data": "01050000e0e61000000200000001020000c00000000001020000c0030000000000000000000000000000000000000000000000000029400000000000001dc00000000000001040000000000000000000000000000029400000000000001dc00000000000000000000000000000104000000000000029400000000000001dc0",
+    "graph": {
+      "srid": 4326,
+      "type": "MULTILINESTRING",
+      "children": [
+        {
+          "srid": 4326,
+          "type": "LINESTRING",
+          "children": [],
+          "dimension": "XYZM"
+        },
+        {
+          "srid": 4326,
+          "type": "LINESTRING",
+          "children": [
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYZM",
+              "coordinates": [
+                0,
+                0,
+                12.5,
+                -7.25
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYZM",
+              "coordinates": [
+                4,
+                0,
+                12.5,
+                -7.25
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYZM",
+              "coordinates": [
+                0,
+                4,
+                12.5,
+                -7.25
+              ]
+            }
+          ],
+          "dimension": "XYZM"
+        }
+      ],
+      "dimension": "XYZM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#MULTILINESTRING-XYZM-4326-populated"
+  },
+  {
+    "id": "MULTILINESTRING-XYZM-4326-empty",
+    "data": "01050000e0e610000000000000",
+    "graph": {
+      "srid": 4326,
+      "type": "MULTILINESTRING",
+      "children": [],
+      "dimension": "XYZM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#MULTILINESTRING-XYZM-4326-empty"
+  },
+  {
+    "id": "MULTIPOINT-XY-0-populated",
+    "data": "0104000000030000000101000000000000000000f87f000000000000f87f010100000000000000000000000000000000000000010100000000000000000010400000000000000000",
+    "graph": {
+      "srid": 0,
+      "type": "MULTIPOINT",
+      "children": [
+        {
+          "srid": 0,
+          "type": "POINT",
+          "dimension": "XY",
+          "coordinates": []
+        },
+        {
+          "srid": 0,
+          "type": "POINT",
+          "dimension": "XY",
+          "coordinates": [
+            0,
+            0
+          ]
+        },
+        {
+          "srid": 0,
+          "type": "POINT",
+          "dimension": "XY",
+          "coordinates": [
+            4,
+            0
+          ]
+        }
+      ],
+      "dimension": "XY"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#MULTIPOINT-XY-0-populated"
+  },
+  {
+    "id": "MULTIPOINT-XY-0-empty",
+    "data": "010400000000000000",
+    "graph": {
+      "srid": 0,
+      "type": "MULTIPOINT",
+      "children": [],
+      "dimension": "XY"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#MULTIPOINT-XY-0-empty"
+  },
+  {
+    "id": "MULTIPOINT-XY-4326-populated",
+    "data": "0104000020e6100000030000000101000000000000000000f87f000000000000f87f010100000000000000000000000000000000000000010100000000000000000010400000000000000000",
+    "graph": {
+      "srid": 4326,
+      "type": "MULTIPOINT",
+      "children": [
+        {
+          "srid": 4326,
+          "type": "POINT",
+          "dimension": "XY",
+          "coordinates": []
+        },
+        {
+          "srid": 4326,
+          "type": "POINT",
+          "dimension": "XY",
+          "coordinates": [
+            0,
+            0
+          ]
+        },
+        {
+          "srid": 4326,
+          "type": "POINT",
+          "dimension": "XY",
+          "coordinates": [
+            4,
+            0
+          ]
+        }
+      ],
+      "dimension": "XY"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#MULTIPOINT-XY-4326-populated"
+  },
+  {
+    "id": "MULTIPOINT-XY-4326-empty",
+    "data": "0104000020e610000000000000",
+    "graph": {
+      "srid": 4326,
+      "type": "MULTIPOINT",
+      "children": [],
+      "dimension": "XY"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#MULTIPOINT-XY-4326-empty"
+  },
+  {
+    "id": "MULTIPOINT-XYM-0-populated",
+    "data": "0104000040030000000101000040000000000000f87f000000000000f87f000000000000f87f0101000040000000000000000000000000000000000000000000001dc00101000040000000000000104000000000000000000000000000001dc0",
+    "graph": {
+      "srid": 0,
+      "type": "MULTIPOINT",
+      "children": [
+        {
+          "srid": 0,
+          "type": "POINT",
+          "dimension": "XYM",
+          "coordinates": []
+        },
+        {
+          "srid": 0,
+          "type": "POINT",
+          "dimension": "XYM",
+          "coordinates": [
+            0,
+            0,
+            -7.25
+          ]
+        },
+        {
+          "srid": 0,
+          "type": "POINT",
+          "dimension": "XYM",
+          "coordinates": [
+            4,
+            0,
+            -7.25
+          ]
+        }
+      ],
+      "dimension": "XYM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#MULTIPOINT-XYM-0-populated"
+  },
+  {
+    "id": "MULTIPOINT-XYM-0-empty",
+    "data": "010400004000000000",
+    "graph": {
+      "srid": 0,
+      "type": "MULTIPOINT",
+      "children": [],
+      "dimension": "XYM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#MULTIPOINT-XYM-0-empty"
+  },
+  {
+    "id": "MULTIPOINT-XYM-4326-populated",
+    "data": "0104000060e6100000030000000101000040000000000000f87f000000000000f87f000000000000f87f0101000040000000000000000000000000000000000000000000001dc00101000040000000000000104000000000000000000000000000001dc0",
+    "graph": {
+      "srid": 4326,
+      "type": "MULTIPOINT",
+      "children": [
+        {
+          "srid": 4326,
+          "type": "POINT",
+          "dimension": "XYM",
+          "coordinates": []
+        },
+        {
+          "srid": 4326,
+          "type": "POINT",
+          "dimension": "XYM",
+          "coordinates": [
+            0,
+            0,
+            -7.25
+          ]
+        },
+        {
+          "srid": 4326,
+          "type": "POINT",
+          "dimension": "XYM",
+          "coordinates": [
+            4,
+            0,
+            -7.25
+          ]
+        }
+      ],
+      "dimension": "XYM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#MULTIPOINT-XYM-4326-populated"
+  },
+  {
+    "id": "MULTIPOINT-XYM-4326-empty",
+    "data": "0104000060e610000000000000",
+    "graph": {
+      "srid": 4326,
+      "type": "MULTIPOINT",
+      "children": [],
+      "dimension": "XYM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#MULTIPOINT-XYM-4326-empty"
+  },
+  {
+    "id": "MULTIPOINT-XYZ-0-populated",
+    "data": "0104000080030000000101000080000000000000f87f000000000000f87f000000000000f87f01010000800000000000000000000000000000000000000000000029400101000080000000000000104000000000000000000000000000002940",
+    "graph": {
+      "srid": 0,
+      "type": "MULTIPOINT",
+      "children": [
+        {
+          "srid": 0,
+          "type": "POINT",
+          "dimension": "XYZ",
+          "coordinates": []
+        },
+        {
+          "srid": 0,
+          "type": "POINT",
+          "dimension": "XYZ",
+          "coordinates": [
+            0,
+            0,
+            12.5
+          ]
+        },
+        {
+          "srid": 0,
+          "type": "POINT",
+          "dimension": "XYZ",
+          "coordinates": [
+            4,
+            0,
+            12.5
+          ]
+        }
+      ],
+      "dimension": "XYZ"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#MULTIPOINT-XYZ-0-populated"
+  },
+  {
+    "id": "MULTIPOINT-XYZ-0-empty",
+    "data": "010400008000000000",
+    "graph": {
+      "srid": 0,
+      "type": "MULTIPOINT",
+      "children": [],
+      "dimension": "XYZ"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#MULTIPOINT-XYZ-0-empty"
+  },
+  {
+    "id": "MULTIPOINT-XYZ-4326-populated",
+    "data": "01040000a0e6100000030000000101000080000000000000f87f000000000000f87f000000000000f87f01010000800000000000000000000000000000000000000000000029400101000080000000000000104000000000000000000000000000002940",
+    "graph": {
+      "srid": 4326,
+      "type": "MULTIPOINT",
+      "children": [
+        {
+          "srid": 4326,
+          "type": "POINT",
+          "dimension": "XYZ",
+          "coordinates": []
+        },
+        {
+          "srid": 4326,
+          "type": "POINT",
+          "dimension": "XYZ",
+          "coordinates": [
+            0,
+            0,
+            12.5
+          ]
+        },
+        {
+          "srid": 4326,
+          "type": "POINT",
+          "dimension": "XYZ",
+          "coordinates": [
+            4,
+            0,
+            12.5
+          ]
+        }
+      ],
+      "dimension": "XYZ"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#MULTIPOINT-XYZ-4326-populated"
+  },
+  {
+    "id": "MULTIPOINT-XYZ-4326-empty",
+    "data": "01040000a0e610000000000000",
+    "graph": {
+      "srid": 4326,
+      "type": "MULTIPOINT",
+      "children": [],
+      "dimension": "XYZ"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#MULTIPOINT-XYZ-4326-empty"
+  },
+  {
+    "id": "MULTIPOINT-XYZM-0-populated",
+    "data": "01040000c00300000001010000c0000000000000f87f000000000000f87f000000000000f87f000000000000f87f01010000c00000000000000000000000000000000000000000000029400000000000001dc001010000c00000000000001040000000000000000000000000000029400000000000001dc0",
+    "graph": {
+      "srid": 0,
+      "type": "MULTIPOINT",
+      "children": [
+        {
+          "srid": 0,
+          "type": "POINT",
+          "dimension": "XYZM",
+          "coordinates": []
+        },
+        {
+          "srid": 0,
+          "type": "POINT",
+          "dimension": "XYZM",
+          "coordinates": [
+            0,
+            0,
+            12.5,
+            -7.25
+          ]
+        },
+        {
+          "srid": 0,
+          "type": "POINT",
+          "dimension": "XYZM",
+          "coordinates": [
+            4,
+            0,
+            12.5,
+            -7.25
+          ]
+        }
+      ],
+      "dimension": "XYZM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#MULTIPOINT-XYZM-0-populated"
+  },
+  {
+    "id": "MULTIPOINT-XYZM-0-empty",
+    "data": "01040000c000000000",
+    "graph": {
+      "srid": 0,
+      "type": "MULTIPOINT",
+      "children": [],
+      "dimension": "XYZM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#MULTIPOINT-XYZM-0-empty"
+  },
+  {
+    "id": "MULTIPOINT-XYZM-4326-populated",
+    "data": "01040000e0e61000000300000001010000c0000000000000f87f000000000000f87f000000000000f87f000000000000f87f01010000c00000000000000000000000000000000000000000000029400000000000001dc001010000c00000000000001040000000000000000000000000000029400000000000001dc0",
+    "graph": {
+      "srid": 4326,
+      "type": "MULTIPOINT",
+      "children": [
+        {
+          "srid": 4326,
+          "type": "POINT",
+          "dimension": "XYZM",
+          "coordinates": []
+        },
+        {
+          "srid": 4326,
+          "type": "POINT",
+          "dimension": "XYZM",
+          "coordinates": [
+            0,
+            0,
+            12.5,
+            -7.25
+          ]
+        },
+        {
+          "srid": 4326,
+          "type": "POINT",
+          "dimension": "XYZM",
+          "coordinates": [
+            4,
+            0,
+            12.5,
+            -7.25
+          ]
+        }
+      ],
+      "dimension": "XYZM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#MULTIPOINT-XYZM-4326-populated"
+  },
+  {
+    "id": "MULTIPOINT-XYZM-4326-empty",
+    "data": "01040000e0e610000000000000",
+    "graph": {
+      "srid": 4326,
+      "type": "MULTIPOINT",
+      "children": [],
+      "dimension": "XYZM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#MULTIPOINT-XYZM-4326-empty"
+  },
+  {
+    "id": "MULTIPOLYGON-XY-0-populated",
+    "data": "0106000000020000000103000000000000000103000000010000000400000000000000000000000000000000000000000000000000104000000000000000000000000000000000000000000000104000000000000000000000000000000000",
+    "graph": {
+      "srid": 0,
+      "type": "MULTIPOLYGON",
+      "children": [
+        {
+          "srid": 0,
+          "type": "POLYGON",
+          "children": [],
+          "dimension": "XY"
+        },
+        {
+          "srid": 0,
+          "type": "POLYGON",
+          "children": [
+            {
+              "srid": 0,
+              "type": "LINESTRING",
+              "children": [
+                {
+                  "srid": 0,
+                  "type": "POINT",
+                  "dimension": "XY",
+                  "coordinates": [
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "srid": 0,
+                  "type": "POINT",
+                  "dimension": "XY",
+                  "coordinates": [
+                    4,
+                    0
+                  ]
+                },
+                {
+                  "srid": 0,
+                  "type": "POINT",
+                  "dimension": "XY",
+                  "coordinates": [
+                    0,
+                    4
+                  ]
+                },
+                {
+                  "srid": 0,
+                  "type": "POINT",
+                  "dimension": "XY",
+                  "coordinates": [
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "dimension": "XY"
+            }
+          ],
+          "dimension": "XY"
+        }
+      ],
+      "dimension": "XY"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#MULTIPOLYGON-XY-0-populated"
+  },
+  {
+    "id": "MULTIPOLYGON-XY-0-empty",
+    "data": "010600000000000000",
+    "graph": {
+      "srid": 0,
+      "type": "MULTIPOLYGON",
+      "children": [],
+      "dimension": "XY"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#MULTIPOLYGON-XY-0-empty"
+  },
+  {
+    "id": "MULTIPOLYGON-XY-4326-populated",
+    "data": "0106000020e6100000020000000103000000000000000103000000010000000400000000000000000000000000000000000000000000000000104000000000000000000000000000000000000000000000104000000000000000000000000000000000",
+    "graph": {
+      "srid": 4326,
+      "type": "MULTIPOLYGON",
+      "children": [
+        {
+          "srid": 4326,
+          "type": "POLYGON",
+          "children": [],
+          "dimension": "XY"
+        },
+        {
+          "srid": 4326,
+          "type": "POLYGON",
+          "children": [
+            {
+              "srid": 4326,
+              "type": "LINESTRING",
+              "children": [
+                {
+                  "srid": 4326,
+                  "type": "POINT",
+                  "dimension": "XY",
+                  "coordinates": [
+                    0,
+                    0
+                  ]
+                },
+                {
+                  "srid": 4326,
+                  "type": "POINT",
+                  "dimension": "XY",
+                  "coordinates": [
+                    4,
+                    0
+                  ]
+                },
+                {
+                  "srid": 4326,
+                  "type": "POINT",
+                  "dimension": "XY",
+                  "coordinates": [
+                    0,
+                    4
+                  ]
+                },
+                {
+                  "srid": 4326,
+                  "type": "POINT",
+                  "dimension": "XY",
+                  "coordinates": [
+                    0,
+                    0
+                  ]
+                }
+              ],
+              "dimension": "XY"
+            }
+          ],
+          "dimension": "XY"
+        }
+      ],
+      "dimension": "XY"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#MULTIPOLYGON-XY-4326-populated"
+  },
+  {
+    "id": "MULTIPOLYGON-XY-4326-empty",
+    "data": "0106000020e610000000000000",
+    "graph": {
+      "srid": 4326,
+      "type": "MULTIPOLYGON",
+      "children": [],
+      "dimension": "XY"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#MULTIPOLYGON-XY-4326-empty"
+  },
+  {
+    "id": "MULTIPOLYGON-XYM-0-populated",
+    "data": "01060000400200000001030000400000000001030000400100000004000000000000000000000000000000000000000000000000001dc0000000000000104000000000000000000000000000001dc0000000000000000000000000000010400000000000001dc0000000000000000000000000000000000000000000001dc0",
+    "graph": {
+      "srid": 0,
+      "type": "MULTIPOLYGON",
+      "children": [
+        {
+          "srid": 0,
+          "type": "POLYGON",
+          "children": [],
+          "dimension": "XYM"
+        },
+        {
+          "srid": 0,
+          "type": "POLYGON",
+          "children": [
+            {
+              "srid": 0,
+              "type": "LINESTRING",
+              "children": [
+                {
+                  "srid": 0,
+                  "type": "POINT",
+                  "dimension": "XYM",
+                  "coordinates": [
+                    0,
+                    0,
+                    -7.25
+                  ]
+                },
+                {
+                  "srid": 0,
+                  "type": "POINT",
+                  "dimension": "XYM",
+                  "coordinates": [
+                    4,
+                    0,
+                    -7.25
+                  ]
+                },
+                {
+                  "srid": 0,
+                  "type": "POINT",
+                  "dimension": "XYM",
+                  "coordinates": [
+                    0,
+                    4,
+                    -7.25
+                  ]
+                },
+                {
+                  "srid": 0,
+                  "type": "POINT",
+                  "dimension": "XYM",
+                  "coordinates": [
+                    0,
+                    0,
+                    -7.25
+                  ]
+                }
+              ],
+              "dimension": "XYM"
+            }
+          ],
+          "dimension": "XYM"
+        }
+      ],
+      "dimension": "XYM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#MULTIPOLYGON-XYM-0-populated"
+  },
+  {
+    "id": "MULTIPOLYGON-XYM-0-empty",
+    "data": "010600004000000000",
+    "graph": {
+      "srid": 0,
+      "type": "MULTIPOLYGON",
+      "children": [],
+      "dimension": "XYM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#MULTIPOLYGON-XYM-0-empty"
+  },
+  {
+    "id": "MULTIPOLYGON-XYM-4326-populated",
+    "data": "0106000060e61000000200000001030000400000000001030000400100000004000000000000000000000000000000000000000000000000001dc0000000000000104000000000000000000000000000001dc0000000000000000000000000000010400000000000001dc0000000000000000000000000000000000000000000001dc0",
+    "graph": {
+      "srid": 4326,
+      "type": "MULTIPOLYGON",
+      "children": [
+        {
+          "srid": 4326,
+          "type": "POLYGON",
+          "children": [],
+          "dimension": "XYM"
+        },
+        {
+          "srid": 4326,
+          "type": "POLYGON",
+          "children": [
+            {
+              "srid": 4326,
+              "type": "LINESTRING",
+              "children": [
+                {
+                  "srid": 4326,
+                  "type": "POINT",
+                  "dimension": "XYM",
+                  "coordinates": [
+                    0,
+                    0,
+                    -7.25
+                  ]
+                },
+                {
+                  "srid": 4326,
+                  "type": "POINT",
+                  "dimension": "XYM",
+                  "coordinates": [
+                    4,
+                    0,
+                    -7.25
+                  ]
+                },
+                {
+                  "srid": 4326,
+                  "type": "POINT",
+                  "dimension": "XYM",
+                  "coordinates": [
+                    0,
+                    4,
+                    -7.25
+                  ]
+                },
+                {
+                  "srid": 4326,
+                  "type": "POINT",
+                  "dimension": "XYM",
+                  "coordinates": [
+                    0,
+                    0,
+                    -7.25
+                  ]
+                }
+              ],
+              "dimension": "XYM"
+            }
+          ],
+          "dimension": "XYM"
+        }
+      ],
+      "dimension": "XYM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#MULTIPOLYGON-XYM-4326-populated"
+  },
+  {
+    "id": "MULTIPOLYGON-XYM-4326-empty",
+    "data": "0106000060e610000000000000",
+    "graph": {
+      "srid": 4326,
+      "type": "MULTIPOLYGON",
+      "children": [],
+      "dimension": "XYM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#MULTIPOLYGON-XYM-4326-empty"
+  },
+  {
+    "id": "MULTIPOLYGON-XYZ-0-populated",
+    "data": "01060000800200000001030000800000000001030000800100000004000000000000000000000000000000000000000000000000002940000000000000104000000000000000000000000000002940000000000000000000000000000010400000000000002940000000000000000000000000000000000000000000002940",
+    "graph": {
+      "srid": 0,
+      "type": "MULTIPOLYGON",
+      "children": [
+        {
+          "srid": 0,
+          "type": "POLYGON",
+          "children": [],
+          "dimension": "XYZ"
+        },
+        {
+          "srid": 0,
+          "type": "POLYGON",
+          "children": [
+            {
+              "srid": 0,
+              "type": "LINESTRING",
+              "children": [
+                {
+                  "srid": 0,
+                  "type": "POINT",
+                  "dimension": "XYZ",
+                  "coordinates": [
+                    0,
+                    0,
+                    12.5
+                  ]
+                },
+                {
+                  "srid": 0,
+                  "type": "POINT",
+                  "dimension": "XYZ",
+                  "coordinates": [
+                    4,
+                    0,
+                    12.5
+                  ]
+                },
+                {
+                  "srid": 0,
+                  "type": "POINT",
+                  "dimension": "XYZ",
+                  "coordinates": [
+                    0,
+                    4,
+                    12.5
+                  ]
+                },
+                {
+                  "srid": 0,
+                  "type": "POINT",
+                  "dimension": "XYZ",
+                  "coordinates": [
+                    0,
+                    0,
+                    12.5
+                  ]
+                }
+              ],
+              "dimension": "XYZ"
+            }
+          ],
+          "dimension": "XYZ"
+        }
+      ],
+      "dimension": "XYZ"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#MULTIPOLYGON-XYZ-0-populated"
+  },
+  {
+    "id": "MULTIPOLYGON-XYZ-0-empty",
+    "data": "010600008000000000",
+    "graph": {
+      "srid": 0,
+      "type": "MULTIPOLYGON",
+      "children": [],
+      "dimension": "XYZ"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#MULTIPOLYGON-XYZ-0-empty"
+  },
+  {
+    "id": "MULTIPOLYGON-XYZ-4326-populated",
+    "data": "01060000a0e61000000200000001030000800000000001030000800100000004000000000000000000000000000000000000000000000000002940000000000000104000000000000000000000000000002940000000000000000000000000000010400000000000002940000000000000000000000000000000000000000000002940",
+    "graph": {
+      "srid": 4326,
+      "type": "MULTIPOLYGON",
+      "children": [
+        {
+          "srid": 4326,
+          "type": "POLYGON",
+          "children": [],
+          "dimension": "XYZ"
+        },
+        {
+          "srid": 4326,
+          "type": "POLYGON",
+          "children": [
+            {
+              "srid": 4326,
+              "type": "LINESTRING",
+              "children": [
+                {
+                  "srid": 4326,
+                  "type": "POINT",
+                  "dimension": "XYZ",
+                  "coordinates": [
+                    0,
+                    0,
+                    12.5
+                  ]
+                },
+                {
+                  "srid": 4326,
+                  "type": "POINT",
+                  "dimension": "XYZ",
+                  "coordinates": [
+                    4,
+                    0,
+                    12.5
+                  ]
+                },
+                {
+                  "srid": 4326,
+                  "type": "POINT",
+                  "dimension": "XYZ",
+                  "coordinates": [
+                    0,
+                    4,
+                    12.5
+                  ]
+                },
+                {
+                  "srid": 4326,
+                  "type": "POINT",
+                  "dimension": "XYZ",
+                  "coordinates": [
+                    0,
+                    0,
+                    12.5
+                  ]
+                }
+              ],
+              "dimension": "XYZ"
+            }
+          ],
+          "dimension": "XYZ"
+        }
+      ],
+      "dimension": "XYZ"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#MULTIPOLYGON-XYZ-4326-populated"
+  },
+  {
+    "id": "MULTIPOLYGON-XYZ-4326-empty",
+    "data": "01060000a0e610000000000000",
+    "graph": {
+      "srid": 4326,
+      "type": "MULTIPOLYGON",
+      "children": [],
+      "dimension": "XYZ"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#MULTIPOLYGON-XYZ-4326-empty"
+  },
+  {
+    "id": "MULTIPOLYGON-XYZM-0-populated",
+    "data": "01060000c00200000001030000c00000000001030000c001000000040000000000000000000000000000000000000000000000000029400000000000001dc00000000000001040000000000000000000000000000029400000000000001dc00000000000000000000000000000104000000000000029400000000000001dc00000000000000000000000000000000000000000000029400000000000001dc0",
+    "graph": {
+      "srid": 0,
+      "type": "MULTIPOLYGON",
+      "children": [
+        {
+          "srid": 0,
+          "type": "POLYGON",
+          "children": [],
+          "dimension": "XYZM"
+        },
+        {
+          "srid": 0,
+          "type": "POLYGON",
+          "children": [
+            {
+              "srid": 0,
+              "type": "LINESTRING",
+              "children": [
+                {
+                  "srid": 0,
+                  "type": "POINT",
+                  "dimension": "XYZM",
+                  "coordinates": [
+                    0,
+                    0,
+                    12.5,
+                    -7.25
+                  ]
+                },
+                {
+                  "srid": 0,
+                  "type": "POINT",
+                  "dimension": "XYZM",
+                  "coordinates": [
+                    4,
+                    0,
+                    12.5,
+                    -7.25
+                  ]
+                },
+                {
+                  "srid": 0,
+                  "type": "POINT",
+                  "dimension": "XYZM",
+                  "coordinates": [
+                    0,
+                    4,
+                    12.5,
+                    -7.25
+                  ]
+                },
+                {
+                  "srid": 0,
+                  "type": "POINT",
+                  "dimension": "XYZM",
+                  "coordinates": [
+                    0,
+                    0,
+                    12.5,
+                    -7.25
+                  ]
+                }
+              ],
+              "dimension": "XYZM"
+            }
+          ],
+          "dimension": "XYZM"
+        }
+      ],
+      "dimension": "XYZM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#MULTIPOLYGON-XYZM-0-populated"
+  },
+  {
+    "id": "MULTIPOLYGON-XYZM-0-empty",
+    "data": "01060000c000000000",
+    "graph": {
+      "srid": 0,
+      "type": "MULTIPOLYGON",
+      "children": [],
+      "dimension": "XYZM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#MULTIPOLYGON-XYZM-0-empty"
+  },
+  {
+    "id": "MULTIPOLYGON-XYZM-4326-populated",
+    "data": "01060000e0e61000000200000001030000c00000000001030000c001000000040000000000000000000000000000000000000000000000000029400000000000001dc00000000000001040000000000000000000000000000029400000000000001dc00000000000000000000000000000104000000000000029400000000000001dc00000000000000000000000000000000000000000000029400000000000001dc0",
+    "graph": {
+      "srid": 4326,
+      "type": "MULTIPOLYGON",
+      "children": [
+        {
+          "srid": 4326,
+          "type": "POLYGON",
+          "children": [],
+          "dimension": "XYZM"
+        },
+        {
+          "srid": 4326,
+          "type": "POLYGON",
+          "children": [
+            {
+              "srid": 4326,
+              "type": "LINESTRING",
+              "children": [
+                {
+                  "srid": 4326,
+                  "type": "POINT",
+                  "dimension": "XYZM",
+                  "coordinates": [
+                    0,
+                    0,
+                    12.5,
+                    -7.25
+                  ]
+                },
+                {
+                  "srid": 4326,
+                  "type": "POINT",
+                  "dimension": "XYZM",
+                  "coordinates": [
+                    4,
+                    0,
+                    12.5,
+                    -7.25
+                  ]
+                },
+                {
+                  "srid": 4326,
+                  "type": "POINT",
+                  "dimension": "XYZM",
+                  "coordinates": [
+                    0,
+                    4,
+                    12.5,
+                    -7.25
+                  ]
+                },
+                {
+                  "srid": 4326,
+                  "type": "POINT",
+                  "dimension": "XYZM",
+                  "coordinates": [
+                    0,
+                    0,
+                    12.5,
+                    -7.25
+                  ]
+                }
+              ],
+              "dimension": "XYZM"
+            }
+          ],
+          "dimension": "XYZM"
+        }
+      ],
+      "dimension": "XYZM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#MULTIPOLYGON-XYZM-4326-populated"
+  },
+  {
+    "id": "MULTIPOLYGON-XYZM-4326-empty",
+    "data": "01060000e0e610000000000000",
+    "graph": {
+      "srid": 4326,
+      "type": "MULTIPOLYGON",
+      "children": [],
+      "dimension": "XYZM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#MULTIPOLYGON-XYZM-4326-empty"
+  },
+  {
+    "id": "POINT-XY-0-populated",
+    "data": "010100000000000000000009c00000000000084640",
+    "graph": {
+      "srid": 0,
+      "type": "POINT",
+      "dimension": "XY",
+      "coordinates": [
+        -3.125,
+        44.0625
+      ]
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#POINT-XY-0-populated"
+  },
+  {
+    "id": "POINT-XY-0-empty",
+    "data": "0101000000000000000000f87f000000000000f87f",
+    "graph": {
+      "srid": 0,
+      "type": "POINT",
+      "dimension": "XY",
+      "coordinates": []
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#POINT-XY-0-empty"
+  },
+  {
+    "id": "POINT-XY-4326-populated",
+    "data": "0101000020e610000000000000000009c00000000000084640",
+    "graph": {
+      "srid": 4326,
+      "type": "POINT",
+      "dimension": "XY",
+      "coordinates": [
+        -3.125,
+        44.0625
+      ]
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#POINT-XY-4326-populated"
+  },
+  {
+    "id": "POINT-XY-4326-empty",
+    "data": "0101000020e6100000000000000000f87f000000000000f87f",
+    "graph": {
+      "srid": 4326,
+      "type": "POINT",
+      "dimension": "XY",
+      "coordinates": []
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#POINT-XY-4326-empty"
+  },
+  {
+    "id": "POINT-XYM-0-populated",
+    "data": "010100004000000000000009c000000000000846400000000000001dc0",
+    "graph": {
+      "srid": 0,
+      "type": "POINT",
+      "dimension": "XYM",
+      "coordinates": [
+        -3.125,
+        44.0625,
+        -7.25
+      ]
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#POINT-XYM-0-populated"
+  },
+  {
+    "id": "POINT-XYM-0-empty",
+    "data": "0101000040000000000000f87f000000000000f87f000000000000f87f",
+    "graph": {
+      "srid": 0,
+      "type": "POINT",
+      "dimension": "XYM",
+      "coordinates": []
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#POINT-XYM-0-empty"
+  },
+  {
+    "id": "POINT-XYM-4326-populated",
+    "data": "0101000060e610000000000000000009c000000000000846400000000000001dc0",
+    "graph": {
+      "srid": 4326,
+      "type": "POINT",
+      "dimension": "XYM",
+      "coordinates": [
+        -3.125,
+        44.0625,
+        -7.25
+      ]
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#POINT-XYM-4326-populated"
+  },
+  {
+    "id": "POINT-XYM-4326-empty",
+    "data": "0101000060e6100000000000000000f87f000000000000f87f000000000000f87f",
+    "graph": {
+      "srid": 4326,
+      "type": "POINT",
+      "dimension": "XYM",
+      "coordinates": []
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#POINT-XYM-4326-empty"
+  },
+  {
+    "id": "POINT-XYZ-0-populated",
+    "data": "010100008000000000000009c000000000000846400000000000002940",
+    "graph": {
+      "srid": 0,
+      "type": "POINT",
+      "dimension": "XYZ",
+      "coordinates": [
+        -3.125,
+        44.0625,
+        12.5
+      ]
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#POINT-XYZ-0-populated"
+  },
+  {
+    "id": "POINT-XYZ-0-empty",
+    "data": "0101000080000000000000f87f000000000000f87f000000000000f87f",
+    "graph": {
+      "srid": 0,
+      "type": "POINT",
+      "dimension": "XYZ",
+      "coordinates": []
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#POINT-XYZ-0-empty"
+  },
+  {
+    "id": "POINT-XYZ-4326-populated",
+    "data": "01010000a0e610000000000000000009c000000000000846400000000000002940",
+    "graph": {
+      "srid": 4326,
+      "type": "POINT",
+      "dimension": "XYZ",
+      "coordinates": [
+        -3.125,
+        44.0625,
+        12.5
+      ]
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#POINT-XYZ-4326-populated"
+  },
+  {
+    "id": "POINT-XYZ-4326-empty",
+    "data": "01010000a0e6100000000000000000f87f000000000000f87f000000000000f87f",
+    "graph": {
+      "srid": 4326,
+      "type": "POINT",
+      "dimension": "XYZ",
+      "coordinates": []
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#POINT-XYZ-4326-empty"
+  },
+  {
+    "id": "POINT-XYZM-0-populated",
+    "data": "01010000c000000000000009c0000000000008464000000000000029400000000000001dc0",
+    "graph": {
+      "srid": 0,
+      "type": "POINT",
+      "dimension": "XYZM",
+      "coordinates": [
+        -3.125,
+        44.0625,
+        12.5,
+        -7.25
+      ]
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#POINT-XYZM-0-populated"
+  },
+  {
+    "id": "POINT-XYZM-0-empty",
+    "data": "01010000c0000000000000f87f000000000000f87f000000000000f87f000000000000f87f",
+    "graph": {
+      "srid": 0,
+      "type": "POINT",
+      "dimension": "XYZM",
+      "coordinates": []
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#POINT-XYZM-0-empty"
+  },
+  {
+    "id": "POINT-XYZM-4326-populated",
+    "data": "01010000e0e610000000000000000009c0000000000008464000000000000029400000000000001dc0",
+    "graph": {
+      "srid": 4326,
+      "type": "POINT",
+      "dimension": "XYZM",
+      "coordinates": [
+        -3.125,
+        44.0625,
+        12.5,
+        -7.25
+      ]
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#POINT-XYZM-4326-populated"
+  },
+  {
+    "id": "POINT-XYZM-4326-empty",
+    "data": "01010000e0e6100000000000000000f87f000000000000f87f000000000000f87f000000000000f87f",
+    "graph": {
+      "srid": 4326,
+      "type": "POINT",
+      "dimension": "XYZM",
+      "coordinates": []
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#POINT-XYZM-4326-empty"
+  },
+  {
+    "id": "POLYGON-XY-0-populated",
+    "data": "010300000002000000040000000000000000000000000000000000000000000000000010400000000000000000000000000000000000000000000010400000000000000000000000000000000004000000000000000000f03f000000000000f03f000000000000f03f00000000000000400000000000000040000000000000f03f000000000000f03f000000000000f03f",
+    "graph": {
+      "srid": 0,
+      "type": "POLYGON",
+      "children": [
+        {
+          "srid": 0,
+          "type": "LINESTRING",
+          "children": [
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                0,
+                0
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                4,
+                0
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                0,
+                4
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                0,
+                0
+              ]
+            }
+          ],
+          "dimension": "XY"
+        },
+        {
+          "srid": 0,
+          "type": "LINESTRING",
+          "children": [
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                1,
+                1
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                1,
+                2
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                2,
+                1
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                1,
+                1
+              ]
+            }
+          ],
+          "dimension": "XY"
+        }
+      ],
+      "dimension": "XY"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#POLYGON-XY-0-populated"
+  },
+  {
+    "id": "POLYGON-XY-0-empty",
+    "data": "010300000000000000",
+    "graph": {
+      "srid": 0,
+      "type": "POLYGON",
+      "children": [],
+      "dimension": "XY"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#POLYGON-XY-0-empty"
+  },
+  {
+    "id": "POLYGON-XY-4326-populated",
+    "data": "0103000020e610000002000000040000000000000000000000000000000000000000000000000010400000000000000000000000000000000000000000000010400000000000000000000000000000000004000000000000000000f03f000000000000f03f000000000000f03f00000000000000400000000000000040000000000000f03f000000000000f03f000000000000f03f",
+    "graph": {
+      "srid": 4326,
+      "type": "POLYGON",
+      "children": [
+        {
+          "srid": 4326,
+          "type": "LINESTRING",
+          "children": [
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                0,
+                0
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                4,
+                0
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                0,
+                4
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                0,
+                0
+              ]
+            }
+          ],
+          "dimension": "XY"
+        },
+        {
+          "srid": 4326,
+          "type": "LINESTRING",
+          "children": [
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                1,
+                1
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                1,
+                2
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                2,
+                1
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                1,
+                1
+              ]
+            }
+          ],
+          "dimension": "XY"
+        }
+      ],
+      "dimension": "XY"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#POLYGON-XY-4326-populated"
+  },
+  {
+    "id": "POLYGON-XY-4326-empty",
+    "data": "0103000020e610000000000000",
+    "graph": {
+      "srid": 4326,
+      "type": "POLYGON",
+      "children": [],
+      "dimension": "XY"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#POLYGON-XY-4326-empty"
+  },
+  {
+    "id": "POLYGON-XYM-0-populated",
+    "data": "01030000400200000004000000000000000000000000000000000000000000000000001dc0000000000000104000000000000000000000000000001dc0000000000000000000000000000010400000000000001dc0000000000000000000000000000000000000000000001dc004000000000000000000f03f000000000000f03f0000000000001dc0000000000000f03f00000000000000400000000000001dc00000000000000040000000000000f03f0000000000001dc0000000000000f03f000000000000f03f0000000000001dc0",
+    "graph": {
+      "srid": 0,
+      "type": "POLYGON",
+      "children": [
+        {
+          "srid": 0,
+          "type": "LINESTRING",
+          "children": [
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYM",
+              "coordinates": [
+                0,
+                0,
+                -7.25
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYM",
+              "coordinates": [
+                4,
+                0,
+                -7.25
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYM",
+              "coordinates": [
+                0,
+                4,
+                -7.25
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYM",
+              "coordinates": [
+                0,
+                0,
+                -7.25
+              ]
+            }
+          ],
+          "dimension": "XYM"
+        },
+        {
+          "srid": 0,
+          "type": "LINESTRING",
+          "children": [
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYM",
+              "coordinates": [
+                1,
+                1,
+                -7.25
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYM",
+              "coordinates": [
+                1,
+                2,
+                -7.25
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYM",
+              "coordinates": [
+                2,
+                1,
+                -7.25
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYM",
+              "coordinates": [
+                1,
+                1,
+                -7.25
+              ]
+            }
+          ],
+          "dimension": "XYM"
+        }
+      ],
+      "dimension": "XYM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#POLYGON-XYM-0-populated"
+  },
+  {
+    "id": "POLYGON-XYM-0-empty",
+    "data": "010300004000000000",
+    "graph": {
+      "srid": 0,
+      "type": "POLYGON",
+      "children": [],
+      "dimension": "XYM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#POLYGON-XYM-0-empty"
+  },
+  {
+    "id": "POLYGON-XYM-4326-populated",
+    "data": "0103000060e61000000200000004000000000000000000000000000000000000000000000000001dc0000000000000104000000000000000000000000000001dc0000000000000000000000000000010400000000000001dc0000000000000000000000000000000000000000000001dc004000000000000000000f03f000000000000f03f0000000000001dc0000000000000f03f00000000000000400000000000001dc00000000000000040000000000000f03f0000000000001dc0000000000000f03f000000000000f03f0000000000001dc0",
+    "graph": {
+      "srid": 4326,
+      "type": "POLYGON",
+      "children": [
+        {
+          "srid": 4326,
+          "type": "LINESTRING",
+          "children": [
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYM",
+              "coordinates": [
+                0,
+                0,
+                -7.25
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYM",
+              "coordinates": [
+                4,
+                0,
+                -7.25
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYM",
+              "coordinates": [
+                0,
+                4,
+                -7.25
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYM",
+              "coordinates": [
+                0,
+                0,
+                -7.25
+              ]
+            }
+          ],
+          "dimension": "XYM"
+        },
+        {
+          "srid": 4326,
+          "type": "LINESTRING",
+          "children": [
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYM",
+              "coordinates": [
+                1,
+                1,
+                -7.25
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYM",
+              "coordinates": [
+                1,
+                2,
+                -7.25
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYM",
+              "coordinates": [
+                2,
+                1,
+                -7.25
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYM",
+              "coordinates": [
+                1,
+                1,
+                -7.25
+              ]
+            }
+          ],
+          "dimension": "XYM"
+        }
+      ],
+      "dimension": "XYM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#POLYGON-XYM-4326-populated"
+  },
+  {
+    "id": "POLYGON-XYM-4326-empty",
+    "data": "0103000060e610000000000000",
+    "graph": {
+      "srid": 4326,
+      "type": "POLYGON",
+      "children": [],
+      "dimension": "XYM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#POLYGON-XYM-4326-empty"
+  },
+  {
+    "id": "POLYGON-XYZ-0-populated",
+    "data": "0103000080020000000400000000000000000000000000000000000000000000000000294000000000000010400000000000000000000000000000294000000000000000000000000000001040000000000000294000000000000000000000000000000000000000000000294004000000000000000000f03f000000000000f03f0000000000002940000000000000f03f000000000000004000000000000029400000000000000040000000000000f03f0000000000002940000000000000f03f000000000000f03f0000000000002940",
+    "graph": {
+      "srid": 0,
+      "type": "POLYGON",
+      "children": [
+        {
+          "srid": 0,
+          "type": "LINESTRING",
+          "children": [
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYZ",
+              "coordinates": [
+                0,
+                0,
+                12.5
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYZ",
+              "coordinates": [
+                4,
+                0,
+                12.5
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYZ",
+              "coordinates": [
+                0,
+                4,
+                12.5
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYZ",
+              "coordinates": [
+                0,
+                0,
+                12.5
+              ]
+            }
+          ],
+          "dimension": "XYZ"
+        },
+        {
+          "srid": 0,
+          "type": "LINESTRING",
+          "children": [
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYZ",
+              "coordinates": [
+                1,
+                1,
+                12.5
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYZ",
+              "coordinates": [
+                1,
+                2,
+                12.5
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYZ",
+              "coordinates": [
+                2,
+                1,
+                12.5
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYZ",
+              "coordinates": [
+                1,
+                1,
+                12.5
+              ]
+            }
+          ],
+          "dimension": "XYZ"
+        }
+      ],
+      "dimension": "XYZ"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#POLYGON-XYZ-0-populated"
+  },
+  {
+    "id": "POLYGON-XYZ-0-empty",
+    "data": "010300008000000000",
+    "graph": {
+      "srid": 0,
+      "type": "POLYGON",
+      "children": [],
+      "dimension": "XYZ"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#POLYGON-XYZ-0-empty"
+  },
+  {
+    "id": "POLYGON-XYZ-4326-populated",
+    "data": "01030000a0e6100000020000000400000000000000000000000000000000000000000000000000294000000000000010400000000000000000000000000000294000000000000000000000000000001040000000000000294000000000000000000000000000000000000000000000294004000000000000000000f03f000000000000f03f0000000000002940000000000000f03f000000000000004000000000000029400000000000000040000000000000f03f0000000000002940000000000000f03f000000000000f03f0000000000002940",
+    "graph": {
+      "srid": 4326,
+      "type": "POLYGON",
+      "children": [
+        {
+          "srid": 4326,
+          "type": "LINESTRING",
+          "children": [
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYZ",
+              "coordinates": [
+                0,
+                0,
+                12.5
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYZ",
+              "coordinates": [
+                4,
+                0,
+                12.5
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYZ",
+              "coordinates": [
+                0,
+                4,
+                12.5
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYZ",
+              "coordinates": [
+                0,
+                0,
+                12.5
+              ]
+            }
+          ],
+          "dimension": "XYZ"
+        },
+        {
+          "srid": 4326,
+          "type": "LINESTRING",
+          "children": [
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYZ",
+              "coordinates": [
+                1,
+                1,
+                12.5
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYZ",
+              "coordinates": [
+                1,
+                2,
+                12.5
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYZ",
+              "coordinates": [
+                2,
+                1,
+                12.5
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYZ",
+              "coordinates": [
+                1,
+                1,
+                12.5
+              ]
+            }
+          ],
+          "dimension": "XYZ"
+        }
+      ],
+      "dimension": "XYZ"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#POLYGON-XYZ-4326-populated"
+  },
+  {
+    "id": "POLYGON-XYZ-4326-empty",
+    "data": "01030000a0e610000000000000",
+    "graph": {
+      "srid": 4326,
+      "type": "POLYGON",
+      "children": [],
+      "dimension": "XYZ"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#POLYGON-XYZ-4326-empty"
+  },
+  {
+    "id": "POLYGON-XYZM-0-populated",
+    "data": "01030000c002000000040000000000000000000000000000000000000000000000000029400000000000001dc00000000000001040000000000000000000000000000029400000000000001dc00000000000000000000000000000104000000000000029400000000000001dc00000000000000000000000000000000000000000000029400000000000001dc004000000000000000000f03f000000000000f03f00000000000029400000000000001dc0000000000000f03f000000000000004000000000000029400000000000001dc00000000000000040000000000000f03f00000000000029400000000000001dc0000000000000f03f000000000000f03f00000000000029400000000000001dc0",
+    "graph": {
+      "srid": 0,
+      "type": "POLYGON",
+      "children": [
+        {
+          "srid": 0,
+          "type": "LINESTRING",
+          "children": [
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYZM",
+              "coordinates": [
+                0,
+                0,
+                12.5,
+                -7.25
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYZM",
+              "coordinates": [
+                4,
+                0,
+                12.5,
+                -7.25
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYZM",
+              "coordinates": [
+                0,
+                4,
+                12.5,
+                -7.25
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYZM",
+              "coordinates": [
+                0,
+                0,
+                12.5,
+                -7.25
+              ]
+            }
+          ],
+          "dimension": "XYZM"
+        },
+        {
+          "srid": 0,
+          "type": "LINESTRING",
+          "children": [
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYZM",
+              "coordinates": [
+                1,
+                1,
+                12.5,
+                -7.25
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYZM",
+              "coordinates": [
+                1,
+                2,
+                12.5,
+                -7.25
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYZM",
+              "coordinates": [
+                2,
+                1,
+                12.5,
+                -7.25
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYZM",
+              "coordinates": [
+                1,
+                1,
+                12.5,
+                -7.25
+              ]
+            }
+          ],
+          "dimension": "XYZM"
+        }
+      ],
+      "dimension": "XYZM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#POLYGON-XYZM-0-populated"
+  },
+  {
+    "id": "POLYGON-XYZM-0-empty",
+    "data": "01030000c000000000",
+    "graph": {
+      "srid": 0,
+      "type": "POLYGON",
+      "children": [],
+      "dimension": "XYZM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#POLYGON-XYZM-0-empty"
+  },
+  {
+    "id": "POLYGON-XYZM-4326-populated",
+    "data": "01030000e0e610000002000000040000000000000000000000000000000000000000000000000029400000000000001dc00000000000001040000000000000000000000000000029400000000000001dc00000000000000000000000000000104000000000000029400000000000001dc00000000000000000000000000000000000000000000029400000000000001dc004000000000000000000f03f000000000000f03f00000000000029400000000000001dc0000000000000f03f000000000000004000000000000029400000000000001dc00000000000000040000000000000f03f00000000000029400000000000001dc0000000000000f03f000000000000f03f00000000000029400000000000001dc0",
+    "graph": {
+      "srid": 4326,
+      "type": "POLYGON",
+      "children": [
+        {
+          "srid": 4326,
+          "type": "LINESTRING",
+          "children": [
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYZM",
+              "coordinates": [
+                0,
+                0,
+                12.5,
+                -7.25
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYZM",
+              "coordinates": [
+                4,
+                0,
+                12.5,
+                -7.25
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYZM",
+              "coordinates": [
+                0,
+                4,
+                12.5,
+                -7.25
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYZM",
+              "coordinates": [
+                0,
+                0,
+                12.5,
+                -7.25
+              ]
+            }
+          ],
+          "dimension": "XYZM"
+        },
+        {
+          "srid": 4326,
+          "type": "LINESTRING",
+          "children": [
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYZM",
+              "coordinates": [
+                1,
+                1,
+                12.5,
+                -7.25
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYZM",
+              "coordinates": [
+                1,
+                2,
+                12.5,
+                -7.25
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYZM",
+              "coordinates": [
+                2,
+                1,
+                12.5,
+                -7.25
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYZM",
+              "coordinates": [
+                1,
+                1,
+                12.5,
+                -7.25
+              ]
+            }
+          ],
+          "dimension": "XYZM"
+        }
+      ],
+      "dimension": "XYZM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#POLYGON-XYZM-4326-populated"
+  },
+  {
+    "id": "POLYGON-XYZM-4326-empty",
+    "data": "01030000e0e610000000000000",
+    "graph": {
+      "srid": 4326,
+      "type": "POLYGON",
+      "children": [],
+      "dimension": "XYZM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#POLYGON-XYZM-4326-empty"
+  },
+  {
+    "id": "POLYHEDRALSURFACE-XYZ-0-populated",
+    "data": "010f000080020000000103000080010000000400000000000000000000000000000000000000000000000000294000000000000010400000000000000000000000000000294000000000000000000000000000001040000000000000294000000000000000000000000000000000000000000000294001030000800100000004000000000000000000104000000000000000000000000000002940000000000000104000000000000010400000000000002940000000000000000000000000000010400000000000002940000000000000104000000000000000000000000000002940",
+    "graph": {
+      "srid": 0,
+      "type": "POLYHEDRALSURFACE",
+      "children": [
+        {
+          "srid": 0,
+          "type": "POLYGON",
+          "children": [
+            {
+              "srid": 0,
+              "type": "LINESTRING",
+              "children": [
+                {
+                  "srid": 0,
+                  "type": "POINT",
+                  "dimension": "XYZ",
+                  "coordinates": [
+                    0,
+                    0,
+                    12.5
+                  ]
+                },
+                {
+                  "srid": 0,
+                  "type": "POINT",
+                  "dimension": "XYZ",
+                  "coordinates": [
+                    4,
+                    0,
+                    12.5
+                  ]
+                },
+                {
+                  "srid": 0,
+                  "type": "POINT",
+                  "dimension": "XYZ",
+                  "coordinates": [
+                    0,
+                    4,
+                    12.5
+                  ]
+                },
+                {
+                  "srid": 0,
+                  "type": "POINT",
+                  "dimension": "XYZ",
+                  "coordinates": [
+                    0,
+                    0,
+                    12.5
+                  ]
+                }
+              ],
+              "dimension": "XYZ"
+            }
+          ],
+          "dimension": "XYZ"
+        },
+        {
+          "srid": 0,
+          "type": "POLYGON",
+          "children": [
+            {
+              "srid": 0,
+              "type": "LINESTRING",
+              "children": [
+                {
+                  "srid": 0,
+                  "type": "POINT",
+                  "dimension": "XYZ",
+                  "coordinates": [
+                    4,
+                    0,
+                    12.5
+                  ]
+                },
+                {
+                  "srid": 0,
+                  "type": "POINT",
+                  "dimension": "XYZ",
+                  "coordinates": [
+                    4,
+                    4,
+                    12.5
+                  ]
+                },
+                {
+                  "srid": 0,
+                  "type": "POINT",
+                  "dimension": "XYZ",
+                  "coordinates": [
+                    0,
+                    4,
+                    12.5
+                  ]
+                },
+                {
+                  "srid": 0,
+                  "type": "POINT",
+                  "dimension": "XYZ",
+                  "coordinates": [
+                    4,
+                    0,
+                    12.5
+                  ]
+                }
+              ],
+              "dimension": "XYZ"
+            }
+          ],
+          "dimension": "XYZ"
+        }
+      ],
+      "dimension": "XYZ"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#POLYHEDRALSURFACE-XYZ-0-populated"
+  },
+  {
+    "id": "POLYHEDRALSURFACE-XYZ-0-empty",
+    "data": "010f00008000000000",
+    "graph": {
+      "srid": 0,
+      "type": "POLYHEDRALSURFACE",
+      "children": [],
+      "dimension": "XYZ"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#POLYHEDRALSURFACE-XYZ-0-empty"
+  },
+  {
+    "id": "POLYHEDRALSURFACE-XYZ-4326-populated",
+    "data": "010f0000a0e6100000020000000103000080010000000400000000000000000000000000000000000000000000000000294000000000000010400000000000000000000000000000294000000000000000000000000000001040000000000000294000000000000000000000000000000000000000000000294001030000800100000004000000000000000000104000000000000000000000000000002940000000000000104000000000000010400000000000002940000000000000000000000000000010400000000000002940000000000000104000000000000000000000000000002940",
+    "graph": {
+      "srid": 4326,
+      "type": "POLYHEDRALSURFACE",
+      "children": [
+        {
+          "srid": 4326,
+          "type": "POLYGON",
+          "children": [
+            {
+              "srid": 4326,
+              "type": "LINESTRING",
+              "children": [
+                {
+                  "srid": 4326,
+                  "type": "POINT",
+                  "dimension": "XYZ",
+                  "coordinates": [
+                    0,
+                    0,
+                    12.5
+                  ]
+                },
+                {
+                  "srid": 4326,
+                  "type": "POINT",
+                  "dimension": "XYZ",
+                  "coordinates": [
+                    4,
+                    0,
+                    12.5
+                  ]
+                },
+                {
+                  "srid": 4326,
+                  "type": "POINT",
+                  "dimension": "XYZ",
+                  "coordinates": [
+                    0,
+                    4,
+                    12.5
+                  ]
+                },
+                {
+                  "srid": 4326,
+                  "type": "POINT",
+                  "dimension": "XYZ",
+                  "coordinates": [
+                    0,
+                    0,
+                    12.5
+                  ]
+                }
+              ],
+              "dimension": "XYZ"
+            }
+          ],
+          "dimension": "XYZ"
+        },
+        {
+          "srid": 4326,
+          "type": "POLYGON",
+          "children": [
+            {
+              "srid": 4326,
+              "type": "LINESTRING",
+              "children": [
+                {
+                  "srid": 4326,
+                  "type": "POINT",
+                  "dimension": "XYZ",
+                  "coordinates": [
+                    4,
+                    0,
+                    12.5
+                  ]
+                },
+                {
+                  "srid": 4326,
+                  "type": "POINT",
+                  "dimension": "XYZ",
+                  "coordinates": [
+                    4,
+                    4,
+                    12.5
+                  ]
+                },
+                {
+                  "srid": 4326,
+                  "type": "POINT",
+                  "dimension": "XYZ",
+                  "coordinates": [
+                    0,
+                    4,
+                    12.5
+                  ]
+                },
+                {
+                  "srid": 4326,
+                  "type": "POINT",
+                  "dimension": "XYZ",
+                  "coordinates": [
+                    4,
+                    0,
+                    12.5
+                  ]
+                }
+              ],
+              "dimension": "XYZ"
+            }
+          ],
+          "dimension": "XYZ"
+        }
+      ],
+      "dimension": "XYZ"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#POLYHEDRALSURFACE-XYZ-4326-populated"
+  },
+  {
+    "id": "POLYHEDRALSURFACE-XYZ-4326-empty",
+    "data": "010f0000a0e610000000000000",
+    "graph": {
+      "srid": 4326,
+      "type": "POLYHEDRALSURFACE",
+      "children": [],
+      "dimension": "XYZ"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#POLYHEDRALSURFACE-XYZ-4326-empty"
+  },
+  {
+    "id": "POLYHEDRALSURFACE-XYZM-0-populated",
+    "data": "010f0000c00200000001030000c001000000040000000000000000000000000000000000000000000000000029400000000000001dc00000000000001040000000000000000000000000000029400000000000001dc00000000000000000000000000000104000000000000029400000000000001dc00000000000000000000000000000000000000000000029400000000000001dc001030000c001000000040000000000000000001040000000000000000000000000000029400000000000001dc00000000000001040000000000000104000000000000029400000000000001dc00000000000000000000000000000104000000000000029400000000000001dc00000000000001040000000000000000000000000000029400000000000001dc0",
+    "graph": {
+      "srid": 0,
+      "type": "POLYHEDRALSURFACE",
+      "children": [
+        {
+          "srid": 0,
+          "type": "POLYGON",
+          "children": [
+            {
+              "srid": 0,
+              "type": "LINESTRING",
+              "children": [
+                {
+                  "srid": 0,
+                  "type": "POINT",
+                  "dimension": "XYZM",
+                  "coordinates": [
+                    0,
+                    0,
+                    12.5,
+                    -7.25
+                  ]
+                },
+                {
+                  "srid": 0,
+                  "type": "POINT",
+                  "dimension": "XYZM",
+                  "coordinates": [
+                    4,
+                    0,
+                    12.5,
+                    -7.25
+                  ]
+                },
+                {
+                  "srid": 0,
+                  "type": "POINT",
+                  "dimension": "XYZM",
+                  "coordinates": [
+                    0,
+                    4,
+                    12.5,
+                    -7.25
+                  ]
+                },
+                {
+                  "srid": 0,
+                  "type": "POINT",
+                  "dimension": "XYZM",
+                  "coordinates": [
+                    0,
+                    0,
+                    12.5,
+                    -7.25
+                  ]
+                }
+              ],
+              "dimension": "XYZM"
+            }
+          ],
+          "dimension": "XYZM"
+        },
+        {
+          "srid": 0,
+          "type": "POLYGON",
+          "children": [
+            {
+              "srid": 0,
+              "type": "LINESTRING",
+              "children": [
+                {
+                  "srid": 0,
+                  "type": "POINT",
+                  "dimension": "XYZM",
+                  "coordinates": [
+                    4,
+                    0,
+                    12.5,
+                    -7.25
+                  ]
+                },
+                {
+                  "srid": 0,
+                  "type": "POINT",
+                  "dimension": "XYZM",
+                  "coordinates": [
+                    4,
+                    4,
+                    12.5,
+                    -7.25
+                  ]
+                },
+                {
+                  "srid": 0,
+                  "type": "POINT",
+                  "dimension": "XYZM",
+                  "coordinates": [
+                    0,
+                    4,
+                    12.5,
+                    -7.25
+                  ]
+                },
+                {
+                  "srid": 0,
+                  "type": "POINT",
+                  "dimension": "XYZM",
+                  "coordinates": [
+                    4,
+                    0,
+                    12.5,
+                    -7.25
+                  ]
+                }
+              ],
+              "dimension": "XYZM"
+            }
+          ],
+          "dimension": "XYZM"
+        }
+      ],
+      "dimension": "XYZM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#POLYHEDRALSURFACE-XYZM-0-populated"
+  },
+  {
+    "id": "POLYHEDRALSURFACE-XYZM-0-empty",
+    "data": "010f0000c000000000",
+    "graph": {
+      "srid": 0,
+      "type": "POLYHEDRALSURFACE",
+      "children": [],
+      "dimension": "XYZM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#POLYHEDRALSURFACE-XYZM-0-empty"
+  },
+  {
+    "id": "POLYHEDRALSURFACE-XYZM-4326-populated",
+    "data": "010f0000e0e61000000200000001030000c001000000040000000000000000000000000000000000000000000000000029400000000000001dc00000000000001040000000000000000000000000000029400000000000001dc00000000000000000000000000000104000000000000029400000000000001dc00000000000000000000000000000000000000000000029400000000000001dc001030000c001000000040000000000000000001040000000000000000000000000000029400000000000001dc00000000000001040000000000000104000000000000029400000000000001dc00000000000000000000000000000104000000000000029400000000000001dc00000000000001040000000000000000000000000000029400000000000001dc0",
+    "graph": {
+      "srid": 4326,
+      "type": "POLYHEDRALSURFACE",
+      "children": [
+        {
+          "srid": 4326,
+          "type": "POLYGON",
+          "children": [
+            {
+              "srid": 4326,
+              "type": "LINESTRING",
+              "children": [
+                {
+                  "srid": 4326,
+                  "type": "POINT",
+                  "dimension": "XYZM",
+                  "coordinates": [
+                    0,
+                    0,
+                    12.5,
+                    -7.25
+                  ]
+                },
+                {
+                  "srid": 4326,
+                  "type": "POINT",
+                  "dimension": "XYZM",
+                  "coordinates": [
+                    4,
+                    0,
+                    12.5,
+                    -7.25
+                  ]
+                },
+                {
+                  "srid": 4326,
+                  "type": "POINT",
+                  "dimension": "XYZM",
+                  "coordinates": [
+                    0,
+                    4,
+                    12.5,
+                    -7.25
+                  ]
+                },
+                {
+                  "srid": 4326,
+                  "type": "POINT",
+                  "dimension": "XYZM",
+                  "coordinates": [
+                    0,
+                    0,
+                    12.5,
+                    -7.25
+                  ]
+                }
+              ],
+              "dimension": "XYZM"
+            }
+          ],
+          "dimension": "XYZM"
+        },
+        {
+          "srid": 4326,
+          "type": "POLYGON",
+          "children": [
+            {
+              "srid": 4326,
+              "type": "LINESTRING",
+              "children": [
+                {
+                  "srid": 4326,
+                  "type": "POINT",
+                  "dimension": "XYZM",
+                  "coordinates": [
+                    4,
+                    0,
+                    12.5,
+                    -7.25
+                  ]
+                },
+                {
+                  "srid": 4326,
+                  "type": "POINT",
+                  "dimension": "XYZM",
+                  "coordinates": [
+                    4,
+                    4,
+                    12.5,
+                    -7.25
+                  ]
+                },
+                {
+                  "srid": 4326,
+                  "type": "POINT",
+                  "dimension": "XYZM",
+                  "coordinates": [
+                    0,
+                    4,
+                    12.5,
+                    -7.25
+                  ]
+                },
+                {
+                  "srid": 4326,
+                  "type": "POINT",
+                  "dimension": "XYZM",
+                  "coordinates": [
+                    4,
+                    0,
+                    12.5,
+                    -7.25
+                  ]
+                }
+              ],
+              "dimension": "XYZM"
+            }
+          ],
+          "dimension": "XYZM"
+        }
+      ],
+      "dimension": "XYZM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#POLYHEDRALSURFACE-XYZM-4326-populated"
+  },
+  {
+    "id": "POLYHEDRALSURFACE-XYZM-4326-empty",
+    "data": "010f0000e0e610000000000000",
+    "graph": {
+      "srid": 4326,
+      "type": "POLYHEDRALSURFACE",
+      "children": [],
+      "dimension": "XYZM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#POLYHEDRALSURFACE-XYZM-4326-empty"
+  },
+  {
+    "id": "TRIANGLE-XY-0-populated",
+    "data": "0111000000010000000400000000000000000000000000000000000000000000000000104000000000000000000000000000000000000000000000104000000000000000000000000000000000",
+    "graph": {
+      "srid": 0,
+      "type": "TRIANGLE",
+      "children": [
+        {
+          "srid": 0,
+          "type": "LINESTRING",
+          "children": [
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                0,
+                0
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                4,
+                0
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                0,
+                4
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                0,
+                0
+              ]
+            }
+          ],
+          "dimension": "XY"
+        }
+      ],
+      "dimension": "XY"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#TRIANGLE-XY-0-populated"
+  },
+  {
+    "id": "TRIANGLE-XY-0-empty",
+    "data": "011100000000000000",
+    "graph": {
+      "srid": 0,
+      "type": "TRIANGLE",
+      "children": [],
+      "dimension": "XY"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#TRIANGLE-XY-0-empty"
+  },
+  {
+    "id": "TRIANGLE-XY-4326-populated",
+    "data": "0111000020e6100000010000000400000000000000000000000000000000000000000000000000104000000000000000000000000000000000000000000000104000000000000000000000000000000000",
+    "graph": {
+      "srid": 4326,
+      "type": "TRIANGLE",
+      "children": [
+        {
+          "srid": 4326,
+          "type": "LINESTRING",
+          "children": [
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                0,
+                0
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                4,
+                0
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                0,
+                4
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                0,
+                0
+              ]
+            }
+          ],
+          "dimension": "XY"
+        }
+      ],
+      "dimension": "XY"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#TRIANGLE-XY-4326-populated"
+  },
+  {
+    "id": "TRIANGLE-XY-4326-empty",
+    "data": "0111000020e610000000000000",
+    "graph": {
+      "srid": 4326,
+      "type": "TRIANGLE",
+      "children": [],
+      "dimension": "XY"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#TRIANGLE-XY-4326-empty"
+  },
+  {
+    "id": "TRIANGLE-XYM-0-populated",
+    "data": "01110000400100000004000000000000000000000000000000000000000000000000001dc0000000000000104000000000000000000000000000001dc0000000000000000000000000000010400000000000001dc0000000000000000000000000000000000000000000001dc0",
+    "graph": {
+      "srid": 0,
+      "type": "TRIANGLE",
+      "children": [
+        {
+          "srid": 0,
+          "type": "LINESTRING",
+          "children": [
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYM",
+              "coordinates": [
+                0,
+                0,
+                -7.25
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYM",
+              "coordinates": [
+                4,
+                0,
+                -7.25
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYM",
+              "coordinates": [
+                0,
+                4,
+                -7.25
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYM",
+              "coordinates": [
+                0,
+                0,
+                -7.25
+              ]
+            }
+          ],
+          "dimension": "XYM"
+        }
+      ],
+      "dimension": "XYM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#TRIANGLE-XYM-0-populated"
+  },
+  {
+    "id": "TRIANGLE-XYM-0-empty",
+    "data": "011100004000000000",
+    "graph": {
+      "srid": 0,
+      "type": "TRIANGLE",
+      "children": [],
+      "dimension": "XYM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#TRIANGLE-XYM-0-empty"
+  },
+  {
+    "id": "TRIANGLE-XYM-4326-populated",
+    "data": "0111000060e61000000100000004000000000000000000000000000000000000000000000000001dc0000000000000104000000000000000000000000000001dc0000000000000000000000000000010400000000000001dc0000000000000000000000000000000000000000000001dc0",
+    "graph": {
+      "srid": 4326,
+      "type": "TRIANGLE",
+      "children": [
+        {
+          "srid": 4326,
+          "type": "LINESTRING",
+          "children": [
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYM",
+              "coordinates": [
+                0,
+                0,
+                -7.25
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYM",
+              "coordinates": [
+                4,
+                0,
+                -7.25
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYM",
+              "coordinates": [
+                0,
+                4,
+                -7.25
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYM",
+              "coordinates": [
+                0,
+                0,
+                -7.25
+              ]
+            }
+          ],
+          "dimension": "XYM"
+        }
+      ],
+      "dimension": "XYM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#TRIANGLE-XYM-4326-populated"
+  },
+  {
+    "id": "TRIANGLE-XYM-4326-empty",
+    "data": "0111000060e610000000000000",
+    "graph": {
+      "srid": 4326,
+      "type": "TRIANGLE",
+      "children": [],
+      "dimension": "XYM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#TRIANGLE-XYM-4326-empty"
+  },
+  {
+    "id": "TRIANGLE-XYZ-0-populated",
+    "data": "01110000800100000004000000000000000000000000000000000000000000000000002940000000000000104000000000000000000000000000002940000000000000000000000000000010400000000000002940000000000000000000000000000000000000000000002940",
+    "graph": {
+      "srid": 0,
+      "type": "TRIANGLE",
+      "children": [
+        {
+          "srid": 0,
+          "type": "LINESTRING",
+          "children": [
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYZ",
+              "coordinates": [
+                0,
+                0,
+                12.5
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYZ",
+              "coordinates": [
+                4,
+                0,
+                12.5
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYZ",
+              "coordinates": [
+                0,
+                4,
+                12.5
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYZ",
+              "coordinates": [
+                0,
+                0,
+                12.5
+              ]
+            }
+          ],
+          "dimension": "XYZ"
+        }
+      ],
+      "dimension": "XYZ"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#TRIANGLE-XYZ-0-populated"
+  },
+  {
+    "id": "TRIANGLE-XYZ-0-empty",
+    "data": "011100008000000000",
+    "graph": {
+      "srid": 0,
+      "type": "TRIANGLE",
+      "children": [],
+      "dimension": "XYZ"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#TRIANGLE-XYZ-0-empty"
+  },
+  {
+    "id": "TRIANGLE-XYZ-4326-populated",
+    "data": "01110000a0e61000000100000004000000000000000000000000000000000000000000000000002940000000000000104000000000000000000000000000002940000000000000000000000000000010400000000000002940000000000000000000000000000000000000000000002940",
+    "graph": {
+      "srid": 4326,
+      "type": "TRIANGLE",
+      "children": [
+        {
+          "srid": 4326,
+          "type": "LINESTRING",
+          "children": [
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYZ",
+              "coordinates": [
+                0,
+                0,
+                12.5
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYZ",
+              "coordinates": [
+                4,
+                0,
+                12.5
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYZ",
+              "coordinates": [
+                0,
+                4,
+                12.5
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYZ",
+              "coordinates": [
+                0,
+                0,
+                12.5
+              ]
+            }
+          ],
+          "dimension": "XYZ"
+        }
+      ],
+      "dimension": "XYZ"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#TRIANGLE-XYZ-4326-populated"
+  },
+  {
+    "id": "TRIANGLE-XYZ-4326-empty",
+    "data": "01110000a0e610000000000000",
+    "graph": {
+      "srid": 4326,
+      "type": "TRIANGLE",
+      "children": [],
+      "dimension": "XYZ"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#TRIANGLE-XYZ-4326-empty"
+  },
+  {
+    "id": "TRIANGLE-XYZM-0-populated",
+    "data": "01110000c001000000040000000000000000000000000000000000000000000000000029400000000000001dc00000000000001040000000000000000000000000000029400000000000001dc00000000000000000000000000000104000000000000029400000000000001dc00000000000000000000000000000000000000000000029400000000000001dc0",
+    "graph": {
+      "srid": 0,
+      "type": "TRIANGLE",
+      "children": [
+        {
+          "srid": 0,
+          "type": "LINESTRING",
+          "children": [
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYZM",
+              "coordinates": [
+                0,
+                0,
+                12.5,
+                -7.25
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYZM",
+              "coordinates": [
+                4,
+                0,
+                12.5,
+                -7.25
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYZM",
+              "coordinates": [
+                0,
+                4,
+                12.5,
+                -7.25
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XYZM",
+              "coordinates": [
+                0,
+                0,
+                12.5,
+                -7.25
+              ]
+            }
+          ],
+          "dimension": "XYZM"
+        }
+      ],
+      "dimension": "XYZM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#TRIANGLE-XYZM-0-populated"
+  },
+  {
+    "id": "TRIANGLE-XYZM-0-empty",
+    "data": "01110000c000000000",
+    "graph": {
+      "srid": 0,
+      "type": "TRIANGLE",
+      "children": [],
+      "dimension": "XYZM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#TRIANGLE-XYZM-0-empty"
+  },
+  {
+    "id": "TRIANGLE-XYZM-4326-populated",
+    "data": "01110000e0e610000001000000040000000000000000000000000000000000000000000000000029400000000000001dc00000000000001040000000000000000000000000000029400000000000001dc00000000000000000000000000000104000000000000029400000000000001dc00000000000000000000000000000000000000000000029400000000000001dc0",
+    "graph": {
+      "srid": 4326,
+      "type": "TRIANGLE",
+      "children": [
+        {
+          "srid": 4326,
+          "type": "LINESTRING",
+          "children": [
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYZM",
+              "coordinates": [
+                0,
+                0,
+                12.5,
+                -7.25
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYZM",
+              "coordinates": [
+                4,
+                0,
+                12.5,
+                -7.25
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYZM",
+              "coordinates": [
+                0,
+                4,
+                12.5,
+                -7.25
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XYZM",
+              "coordinates": [
+                0,
+                0,
+                12.5,
+                -7.25
+              ]
+            }
+          ],
+          "dimension": "XYZM"
+        }
+      ],
+      "dimension": "XYZM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#TRIANGLE-XYZM-4326-populated"
+  },
+  {
+    "id": "TRIANGLE-XYZM-4326-empty",
+    "data": "01110000e0e610000000000000",
+    "graph": {
+      "srid": 4326,
+      "type": "TRIANGLE",
+      "children": [],
+      "dimension": "XYZM"
+    },
+    "source": "spatial-decoder:tests/Functional/Postgis/Ewkb/corpus.json#TRIANGLE-XYZM-4326-empty"
+  }
+]

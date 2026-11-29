@@ -8,3 +8,6 @@
 /quality/*/.phpcs-cache
 /.phpcs-cache
 /build/
+/.env.local
+/.env.*.local
+/.env.local.php

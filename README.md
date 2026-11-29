@@ -1,12 +1,12 @@
 # Spatial integration tests
 
 This independent test project installs LongitudeOne Spatial Encoder and Spatial Decoder together. It provides no library API for consumers. The
-initial scope covers interoperability between the v1 implementations. The installation smoke test checks that both components load in the same PHP
-process.
+initial scope covers interoperability between the v1 implementations. The suite checks exact data round trips and verifies explicit fixture graphs across the jointly supported strategies.
 
 ## Local execution
 
-Install PHP 8.4 or later in the 8.x series and Composer 2, then run these commands from the repository root.
+Install PHP 8.4 or later in the 8.x series, Composer 2, Python 3 and `pdo_mysql`. Start the disposable MySQL 8.4 service described in
+[Integration strategies and fixture guarantees](docs/test-strategies.md#live-mysql-oracle), then run:
 
 ```sh
 composer install

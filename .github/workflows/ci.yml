@@ -17,6 +17,24 @@ jobs:
     timeout-minutes: 15
     env:
       COMPOSER_NO_INTERACTION: '1'
+      MYSQL_DSN: mysql:host=127.0.0.1;port=3306;dbname=spatial_integration;charset=utf8mb4
+      MYSQL_USER: integration
+      MYSQL_PASSWORD: integration
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: integration-root
+          MYSQL_DATABASE: spatial_integration
+          MYSQL_USER: integration
+          MYSQL_PASSWORD: integration
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 --silent"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=30
     steps:
       - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
@@ -24,11 +42,13 @@ jobs:
           php-version: '8.4'
           coverage: none
           tools: composer:v2
-          extensions: dom, mbstring
+          extensions: dom, mbstring, pdo_mysql
       - name: Install recorded integration dependencies
         run: composer install --prefer-dist --no-interaction
       - name: Validate Composer metadata
         run: composer validate --strict
+      - name: Audit independent fixture graphs and representations
+        run: python3 scripts/verify-corpora.py
       - name: Run integration tests
         run: composer test-local
       - name: Update isolated PHP quality tools
