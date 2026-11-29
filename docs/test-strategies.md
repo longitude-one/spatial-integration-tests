@@ -157,6 +157,21 @@ they do not establish standards certification or extend supported capabilities.
 
 ## Live MySQL oracle
 
+Before PHPUnit, `audit/database-fixtures.py` checks the WKT/EWKT/WKB/EWKB
+corpora and official examples with PostGIS 3.5. In addition to exact EWKB and
+EWKT agreement with each independent graph, `ST_IsValid` must accept the parsed
+geometry. This includes linear collections and EMPTY values in every layout;
+PostGIS validity evaluates XY topology, not Z/M semantics or 3D surface validity.
+Triangle and PolyhedralSurface, populated or EMPTY, retain representation and
+local structural checks only: PostGIS's GEOS validity operation does not support
+these families. There are no per-fixture exceptions for supported linear types.
+
+A mandatory live regression constructs matching representations and an explicit
+graph of a self-intersecting polygon. It first proves the old exact comparison
+accepts the pair, then requires the actual presuite verifier to reject it in all
+four formats with `invalid geometry: Self-intersection`. This checks the server
+validity gate independently of the earlier Python structural checks.
+
 MySQL tests require MySQL **8.4** and `pdo_mysql`. Symfony Dotenv reads `.env` and
 ignored `.env.local`; process environment values take precedence. The committed
 credentials are for an isolated disposable test database only.

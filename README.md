@@ -56,6 +56,20 @@ also preserves coordinate order, dimension and SRID. MySQL constructs each
 geometry from its stored reference WKT and SRID and must reproduce its exact
 internal bytes.
 
+PostGIS also requires [`ST_IsValid`](https://postgis.net/docs/manual-3.5/ST_IsValid.html)
+for every supported linear geometry, including
+collections and EMPTY values, across WKT, EWKT, WKB, EWKB and the official XDR
+example. The check uses the server's 2D validity rules even for Z/M layouts.
+Triangle and PolyhedralSurface are the only deliberate family exceptions:
+PostGIS 3.5's GEOS validity operation does not support these geometry types.
+Their populated and EMPTY cases retain exact text/binary comparisons and the
+local structural audit; they are not reported as server-validated topologies.
+
+Before the corpus checks, a live regression verifies that a self-intersecting
+polygon's representation and graph agree exactly, then requires the same
+presuite verifier to reject it in WKT, EWKT, WKB and EWKB with a validity
+diagnostic. A shared invalid value cannot pass through representation agreement.
+
 The first run downloads the database images. Each server runs in a temporary
 container with no published port and is removed after its checks. PostGIS uses
 the amd64 image (Docker Desktop can emulate it on Apple Silicon).
