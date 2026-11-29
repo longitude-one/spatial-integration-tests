@@ -1,6 +1,8 @@
 # Spatial integration tests
 
-This independent test project installs LongitudeOne Spatial Encoder and Spatial Decoder together. It provides no library API for consumers. The initial scope covers interoperability between the v1 implementations. The installation smoke test checks that both components load in the same PHP process.
+This independent test project installs LongitudeOne Spatial Encoder and Spatial Decoder together. It provides no library API for consumers. The
+initial scope covers interoperability between the v1 implementations. The installation smoke test checks that both components load in the same PHP
+process.
 
 ## Local execution
 
@@ -11,6 +13,8 @@ composer install
 composer test-local
 ```
 
-Composer installs the revisions recorded in `composer.lock`. The suite prints the installed version and source revision of each component before PHPUnit runs. The lock file tracks snapshots of the v1 development branches because the tagged encoder currently requires an older Spatial Types release than the decoder.
+Composer installs the revisions recorded in `composer.lock`. The suite prints the installed version and source revision of each component before
+PHPUnit runs. The lock file tracks snapshots of the v1 development branches because the tagged encoder currently requires an older Spatial Types
+release than the decoder.
 
-Run `composer quality` to validate the manifest and lock file.
+See [Contributing](CONTRIBUTING.md) and [Quality tools](quality/README.md) for setup and checks.
