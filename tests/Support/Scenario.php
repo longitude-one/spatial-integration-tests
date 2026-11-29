@@ -36,7 +36,32 @@ final readonly class Scenario
      */
     public static function cases(string $strategy): iterable
     {
-        $json = file_get_contents(__DIR__.'/../Corpus/'.$strategy.'.json');
+        return self::load($strategy, __DIR__.'/../Corpus');
+    }
+
+    /**
+     * Load autonomous literal examples from official project documentation.
+     *
+     * @param string $strategy strategy corpus name
+     *
+     * @return iterable<string, array{self}>
+     */
+    public static function officialCases(string $strategy): iterable
+    {
+        return self::load($strategy, __DIR__.'/../Corpus/Official');
+    }
+
+    /**
+     * Read explicit data and independent graphs from one local corpus.
+     *
+     * @param string $strategy  strategy corpus name
+     * @param string $directory local corpus directory
+     *
+     * @return iterable<string, array{self}>
+     */
+    private static function load(string $strategy, string $directory): iterable
+    {
+        $json = file_get_contents($directory.'/'.$strategy.'.json');
         \assert(\is_string($json));
         $rows = json_decode($json, true, flags: \JSON_THROW_ON_ERROR);
         \assert(\is_array($rows));
@@ -47,7 +72,7 @@ final readonly class Scenario
             /** @var array<string, mixed> $graph */
             $graph = $row['graph'];
             $data = $row['data'];
-            if (\in_array($strategy, ['Wkb', 'Ewkb', 'MySQL'], true)) {
+            if (\in_array($strategy, ['Wkb', 'WkbXdr', 'Ewkb', 'MySQL'], true)) {
                 $data = hex2bin($data);
                 \assert(\is_string($data));
             }

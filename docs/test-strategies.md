@@ -19,6 +19,30 @@ JSON storage is decoded before the assertion. No output is normalized or repaire
 `DataMutationDetectionTest` appends one byte to each format's real output and
 requires the original `assertSame` to fail.
 
+## Object round trip — Story #5
+
+```text
+explicit graph → SpatialBuilder → initial object → Encoder → data → Decoder → final object
+                                                assertEquals(initial, final)
+```
+
+`ObjectRoundTripTest.php` in each strategy directory constructs the initial object
+from the committed graph, independently of every decoder. A fresh builder is
+configured explicitly for each node's type, dimension, SRID, spatial family and
+mutability. Its children are constructed recursively, including empty values,
+polygon rings, surface patches and nested collections. Integer JSON ordinates
+are materialized as floats before calling the spatial constructors.
+
+Each of the same 422 fixtures runs in all four representation configurations.
+The produced data must also equal the independent literal representation before
+it is decoded. Final object equality uses PHPUnit `assertEquals` directly, without
+custom comparator, tolerance or normalization. PHPUnit reports property and class
+differences with the named scenario/configuration.
+
+`ObjectMutationDetectionTest` first checks an actual round trip in each format,
+changes X on the returned mutable point and requires the unchanged `assertEquals`
+to fail. The MySQL object tests also require the live SQL oracle described below.
+
 ## Capability inventory
 
 The inventory describes the installed APIs and implementation, not a normative
@@ -72,12 +96,13 @@ to each SRID-4326 value. The source decoder's `MySQLProfileTest` independently
 uses the same Paris coordinates and raw bytes for both SRIDs and all four output
 configurations.
 
-`python3 scripts/import-corpora.py` reproduces the snapshots from sibling checkouts;
-it never calls either tested component. Review source revision/hash changes before
-accepting a re-import. Text spelling is authored from the independent graph at
-import time; tests read the resulting explicit strings. This is **not** runtime
-normalization of actual output. MySQL graphs are imported by an independent Python
-binary inspector from the encoder's literal bytes, then checked against live SQL.
+The committed JSON files are maintained directly as autonomous local corpora.
+No sibling checkout, upstream corpus, or import script is required. Source
+revisions and hashes record historical provenance, without an obligation to
+synchronize. Tests read explicit stored values and never normalize actual output.
+MySQL graphs accompany the copied literal bytes and are checked against live SQL.
+See [corpus maintenance](../tests/Corpus/README.md) for the review process and
+the limits of these guarantees.
 
 `composer verify-corpora` uses a separate Python implementation to recompute exact
 text and binary representations from the committed graphs and audit:
@@ -95,6 +120,40 @@ or a certification of ISO/OGC compliance. Vendor exports prove interoperability;
 their origin alone does not prove geometric validity. Empty values are intentional
 representation cases. Malformed/rejected sibling fixtures are not repurposed as
 valid round-trip inputs. No discrepancy was observed in this locked intersection.
+
+## Official published examples
+
+`tests/Corpus/Official/` adds ten independently documented examples from primary
+project and vendor documentation. These local JSON records require no network
+access or sibling checkout. Their provenance records the URL, manual version,
+section and consultation date; the graphs are authored from published coordinates.
+
+| Source | Explicit examples | Checks |
+| --- | --- | --- |
+| [MySQL 8.0 manual, section 13.4.3](https://dev.mysql.com/doc/refman/8.0/en/gis-data-formats.html) | Six WKT geometries, including polygon hole and collection; WKB point with negative Y | Literal WKT decoding, separate local canonical output; exact NDR bytes |
+| [PostGIS 3.5 ST_AsBinary examples](https://postgis.net/docs/manual-3.5/ST_AsBinary.html) | One polygon in NDR and XDR | Exact published NDR encoding and decoding; XDR decoding |
+| [GEOS WKB specification, Example](https://libgeos.org/specifications/wkb/#example) | Three-vertex LineString | Exact published NDR encoding and decoding |
+
+The WKT `data` strings preserve published spelling, including whitespace and
+unparenthesized MultiPoint members. Their separate `wkt` fields are explicitly
+local canonical encoder expectations, not quotations from the sources. Tests
+decode the original text against the independent graph, encode the graph against
+the local expectation, and apply strict round trips to that canonical expectation.
+No actual output is rewritten to match it. All four family/mutability configurations
+are exercised.
+
+WKB hex is transcribed from published bytes; wrapped lines and GEOS field
+annotations are joined without changing bytes. NDR examples check both component
+directions against the independent oracle and both strict round trips. The locked
+encoder cannot emit XDR, so the XDR example checks decoding only. WKB has no SRID;
+the PostGIS example's constructor SRID is consequently absent from its expected
+decoded graph.
+
+The independent local audit validates all ten graphs, the six local canonical
+WKT expectations, and all four binary representations. PHPUnit tests the original
+WKT literals directly. The MySQL manual's nested MultiPolygon example is not used
+as a valid topology fixture. Published examples supplement the larger matrix;
+they do not establish standards certification or extend supported capabilities.
 
 ## Live MySQL oracle
 

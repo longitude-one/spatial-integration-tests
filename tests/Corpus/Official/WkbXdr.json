@@ -1,0 +1,67 @@
+[
+  {
+    "id": "postgis-3.5-polygon-xdr",
+    "data": "000000000300000001000000050000000000000000000000000000000000000000000000003ff00000000000003ff00000000000003ff00000000000003ff0000000000000000000000000000000000000000000000000000000000000",
+    "graph": {
+      "type": "POLYGON",
+      "dimension": "XY",
+      "srid": 0,
+      "children": [
+        {
+          "type": "LINESTRING",
+          "dimension": "XY",
+          "srid": 0,
+          "children": [
+            {
+              "type": "POINT",
+              "dimension": "XY",
+              "srid": 0,
+              "coordinates": [
+                0,
+                0
+              ]
+            },
+            {
+              "type": "POINT",
+              "dimension": "XY",
+              "srid": 0,
+              "coordinates": [
+                0,
+                1
+              ]
+            },
+            {
+              "type": "POINT",
+              "dimension": "XY",
+              "srid": 0,
+              "coordinates": [
+                1,
+                1
+              ]
+            },
+            {
+              "type": "POINT",
+              "dimension": "XY",
+              "srid": 0,
+              "coordinates": [
+                1,
+                0
+              ]
+            },
+            {
+              "type": "POINT",
+              "dimension": "XY",
+              "srid": 0,
+              "coordinates": [
+                0,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "source": "https://postgis.net/docs/manual-3.5/ST_AsBinary.html",
+    "wkt": ""
+  }
+]

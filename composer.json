@@ -23,7 +23,7 @@
     "prefer-stable": true,
     "scripts": {
         "test-local": [
-            "@verify-corpora",
+            "@verify-databases",
             "@composer show longitude-one/spatial-encoder",
             "@composer show longitude-one/spatial-decoder",
             "@php vendor/bin/phpunit --bootstrap vendor/autoload.php tests"
@@ -63,6 +63,7 @@
             "@test-local",
             "@quality"
         ],
+        "verify-databases": "python3 audit/database-fixtures.py",
         "verify-corpora": "python3 scripts/verify-corpora.py"
     },
     "autoload-dev": {

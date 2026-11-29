@@ -47,9 +47,7 @@ jobs:
         run: composer install --prefer-dist --no-interaction
       - name: Validate Composer metadata
         run: composer validate --strict
-      - name: Audit independent fixture graphs and representations
-        run: python3 scripts/verify-corpora.py
-      - name: Run integration tests
+      - name: Validate fixtures with PostGIS and MySQL, then run integration tests
         run: composer test-local
       - name: Update isolated PHP quality tools
         run: composer update-tools --no-interaction

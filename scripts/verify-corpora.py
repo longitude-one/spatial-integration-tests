@@ -179,3 +179,27 @@ for strategy, expected_count in COUNTS.items():
         except AssertionError as error:
             raise AssertionError(strategy + '/' + row['id'] + ': ' + str(error)) from error
     print(strategy + ': ' + str(len(rows)) + ' independent graph, structure and representation checks passed')
+
+# Official examples are autonomous local records. WKT source spelling is tested
+# literally by PHPUnit; its separate local canonical expectation is audited here.
+for strategy, expected_count in {'Wkt': 6, 'Wkb': 3, 'WkbXdr': 1}.items():
+    rows = json.loads((ROOT / 'tests/Corpus/Official' / (strategy + '.json')).read_text())
+    assert len(rows) == expected_count
+    assert len({r['id'] for r in rows}) == len(rows)
+    for row in rows:
+        validate(row['graph'])
+        assert row['source'].startswith('https://')
+        if strategy == 'Wkt':
+            assert row['wkt'] == text(row['graph'])
+        elif strategy == 'Wkb':
+            assert row['data'] == binary(row['graph']).hex()
+        else:
+            # The single official XDR example is a one-ring XY polygon.
+            graph = row['graph']
+            assert graph['type'] == 'POLYGON' and graph['dimension'] == 'XY'
+            assert len(graph['children']) == 1
+            points = ring_points(graph['children'][0])
+            expected = struct.pack('>BIII', 0, 3, 1, len(points))
+            expected += b''.join(struct.pack('>dd', *p) for p in points)
+            assert row['data'] == expected.hex()
+    print('Official/' + strategy + ': ' + str(len(rows)) + ' local graph and representation checks passed')
