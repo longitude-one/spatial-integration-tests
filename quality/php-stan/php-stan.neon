@@ -1,0 +1,9 @@
+parameters:
+    level: 9
+    treatPhpDocTypesAsCertain: false
+    paths:
+        - ../../quality
+        - ../../tests
+    excludePaths:
+        analyseAndScan:
+            - ../*/vendor/*

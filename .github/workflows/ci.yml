@@ -1,0 +1,58 @@
+name: CI
+'on':
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  php:
+    name: PHP quality and tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      COMPOSER_NO_INTERACTION: '1'
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+          tools: composer:v2
+          extensions: dom, mbstring
+      - name: Install recorded integration dependencies
+        run: composer install --prefer-dist --no-interaction
+      - name: Validate Composer metadata
+        run: composer validate --strict
+      - name: Run integration tests
+        run: composer test-local
+      - name: Update isolated PHP quality tools
+        run: composer update-tools --no-interaction
+      - name: Check PHP formatting
+        run: composer cs-check
+      - name: Run PHPStan
+        run: composer phpstan
+      - name: Run PHPMD
+        run: composer phpmd
+      - name: Run PHP_CodeSniffer
+        run: composer phpcs
+      - name: Audit dependencies
+        run: composer audit-dependencies
+  markdown:
+    name: Markdown
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Install Markdown tools
+        run: npm install --ignore-scripts
+      - name: Check Markdown
+        run: npm run lint:markdown

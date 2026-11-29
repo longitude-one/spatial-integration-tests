@@ -1,2 +1,10 @@
 /vendor/
 /.phpunit.cache/
+/node_modules/
+/package-lock.json
+/quality/*/vendor/
+/quality/*/composer.lock
+/quality/*/.php_cs.cache
+/quality/*/.phpcs-cache
+/.phpcs-cache
+/build/
