@@ -1,0 +1,27 @@
+{
+    "name": "longitude-one/spatial-integration-tests",
+    "type": "project",
+    "description": "Independent integration tests for LongitudeOne Spatial Encoder and Spatial Decoder.",
+    "license": "MIT",
+    "repositories": [
+        {"type": "vcs", "url": "https://github.com/longitude-one/spatial-decoder"}
+    ],
+    "require": {
+        "php": "^8.4"
+    },
+    "require-dev": {
+        "longitude-one/spatial-decoder": "dev-main",
+        "longitude-one/spatial-encoder": "dev-main",
+        "phpunit/phpunit": "^13.2"
+    },
+    "minimum-stability": "RC",
+    "prefer-stable": true,
+    "scripts": {
+        "test-local": [
+            "@composer show longitude-one/spatial-encoder",
+            "@composer show longitude-one/spatial-decoder",
+            "@php vendor/bin/phpunit --bootstrap vendor/autoload.php tests"
+        ],
+        "quality": "@composer validate --strict"
+    }
+}
