@@ -47,8 +47,6 @@ jobs:
         run: composer install --prefer-dist --no-interaction
       - name: Validate Composer metadata
         run: composer validate --strict
-      - name: Verify integration campaign decisions
-        run: python3 -B -m unittest discover -s campaigns
       - name: Validate fixtures with PostGIS and MySQL, then run integration tests
         run: composer test-local
       - name: Update isolated PHP quality tools

@@ -24,13 +24,13 @@ In GitHub, open **Actions → Integration campaigns → Run workflow**, select a
 and enable **Run tests even when inputs match the last success** to force execution.
 The workflow is available for manual dispatch once it is on the default branch.
 
-With Python 3.9+, Git, PHP, Composer, Docker and Buildx installed, run the same
+With PHP 8.4 or newer, Git, tar, Composer, Docker and Buildx installed, run the same
 campaign locally from a committed suite revision.
 
 ```sh
-python3 campaigns/run.py nightly
-python3 campaigns/run.py nightly --previous build/campaigns/nightly.json
-python3 campaigns/run.py weekly --force
+php campaigns/run.php nightly
+php campaigns/run.php nightly --previous build/campaigns/nightly.json
+php campaigns/run.php weekly --force
 ```
 
 Local runs only reuse a report supplied with `--previous`. Each command writes

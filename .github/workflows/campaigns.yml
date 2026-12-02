@@ -46,7 +46,7 @@ jobs:
         run: |
           args=("$CAMPAIGN" --github-history)
           if [[ "$FORCE" == "true" || "$GITHUB_RUN_ATTEMPT" -gt 1 ]]; then args+=(--force); fi
-          python3 campaigns/run.py "${args[@]}"
+          php campaigns/run.php "${args[@]}"
       - name: Publish campaign report
         if: always()
         uses: actions/upload-artifact@v7
