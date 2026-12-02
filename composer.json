@@ -4,7 +4,10 @@
     "description": "Independent integration tests for LongitudeOne Spatial Encoder and Spatial Decoder.",
     "license": "MIT",
     "repositories": [
-        {"type": "vcs", "url": "https://github.com/longitude-one/spatial-decoder"}
+        {
+            "type": "vcs",
+            "url": "https://github.com/longitude-one/spatial-decoder"
+        }
     ],
     "require": {
         "php": "^8.4"
@@ -12,12 +15,15 @@
     "require-dev": {
         "longitude-one/spatial-decoder": "dev-main",
         "longitude-one/spatial-encoder": "dev-main",
-        "phpunit/phpunit": "^13.2"
+        "phpunit/phpunit": "^13.2",
+        "symfony/dotenv": "^7.4 || ^8.0",
+        "ext-pdo_mysql": "*"
     },
     "minimum-stability": "RC",
     "prefer-stable": true,
     "scripts": {
         "test-local": [
+            "@verify-databases",
             "@composer show longitude-one/spatial-encoder",
             "@composer show longitude-one/spatial-decoder",
             "@php vendor/bin/phpunit --bootstrap vendor/autoload.php tests"
@@ -56,6 +62,13 @@
             "@audit-dependencies",
             "@test-local",
             "@quality"
-        ]
+        ],
+        "verify-databases": "@php audit/database-fixtures.php",
+        "verify-corpora": "@php audit/verify-corpora.php"
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "LongitudeOne\\SpatialIntegrationTests\\Tests\\": "tests/"
+        }
     }
 }

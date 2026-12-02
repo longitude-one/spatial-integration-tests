@@ -1,0 +1,49 @@
+{
+  "consulted": "2026-11-29",
+  "sources": [
+    {
+      "url": "https://dev.mysql.com/doc/refman/8.0/en/gis-data-formats.html",
+      "version": "MySQL 8.0 Reference Manual",
+      "section": "13.4.3 Supported Spatial Data Formats / WKT and WKB",
+      "case_ids": [
+        "mysql-8-point",
+        "mysql-8-line",
+        "mysql-8-polygon-hole",
+        "mysql-8-multipoint",
+        "mysql-8-multiline",
+        "mysql-8-collection",
+        "mysql-8-point-ndr"
+      ]
+    },
+    {
+      "url": "https://postgis.net/docs/manual-3.5/ST_AsBinary.html",
+      "version": "PostGIS manual 3.5",
+      "section": "ST_AsBinary / Examples",
+      "case_ids": [
+        "postgis-3.5-polygon-ndr",
+        "postgis-3.5-polygon-xdr"
+      ]
+    },
+    {
+      "url": "https://libgeos.org/specifications/wkb/",
+      "version": "GEOS online specification (unversioned)",
+      "section": "Standard WKB / Example",
+      "case_ids": [
+        "geos-line-ndr"
+      ]
+    }
+  ],
+  "adaptations": [
+    "WKT data preserves source spelling; wkt is an independently authored local canonical encoder expectation, not a source quotation.",
+    "WKB hex joins published wrapped lines or annotated fields and uses lowercase; no bytes are changed.",
+    "WKB carries no SRID: expected graphs use 0 although PostGIS example constructor specifies 4326.",
+    "Geometry graphs are authored locally from the published coordinates, independently of both PHP components."
+  ],
+  "excluded": [
+    "MySQL WKT MULTIPOLYGON example: the second polygon lies inside the first; do not present it as a valid nonoverlapping MultiPolygon."
+  ],
+  "coverage_limits": [
+    "These are official vendor/project examples, not a normative standards certification.",
+    "Locked encoder emits only NDR. Official XDR is checked by decoding only, without claiming an XDR round trip."
+  ]
+}

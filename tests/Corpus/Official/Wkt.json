@@ -1,0 +1,342 @@
+[
+  {
+    "id": "mysql-8-point",
+    "data": "POINT(15 20)",
+    "graph": {
+      "type": "POINT",
+      "dimension": "XY",
+      "srid": 0,
+      "coordinates": [
+        15,
+        20
+      ]
+    },
+    "source": "https://dev.mysql.com/doc/refman/8.0/en/gis-data-formats.html",
+    "wkt": "POINT (15 20)"
+  },
+  {
+    "id": "mysql-8-line",
+    "data": "LINESTRING(0 0, 10 10, 20 25, 50 60)",
+    "graph": {
+      "type": "LINESTRING",
+      "dimension": "XY",
+      "srid": 0,
+      "children": [
+        {
+          "type": "POINT",
+          "dimension": "XY",
+          "srid": 0,
+          "coordinates": [
+            0,
+            0
+          ]
+        },
+        {
+          "type": "POINT",
+          "dimension": "XY",
+          "srid": 0,
+          "coordinates": [
+            10,
+            10
+          ]
+        },
+        {
+          "type": "POINT",
+          "dimension": "XY",
+          "srid": 0,
+          "coordinates": [
+            20,
+            25
+          ]
+        },
+        {
+          "type": "POINT",
+          "dimension": "XY",
+          "srid": 0,
+          "coordinates": [
+            50,
+            60
+          ]
+        }
+      ]
+    },
+    "source": "https://dev.mysql.com/doc/refman/8.0/en/gis-data-formats.html",
+    "wkt": "LINESTRING (0 0, 10 10, 20 25, 50 60)"
+  },
+  {
+    "id": "mysql-8-polygon-hole",
+    "data": "POLYGON((0 0,10 0,10 10,0 10,0 0),(5 5,7 5,7 7,5 7, 5 5))",
+    "graph": {
+      "type": "POLYGON",
+      "dimension": "XY",
+      "srid": 0,
+      "children": [
+        {
+          "type": "LINESTRING",
+          "dimension": "XY",
+          "srid": 0,
+          "children": [
+            {
+              "type": "POINT",
+              "dimension": "XY",
+              "srid": 0,
+              "coordinates": [
+                0,
+                0
+              ]
+            },
+            {
+              "type": "POINT",
+              "dimension": "XY",
+              "srid": 0,
+              "coordinates": [
+                10,
+                0
+              ]
+            },
+            {
+              "type": "POINT",
+              "dimension": "XY",
+              "srid": 0,
+              "coordinates": [
+                10,
+                10
+              ]
+            },
+            {
+              "type": "POINT",
+              "dimension": "XY",
+              "srid": 0,
+              "coordinates": [
+                0,
+                10
+              ]
+            },
+            {
+              "type": "POINT",
+              "dimension": "XY",
+              "srid": 0,
+              "coordinates": [
+                0,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "type": "LINESTRING",
+          "dimension": "XY",
+          "srid": 0,
+          "children": [
+            {
+              "type": "POINT",
+              "dimension": "XY",
+              "srid": 0,
+              "coordinates": [
+                5,
+                5
+              ]
+            },
+            {
+              "type": "POINT",
+              "dimension": "XY",
+              "srid": 0,
+              "coordinates": [
+                7,
+                5
+              ]
+            },
+            {
+              "type": "POINT",
+              "dimension": "XY",
+              "srid": 0,
+              "coordinates": [
+                7,
+                7
+              ]
+            },
+            {
+              "type": "POINT",
+              "dimension": "XY",
+              "srid": 0,
+              "coordinates": [
+                5,
+                7
+              ]
+            },
+            {
+              "type": "POINT",
+              "dimension": "XY",
+              "srid": 0,
+              "coordinates": [
+                5,
+                5
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "source": "https://dev.mysql.com/doc/refman/8.0/en/gis-data-formats.html",
+    "wkt": "POLYGON ((0 0, 10 0, 10 10, 0 10, 0 0), (5 5, 7 5, 7 7, 5 7, 5 5))"
+  },
+  {
+    "id": "mysql-8-multipoint",
+    "data": "MULTIPOINT(0 0, 20 20, 60 60)",
+    "graph": {
+      "type": "MULTIPOINT",
+      "dimension": "XY",
+      "srid": 0,
+      "children": [
+        {
+          "type": "POINT",
+          "dimension": "XY",
+          "srid": 0,
+          "coordinates": [
+            0,
+            0
+          ]
+        },
+        {
+          "type": "POINT",
+          "dimension": "XY",
+          "srid": 0,
+          "coordinates": [
+            20,
+            20
+          ]
+        },
+        {
+          "type": "POINT",
+          "dimension": "XY",
+          "srid": 0,
+          "coordinates": [
+            60,
+            60
+          ]
+        }
+      ]
+    },
+    "source": "https://dev.mysql.com/doc/refman/8.0/en/gis-data-formats.html",
+    "wkt": "MULTIPOINT ((0 0), (20 20), (60 60))"
+  },
+  {
+    "id": "mysql-8-multiline",
+    "data": "MULTILINESTRING((10 10, 20 20), (15 15, 30 15))",
+    "graph": {
+      "type": "MULTILINESTRING",
+      "dimension": "XY",
+      "srid": 0,
+      "children": [
+        {
+          "type": "LINESTRING",
+          "dimension": "XY",
+          "srid": 0,
+          "children": [
+            {
+              "type": "POINT",
+              "dimension": "XY",
+              "srid": 0,
+              "coordinates": [
+                10,
+                10
+              ]
+            },
+            {
+              "type": "POINT",
+              "dimension": "XY",
+              "srid": 0,
+              "coordinates": [
+                20,
+                20
+              ]
+            }
+          ]
+        },
+        {
+          "type": "LINESTRING",
+          "dimension": "XY",
+          "srid": 0,
+          "children": [
+            {
+              "type": "POINT",
+              "dimension": "XY",
+              "srid": 0,
+              "coordinates": [
+                15,
+                15
+              ]
+            },
+            {
+              "type": "POINT",
+              "dimension": "XY",
+              "srid": 0,
+              "coordinates": [
+                30,
+                15
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "source": "https://dev.mysql.com/doc/refman/8.0/en/gis-data-formats.html",
+    "wkt": "MULTILINESTRING ((10 10, 20 20), (15 15, 30 15))"
+  },
+  {
+    "id": "mysql-8-collection",
+    "data": "GEOMETRYCOLLECTION(POINT(10 10), POINT(30 30), LINESTRING(15 15, 20 20))",
+    "graph": {
+      "type": "GEOMETRYCOLLECTION",
+      "dimension": "XY",
+      "srid": 0,
+      "children": [
+        {
+          "type": "POINT",
+          "dimension": "XY",
+          "srid": 0,
+          "coordinates": [
+            10,
+            10
+          ]
+        },
+        {
+          "type": "POINT",
+          "dimension": "XY",
+          "srid": 0,
+          "coordinates": [
+            30,
+            30
+          ]
+        },
+        {
+          "type": "LINESTRING",
+          "dimension": "XY",
+          "srid": 0,
+          "children": [
+            {
+              "type": "POINT",
+              "dimension": "XY",
+              "srid": 0,
+              "coordinates": [
+                15,
+                15
+              ]
+            },
+            {
+              "type": "POINT",
+              "dimension": "XY",
+              "srid": 0,
+              "coordinates": [
+                20,
+                20
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "source": "https://dev.mysql.com/doc/refman/8.0/en/gis-data-formats.html",
+    "wkt": "GEOMETRYCOLLECTION (POINT (10 10), POINT (30 30), LINESTRING (15 15, 20 20))"
+  }
+]

@@ -1,0 +1,1512 @@
+[
+  {
+    "id": "testGeometryCollection-SRID-0",
+    "data": "000000000107000000020000000101000000000000000000f03f00000000000000400102000000020000000000000000000000000000000000000000000000000000400000000000000840",
+    "graph": {
+      "srid": 0,
+      "type": "GEOMETRYCOLLECTION",
+      "dimension": "XY",
+      "children": [
+        {
+          "srid": 0,
+          "type": "POINT",
+          "dimension": "XY",
+          "coordinates": [
+            1.0,
+            2.0
+          ]
+        },
+        {
+          "srid": 0,
+          "type": "LINESTRING",
+          "dimension": "XY",
+          "children": [
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                2.0,
+                3.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "wkt": "GEOMETRYCOLLECTION(POINT(1 2),LINESTRING(0 0,2 3))",
+    "source": "spatial-encoder:tests/Unit/Strategy/MySQL/GeometryCoordinateOrderTest.php#testGeometryCollection"
+  },
+  {
+    "id": "testGeometryCollection-SRID-4326",
+    "data": "e61000000107000000020000000101000000000000000000f03f00000000000000400102000000020000000000000000000000000000000000000000000000000000400000000000000840",
+    "graph": {
+      "srid": 4326,
+      "type": "GEOMETRYCOLLECTION",
+      "dimension": "XY",
+      "children": [
+        {
+          "srid": 4326,
+          "type": "POINT",
+          "dimension": "XY",
+          "coordinates": [
+            1.0,
+            2.0
+          ]
+        },
+        {
+          "srid": 4326,
+          "type": "LINESTRING",
+          "dimension": "XY",
+          "children": [
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                2.0,
+                3.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "wkt": "GEOMETRYCOLLECTION(POINT(1 2),LINESTRING(0 0,2 3))",
+    "source": "spatial-encoder:tests/Unit/Strategy/MySQL/GeometryCoordinateOrderTest.php#testGeometryCollection"
+  },
+  {
+    "id": "testGeometryCollectionEmpty-SRID-0",
+    "data": "00000000010700000000000000",
+    "graph": {
+      "srid": 0,
+      "type": "GEOMETRYCOLLECTION",
+      "dimension": "XY",
+      "children": []
+    },
+    "wkt": "GEOMETRYCOLLECTION EMPTY",
+    "source": "spatial-encoder:tests/Unit/Strategy/MySQL/GeometryCoordinateOrderTest.php#testGeometryCollectionEmpty"
+  },
+  {
+    "id": "testGeometryCollectionEmpty-SRID-4326",
+    "data": "e6100000010700000000000000",
+    "graph": {
+      "srid": 4326,
+      "type": "GEOMETRYCOLLECTION",
+      "dimension": "XY",
+      "children": []
+    },
+    "wkt": "GEOMETRYCOLLECTION EMPTY",
+    "source": "spatial-encoder:tests/Unit/Strategy/MySQL/GeometryCoordinateOrderTest.php#testGeometryCollectionEmpty"
+  },
+  {
+    "id": "testLineString-SRID-0",
+    "data": "0000000001020000000300000000000000000000000000000000000000000000000000004000000000000008400000000000001040000000000000f03f",
+    "graph": {
+      "srid": 0,
+      "type": "LINESTRING",
+      "dimension": "XY",
+      "children": [
+        {
+          "srid": 0,
+          "type": "POINT",
+          "dimension": "XY",
+          "coordinates": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "srid": 0,
+          "type": "POINT",
+          "dimension": "XY",
+          "coordinates": [
+            2.0,
+            3.0
+          ]
+        },
+        {
+          "srid": 0,
+          "type": "POINT",
+          "dimension": "XY",
+          "coordinates": [
+            4.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    "wkt": "LINESTRING(0 0,2 3,4 1)",
+    "source": "spatial-encoder:tests/Unit/Strategy/MySQL/GeometryCoordinateOrderTest.php#testLineString"
+  },
+  {
+    "id": "testLineString-SRID-4326",
+    "data": "e610000001020000000300000000000000000000000000000000000000000000000000004000000000000008400000000000001040000000000000f03f",
+    "graph": {
+      "srid": 4326,
+      "type": "LINESTRING",
+      "dimension": "XY",
+      "children": [
+        {
+          "srid": 4326,
+          "type": "POINT",
+          "dimension": "XY",
+          "coordinates": [
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "srid": 4326,
+          "type": "POINT",
+          "dimension": "XY",
+          "coordinates": [
+            2.0,
+            3.0
+          ]
+        },
+        {
+          "srid": 4326,
+          "type": "POINT",
+          "dimension": "XY",
+          "coordinates": [
+            4.0,
+            1.0
+          ]
+        }
+      ]
+    },
+    "wkt": "LINESTRING(0 0,2 3,4 1)",
+    "source": "spatial-encoder:tests/Unit/Strategy/MySQL/GeometryCoordinateOrderTest.php#testLineString"
+  },
+  {
+    "id": "testMultiLineString-SRID-0",
+    "data": "0000000001050000000200000001020000000200000000000000000000000000000000000000000000000000004000000000000008400102000000020000000000000000001040000000000000f03f00000000000014400000000000000040",
+    "graph": {
+      "srid": 0,
+      "type": "MULTILINESTRING",
+      "dimension": "XY",
+      "children": [
+        {
+          "srid": 0,
+          "type": "LINESTRING",
+          "dimension": "XY",
+          "children": [
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                2.0,
+                3.0
+              ]
+            }
+          ]
+        },
+        {
+          "srid": 0,
+          "type": "LINESTRING",
+          "dimension": "XY",
+          "children": [
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                4.0,
+                1.0
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                5.0,
+                2.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "wkt": "MULTILINESTRING((0 0,2 3),(4 1,5 2))",
+    "source": "spatial-encoder:tests/Unit/Strategy/MySQL/GeometryCoordinateOrderTest.php#testMultiLineString"
+  },
+  {
+    "id": "testMultiLineString-SRID-4326",
+    "data": "e610000001050000000200000001020000000200000000000000000000000000000000000000000000000000004000000000000008400102000000020000000000000000001040000000000000f03f00000000000014400000000000000040",
+    "graph": {
+      "srid": 4326,
+      "type": "MULTILINESTRING",
+      "dimension": "XY",
+      "children": [
+        {
+          "srid": 4326,
+          "type": "LINESTRING",
+          "dimension": "XY",
+          "children": [
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                2.0,
+                3.0
+              ]
+            }
+          ]
+        },
+        {
+          "srid": 4326,
+          "type": "LINESTRING",
+          "dimension": "XY",
+          "children": [
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                4.0,
+                1.0
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                5.0,
+                2.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "wkt": "MULTILINESTRING((0 0,2 3),(4 1,5 2))",
+    "source": "spatial-encoder:tests/Unit/Strategy/MySQL/GeometryCoordinateOrderTest.php#testMultiLineString"
+  },
+  {
+    "id": "testMultiPoint-SRID-0",
+    "data": "000000000104000000020000000101000000000000000000f03f0000000000000040010100000000000000000008400000000000001040",
+    "graph": {
+      "srid": 0,
+      "type": "MULTIPOINT",
+      "dimension": "XY",
+      "children": [
+        {
+          "srid": 0,
+          "type": "POINT",
+          "dimension": "XY",
+          "coordinates": [
+            1.0,
+            2.0
+          ]
+        },
+        {
+          "srid": 0,
+          "type": "POINT",
+          "dimension": "XY",
+          "coordinates": [
+            3.0,
+            4.0
+          ]
+        }
+      ]
+    },
+    "wkt": "MULTIPOINT((1 2),(3 4))",
+    "source": "spatial-encoder:tests/Unit/Strategy/MySQL/GeometryCoordinateOrderTest.php#testMultiPoint"
+  },
+  {
+    "id": "testMultiPoint-SRID-4326",
+    "data": "e61000000104000000020000000101000000000000000000f03f0000000000000040010100000000000000000008400000000000001040",
+    "graph": {
+      "srid": 4326,
+      "type": "MULTIPOINT",
+      "dimension": "XY",
+      "children": [
+        {
+          "srid": 4326,
+          "type": "POINT",
+          "dimension": "XY",
+          "coordinates": [
+            1.0,
+            2.0
+          ]
+        },
+        {
+          "srid": 4326,
+          "type": "POINT",
+          "dimension": "XY",
+          "coordinates": [
+            3.0,
+            4.0
+          ]
+        }
+      ]
+    },
+    "wkt": "MULTIPOINT((1 2),(3 4))",
+    "source": "spatial-encoder:tests/Unit/Strategy/MySQL/GeometryCoordinateOrderTest.php#testMultiPoint"
+  },
+  {
+    "id": "testMultiPolygon-SRID-0",
+    "data": "0000000001060000000200000001030000000100000004000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000040000000000000000000000000000000000103000000010000000400000000000000000008400000000000000840000000000000144000000000000008400000000000000840000000000000144000000000000008400000000000000840",
+    "graph": {
+      "srid": 0,
+      "type": "MULTIPOLYGON",
+      "dimension": "XY",
+      "children": [
+        {
+          "srid": 0,
+          "type": "POLYGON",
+          "dimension": "XY",
+          "children": [
+            {
+              "srid": 0,
+              "type": "LINESTRING",
+              "dimension": "XY",
+              "children": [
+                {
+                  "srid": 0,
+                  "type": "POINT",
+                  "dimension": "XY",
+                  "coordinates": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                {
+                  "srid": 0,
+                  "type": "POINT",
+                  "dimension": "XY",
+                  "coordinates": [
+                    2.0,
+                    0.0
+                  ]
+                },
+                {
+                  "srid": 0,
+                  "type": "POINT",
+                  "dimension": "XY",
+                  "coordinates": [
+                    0.0,
+                    2.0
+                  ]
+                },
+                {
+                  "srid": 0,
+                  "type": "POINT",
+                  "dimension": "XY",
+                  "coordinates": [
+                    0.0,
+                    0.0
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "srid": 0,
+          "type": "POLYGON",
+          "dimension": "XY",
+          "children": [
+            {
+              "srid": 0,
+              "type": "LINESTRING",
+              "dimension": "XY",
+              "children": [
+                {
+                  "srid": 0,
+                  "type": "POINT",
+                  "dimension": "XY",
+                  "coordinates": [
+                    3.0,
+                    3.0
+                  ]
+                },
+                {
+                  "srid": 0,
+                  "type": "POINT",
+                  "dimension": "XY",
+                  "coordinates": [
+                    5.0,
+                    3.0
+                  ]
+                },
+                {
+                  "srid": 0,
+                  "type": "POINT",
+                  "dimension": "XY",
+                  "coordinates": [
+                    3.0,
+                    5.0
+                  ]
+                },
+                {
+                  "srid": 0,
+                  "type": "POINT",
+                  "dimension": "XY",
+                  "coordinates": [
+                    3.0,
+                    3.0
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "wkt": "MULTIPOLYGON(((0 0,2 0,0 2,0 0)),((3 3,5 3,3 5,3 3)))",
+    "source": "spatial-encoder:tests/Unit/Strategy/MySQL/GeometryCoordinateOrderTest.php#testMultiPolygon"
+  },
+  {
+    "id": "testMultiPolygon-SRID-4326",
+    "data": "e610000001060000000200000001030000000100000004000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000040000000000000000000000000000000000103000000010000000400000000000000000008400000000000000840000000000000144000000000000008400000000000000840000000000000144000000000000008400000000000000840",
+    "graph": {
+      "srid": 4326,
+      "type": "MULTIPOLYGON",
+      "dimension": "XY",
+      "children": [
+        {
+          "srid": 4326,
+          "type": "POLYGON",
+          "dimension": "XY",
+          "children": [
+            {
+              "srid": 4326,
+              "type": "LINESTRING",
+              "dimension": "XY",
+              "children": [
+                {
+                  "srid": 4326,
+                  "type": "POINT",
+                  "dimension": "XY",
+                  "coordinates": [
+                    0.0,
+                    0.0
+                  ]
+                },
+                {
+                  "srid": 4326,
+                  "type": "POINT",
+                  "dimension": "XY",
+                  "coordinates": [
+                    2.0,
+                    0.0
+                  ]
+                },
+                {
+                  "srid": 4326,
+                  "type": "POINT",
+                  "dimension": "XY",
+                  "coordinates": [
+                    0.0,
+                    2.0
+                  ]
+                },
+                {
+                  "srid": 4326,
+                  "type": "POINT",
+                  "dimension": "XY",
+                  "coordinates": [
+                    0.0,
+                    0.0
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "srid": 4326,
+          "type": "POLYGON",
+          "dimension": "XY",
+          "children": [
+            {
+              "srid": 4326,
+              "type": "LINESTRING",
+              "dimension": "XY",
+              "children": [
+                {
+                  "srid": 4326,
+                  "type": "POINT",
+                  "dimension": "XY",
+                  "coordinates": [
+                    3.0,
+                    3.0
+                  ]
+                },
+                {
+                  "srid": 4326,
+                  "type": "POINT",
+                  "dimension": "XY",
+                  "coordinates": [
+                    5.0,
+                    3.0
+                  ]
+                },
+                {
+                  "srid": 4326,
+                  "type": "POINT",
+                  "dimension": "XY",
+                  "coordinates": [
+                    3.0,
+                    5.0
+                  ]
+                },
+                {
+                  "srid": 4326,
+                  "type": "POINT",
+                  "dimension": "XY",
+                  "coordinates": [
+                    3.0,
+                    3.0
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "wkt": "MULTIPOLYGON(((0 0,2 0,0 2,0 0)),((3 3,5 3,3 5,3 3)))",
+    "source": "spatial-encoder:tests/Unit/Strategy/MySQL/GeometryCoordinateOrderTest.php#testMultiPolygon"
+  },
+  {
+    "id": "testNestedCollection-SRID-0",
+    "data": "000000000107000000020000000101000000cdcccccccccc0240ae47e17a146e4840010700000001000000010700000000000000",
+    "graph": {
+      "srid": 0,
+      "type": "GEOMETRYCOLLECTION",
+      "dimension": "XY",
+      "children": [
+        {
+          "srid": 0,
+          "type": "POINT",
+          "dimension": "XY",
+          "coordinates": [
+            2.35,
+            48.86
+          ]
+        },
+        {
+          "srid": 0,
+          "type": "GEOMETRYCOLLECTION",
+          "dimension": "XY",
+          "children": [
+            {
+              "srid": 0,
+              "type": "GEOMETRYCOLLECTION",
+              "dimension": "XY",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "wkt": "GEOMETRYCOLLECTION(POINT(2.35 48.86),GEOMETRYCOLLECTION(GEOMETRYCOLLECTION EMPTY))",
+    "source": "spatial-encoder:tests/Unit/Strategy/MySQL/GeometryCoordinateOrderTest.php#testNestedCollection"
+  },
+  {
+    "id": "testNestedCollection-SRID-4326",
+    "data": "e61000000107000000020000000101000000cdcccccccccc0240ae47e17a146e4840010700000001000000010700000000000000",
+    "graph": {
+      "srid": 4326,
+      "type": "GEOMETRYCOLLECTION",
+      "dimension": "XY",
+      "children": [
+        {
+          "srid": 4326,
+          "type": "POINT",
+          "dimension": "XY",
+          "coordinates": [
+            2.35,
+            48.86
+          ]
+        },
+        {
+          "srid": 4326,
+          "type": "GEOMETRYCOLLECTION",
+          "dimension": "XY",
+          "children": [
+            {
+              "srid": 4326,
+              "type": "GEOMETRYCOLLECTION",
+              "dimension": "XY",
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    "wkt": "GEOMETRYCOLLECTION(POINT(2.35 48.86),GEOMETRYCOLLECTION(GEOMETRYCOLLECTION EMPTY))",
+    "source": "spatial-encoder:tests/Unit/Strategy/MySQL/GeometryCoordinateOrderTest.php#testNestedCollection"
+  },
+  {
+    "id": "testNestedMultiLineStringWithEmptyCollection-SRID-0",
+    "data": "0000000001070000000200000001070000000000000001070000000100000001050000000200000001020000000200000000000000000000000000000000000000000000000000004000000000000008400102000000020000000000000000001040000000000000f03f00000000000014400000000000000040",
+    "graph": {
+      "srid": 0,
+      "type": "GEOMETRYCOLLECTION",
+      "dimension": "XY",
+      "children": [
+        {
+          "srid": 0,
+          "type": "GEOMETRYCOLLECTION",
+          "dimension": "XY",
+          "children": []
+        },
+        {
+          "srid": 0,
+          "type": "GEOMETRYCOLLECTION",
+          "dimension": "XY",
+          "children": [
+            {
+              "srid": 0,
+              "type": "MULTILINESTRING",
+              "dimension": "XY",
+              "children": [
+                {
+                  "srid": 0,
+                  "type": "LINESTRING",
+                  "dimension": "XY",
+                  "children": [
+                    {
+                      "srid": 0,
+                      "type": "POINT",
+                      "dimension": "XY",
+                      "coordinates": [
+                        0.0,
+                        0.0
+                      ]
+                    },
+                    {
+                      "srid": 0,
+                      "type": "POINT",
+                      "dimension": "XY",
+                      "coordinates": [
+                        2.0,
+                        3.0
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "srid": 0,
+                  "type": "LINESTRING",
+                  "dimension": "XY",
+                  "children": [
+                    {
+                      "srid": 0,
+                      "type": "POINT",
+                      "dimension": "XY",
+                      "coordinates": [
+                        4.0,
+                        1.0
+                      ]
+                    },
+                    {
+                      "srid": 0,
+                      "type": "POINT",
+                      "dimension": "XY",
+                      "coordinates": [
+                        5.0,
+                        2.0
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "wkt": "GEOMETRYCOLLECTION(GEOMETRYCOLLECTION EMPTY,GEOMETRYCOLLECTION(MULTILINESTRING((0 0,2 3),(4 1,5 2))))",
+    "source": "spatial-encoder:tests/Unit/Strategy/MySQL/GeometryCoordinateOrderTest.php#testNestedMultiLineStringWithEmptyCollection"
+  },
+  {
+    "id": "testNestedMultiLineStringWithEmptyCollection-SRID-4326",
+    "data": "e610000001070000000200000001070000000000000001070000000100000001050000000200000001020000000200000000000000000000000000000000000000000000000000004000000000000008400102000000020000000000000000001040000000000000f03f00000000000014400000000000000040",
+    "graph": {
+      "srid": 4326,
+      "type": "GEOMETRYCOLLECTION",
+      "dimension": "XY",
+      "children": [
+        {
+          "srid": 4326,
+          "type": "GEOMETRYCOLLECTION",
+          "dimension": "XY",
+          "children": []
+        },
+        {
+          "srid": 4326,
+          "type": "GEOMETRYCOLLECTION",
+          "dimension": "XY",
+          "children": [
+            {
+              "srid": 4326,
+              "type": "MULTILINESTRING",
+              "dimension": "XY",
+              "children": [
+                {
+                  "srid": 4326,
+                  "type": "LINESTRING",
+                  "dimension": "XY",
+                  "children": [
+                    {
+                      "srid": 4326,
+                      "type": "POINT",
+                      "dimension": "XY",
+                      "coordinates": [
+                        0.0,
+                        0.0
+                      ]
+                    },
+                    {
+                      "srid": 4326,
+                      "type": "POINT",
+                      "dimension": "XY",
+                      "coordinates": [
+                        2.0,
+                        3.0
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "srid": 4326,
+                  "type": "LINESTRING",
+                  "dimension": "XY",
+                  "children": [
+                    {
+                      "srid": 4326,
+                      "type": "POINT",
+                      "dimension": "XY",
+                      "coordinates": [
+                        4.0,
+                        1.0
+                      ]
+                    },
+                    {
+                      "srid": 4326,
+                      "type": "POINT",
+                      "dimension": "XY",
+                      "coordinates": [
+                        5.0,
+                        2.0
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "wkt": "GEOMETRYCOLLECTION(GEOMETRYCOLLECTION EMPTY,GEOMETRYCOLLECTION(MULTILINESTRING((0 0,2 3),(4 1,5 2))))",
+    "source": "spatial-encoder:tests/Unit/Strategy/MySQL/GeometryCoordinateOrderTest.php#testNestedMultiLineStringWithEmptyCollection"
+  },
+  {
+    "id": "testNestedMultiPointWithEmptyCollection-SRID-0",
+    "data": "000000000107000000020000000107000000000000000107000000010000000104000000020000000101000000000000000000f03f0000000000000040010100000000000000000008400000000000001040",
+    "graph": {
+      "srid": 0,
+      "type": "GEOMETRYCOLLECTION",
+      "dimension": "XY",
+      "children": [
+        {
+          "srid": 0,
+          "type": "GEOMETRYCOLLECTION",
+          "dimension": "XY",
+          "children": []
+        },
+        {
+          "srid": 0,
+          "type": "GEOMETRYCOLLECTION",
+          "dimension": "XY",
+          "children": [
+            {
+              "srid": 0,
+              "type": "MULTIPOINT",
+              "dimension": "XY",
+              "children": [
+                {
+                  "srid": 0,
+                  "type": "POINT",
+                  "dimension": "XY",
+                  "coordinates": [
+                    1.0,
+                    2.0
+                  ]
+                },
+                {
+                  "srid": 0,
+                  "type": "POINT",
+                  "dimension": "XY",
+                  "coordinates": [
+                    3.0,
+                    4.0
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "wkt": "GEOMETRYCOLLECTION(GEOMETRYCOLLECTION EMPTY,GEOMETRYCOLLECTION(MULTIPOINT((1 2),(3 4))))",
+    "source": "spatial-encoder:tests/Unit/Strategy/MySQL/GeometryCoordinateOrderTest.php#testNestedMultiPointWithEmptyCollection"
+  },
+  {
+    "id": "testNestedMultiPointWithEmptyCollection-SRID-4326",
+    "data": "e61000000107000000020000000107000000000000000107000000010000000104000000020000000101000000000000000000f03f0000000000000040010100000000000000000008400000000000001040",
+    "graph": {
+      "srid": 4326,
+      "type": "GEOMETRYCOLLECTION",
+      "dimension": "XY",
+      "children": [
+        {
+          "srid": 4326,
+          "type": "GEOMETRYCOLLECTION",
+          "dimension": "XY",
+          "children": []
+        },
+        {
+          "srid": 4326,
+          "type": "GEOMETRYCOLLECTION",
+          "dimension": "XY",
+          "children": [
+            {
+              "srid": 4326,
+              "type": "MULTIPOINT",
+              "dimension": "XY",
+              "children": [
+                {
+                  "srid": 4326,
+                  "type": "POINT",
+                  "dimension": "XY",
+                  "coordinates": [
+                    1.0,
+                    2.0
+                  ]
+                },
+                {
+                  "srid": 4326,
+                  "type": "POINT",
+                  "dimension": "XY",
+                  "coordinates": [
+                    3.0,
+                    4.0
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "wkt": "GEOMETRYCOLLECTION(GEOMETRYCOLLECTION EMPTY,GEOMETRYCOLLECTION(MULTIPOINT((1 2),(3 4))))",
+    "source": "spatial-encoder:tests/Unit/Strategy/MySQL/GeometryCoordinateOrderTest.php#testNestedMultiPointWithEmptyCollection"
+  },
+  {
+    "id": "testNestedMultiPolygonWithEmptyCollection-SRID-0",
+    "data": "0000000001070000000200000001070000000000000001070000000100000001060000000200000001030000000100000004000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000040000000000000000000000000000000000103000000010000000400000000000000000008400000000000000840000000000000144000000000000008400000000000000840000000000000144000000000000008400000000000000840",
+    "graph": {
+      "srid": 0,
+      "type": "GEOMETRYCOLLECTION",
+      "dimension": "XY",
+      "children": [
+        {
+          "srid": 0,
+          "type": "GEOMETRYCOLLECTION",
+          "dimension": "XY",
+          "children": []
+        },
+        {
+          "srid": 0,
+          "type": "GEOMETRYCOLLECTION",
+          "dimension": "XY",
+          "children": [
+            {
+              "srid": 0,
+              "type": "MULTIPOLYGON",
+              "dimension": "XY",
+              "children": [
+                {
+                  "srid": 0,
+                  "type": "POLYGON",
+                  "dimension": "XY",
+                  "children": [
+                    {
+                      "srid": 0,
+                      "type": "LINESTRING",
+                      "dimension": "XY",
+                      "children": [
+                        {
+                          "srid": 0,
+                          "type": "POINT",
+                          "dimension": "XY",
+                          "coordinates": [
+                            0.0,
+                            0.0
+                          ]
+                        },
+                        {
+                          "srid": 0,
+                          "type": "POINT",
+                          "dimension": "XY",
+                          "coordinates": [
+                            2.0,
+                            0.0
+                          ]
+                        },
+                        {
+                          "srid": 0,
+                          "type": "POINT",
+                          "dimension": "XY",
+                          "coordinates": [
+                            0.0,
+                            2.0
+                          ]
+                        },
+                        {
+                          "srid": 0,
+                          "type": "POINT",
+                          "dimension": "XY",
+                          "coordinates": [
+                            0.0,
+                            0.0
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "srid": 0,
+                  "type": "POLYGON",
+                  "dimension": "XY",
+                  "children": [
+                    {
+                      "srid": 0,
+                      "type": "LINESTRING",
+                      "dimension": "XY",
+                      "children": [
+                        {
+                          "srid": 0,
+                          "type": "POINT",
+                          "dimension": "XY",
+                          "coordinates": [
+                            3.0,
+                            3.0
+                          ]
+                        },
+                        {
+                          "srid": 0,
+                          "type": "POINT",
+                          "dimension": "XY",
+                          "coordinates": [
+                            5.0,
+                            3.0
+                          ]
+                        },
+                        {
+                          "srid": 0,
+                          "type": "POINT",
+                          "dimension": "XY",
+                          "coordinates": [
+                            3.0,
+                            5.0
+                          ]
+                        },
+                        {
+                          "srid": 0,
+                          "type": "POINT",
+                          "dimension": "XY",
+                          "coordinates": [
+                            3.0,
+                            3.0
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "wkt": "GEOMETRYCOLLECTION(GEOMETRYCOLLECTION EMPTY,GEOMETRYCOLLECTION(MULTIPOLYGON(((0 0,2 0,0 2,0 0)),((3 3,5 3,3 5,3 3)))))",
+    "source": "spatial-encoder:tests/Unit/Strategy/MySQL/GeometryCoordinateOrderTest.php#testNestedMultiPolygonWithEmptyCollection"
+  },
+  {
+    "id": "testNestedMultiPolygonWithEmptyCollection-SRID-4326",
+    "data": "e610000001070000000200000001070000000000000001070000000100000001060000000200000001030000000100000004000000000000000000000000000000000000000000000000000040000000000000000000000000000000000000000000000040000000000000000000000000000000000103000000010000000400000000000000000008400000000000000840000000000000144000000000000008400000000000000840000000000000144000000000000008400000000000000840",
+    "graph": {
+      "srid": 4326,
+      "type": "GEOMETRYCOLLECTION",
+      "dimension": "XY",
+      "children": [
+        {
+          "srid": 4326,
+          "type": "GEOMETRYCOLLECTION",
+          "dimension": "XY",
+          "children": []
+        },
+        {
+          "srid": 4326,
+          "type": "GEOMETRYCOLLECTION",
+          "dimension": "XY",
+          "children": [
+            {
+              "srid": 4326,
+              "type": "MULTIPOLYGON",
+              "dimension": "XY",
+              "children": [
+                {
+                  "srid": 4326,
+                  "type": "POLYGON",
+                  "dimension": "XY",
+                  "children": [
+                    {
+                      "srid": 4326,
+                      "type": "LINESTRING",
+                      "dimension": "XY",
+                      "children": [
+                        {
+                          "srid": 4326,
+                          "type": "POINT",
+                          "dimension": "XY",
+                          "coordinates": [
+                            0.0,
+                            0.0
+                          ]
+                        },
+                        {
+                          "srid": 4326,
+                          "type": "POINT",
+                          "dimension": "XY",
+                          "coordinates": [
+                            2.0,
+                            0.0
+                          ]
+                        },
+                        {
+                          "srid": 4326,
+                          "type": "POINT",
+                          "dimension": "XY",
+                          "coordinates": [
+                            0.0,
+                            2.0
+                          ]
+                        },
+                        {
+                          "srid": 4326,
+                          "type": "POINT",
+                          "dimension": "XY",
+                          "coordinates": [
+                            0.0,
+                            0.0
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "srid": 4326,
+                  "type": "POLYGON",
+                  "dimension": "XY",
+                  "children": [
+                    {
+                      "srid": 4326,
+                      "type": "LINESTRING",
+                      "dimension": "XY",
+                      "children": [
+                        {
+                          "srid": 4326,
+                          "type": "POINT",
+                          "dimension": "XY",
+                          "coordinates": [
+                            3.0,
+                            3.0
+                          ]
+                        },
+                        {
+                          "srid": 4326,
+                          "type": "POINT",
+                          "dimension": "XY",
+                          "coordinates": [
+                            5.0,
+                            3.0
+                          ]
+                        },
+                        {
+                          "srid": 4326,
+                          "type": "POINT",
+                          "dimension": "XY",
+                          "coordinates": [
+                            3.0,
+                            5.0
+                          ]
+                        },
+                        {
+                          "srid": 4326,
+                          "type": "POINT",
+                          "dimension": "XY",
+                          "coordinates": [
+                            3.0,
+                            3.0
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "wkt": "GEOMETRYCOLLECTION(GEOMETRYCOLLECTION EMPTY,GEOMETRYCOLLECTION(MULTIPOLYGON(((0 0,2 0,0 2,0 0)),((3 3,5 3,3 5,3 3)))))",
+    "source": "spatial-encoder:tests/Unit/Strategy/MySQL/GeometryCoordinateOrderTest.php#testNestedMultiPolygonWithEmptyCollection"
+  },
+  {
+    "id": "testParisPoint-SRID-0",
+    "data": "000000000101000000cdcccccccccc0240ae47e17a146e4840",
+    "graph": {
+      "srid": 0,
+      "type": "POINT",
+      "dimension": "XY",
+      "coordinates": [
+        2.35,
+        48.86
+      ]
+    },
+    "wkt": "POINT(2.35 48.86)",
+    "source": "spatial-encoder:tests/Unit/Strategy/MySQL/GeometryCoordinateOrderTest.php#testParisPoint"
+  },
+  {
+    "id": "testParisPoint-SRID-4326",
+    "data": "e61000000101000000cdcccccccccc0240ae47e17a146e4840",
+    "graph": {
+      "srid": 4326,
+      "type": "POINT",
+      "dimension": "XY",
+      "coordinates": [
+        2.35,
+        48.86
+      ]
+    },
+    "wkt": "POINT(2.35 48.86)",
+    "source": "spatial-encoder:tests/Unit/Strategy/MySQL/GeometryCoordinateOrderTest.php#testParisPoint"
+  },
+  {
+    "id": "testPoint-SRID-0",
+    "data": "000000000101000000000000000000044000000000000008c0",
+    "graph": {
+      "srid": 0,
+      "type": "POINT",
+      "dimension": "XY",
+      "coordinates": [
+        2.5,
+        -3.0
+      ]
+    },
+    "wkt": "POINT(2.5 -3)",
+    "source": "spatial-encoder:tests/Unit/Strategy/MySQL/GeometryCoordinateOrderTest.php#testPoint"
+  },
+  {
+    "id": "testPoint-SRID-4326",
+    "data": "e61000000101000000000000000000044000000000000008c0",
+    "graph": {
+      "srid": 4326,
+      "type": "POINT",
+      "dimension": "XY",
+      "coordinates": [
+        2.5,
+        -3.0
+      ]
+    },
+    "wkt": "POINT(2.5 -3)",
+    "source": "spatial-encoder:tests/Unit/Strategy/MySQL/GeometryCoordinateOrderTest.php#testPoint"
+  },
+  {
+    "id": "testPolygon-SRID-0",
+    "data": "0000000001030000000200000005000000000000000000000000000000000000000000000000001040000000000000000000000000000010400000000000001040000000000000000000000000000010400000000000000000000000000000000005000000000000000000f03f000000000000f03f000000000000f03f0000000000000040000000000000004000000000000000400000000000000040000000000000f03f000000000000f03f000000000000f03f",
+    "graph": {
+      "srid": 0,
+      "type": "POLYGON",
+      "dimension": "XY",
+      "children": [
+        {
+          "srid": 0,
+          "type": "LINESTRING",
+          "dimension": "XY",
+          "children": [
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                4.0,
+                0.0
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                4.0,
+                4.0
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                0.0,
+                4.0
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        {
+          "srid": 0,
+          "type": "LINESTRING",
+          "dimension": "XY",
+          "children": [
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                1.0,
+                2.0
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                2.0,
+                2.0
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                2.0,
+                1.0
+              ]
+            },
+            {
+              "srid": 0,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                1.0,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "wkt": "POLYGON((0 0,4 0,4 4,0 4,0 0),(1 1,1 2,2 2,2 1,1 1))",
+    "source": "spatial-encoder:tests/Unit/Strategy/MySQL/GeometryCoordinateOrderTest.php#testPolygon"
+  },
+  {
+    "id": "testPolygon-SRID-4326",
+    "data": "e610000001030000000200000005000000000000000000000000000000000000000000000000001040000000000000000000000000000010400000000000001040000000000000000000000000000010400000000000000000000000000000000005000000000000000000f03f000000000000f03f000000000000f03f0000000000000040000000000000004000000000000000400000000000000040000000000000f03f000000000000f03f000000000000f03f",
+    "graph": {
+      "srid": 4326,
+      "type": "POLYGON",
+      "dimension": "XY",
+      "children": [
+        {
+          "srid": 4326,
+          "type": "LINESTRING",
+          "dimension": "XY",
+          "children": [
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                4.0,
+                0.0
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                4.0,
+                4.0
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                0.0,
+                4.0
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        {
+          "srid": 4326,
+          "type": "LINESTRING",
+          "dimension": "XY",
+          "children": [
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                1.0,
+                2.0
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                2.0,
+                2.0
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                2.0,
+                1.0
+              ]
+            },
+            {
+              "srid": 4326,
+              "type": "POINT",
+              "dimension": "XY",
+              "coordinates": [
+                1.0,
+                1.0
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "wkt": "POLYGON((0 0,4 0,4 4,0 4,0 0),(1 1,1 2,2 2,2 1,1 1))",
+    "source": "spatial-encoder:tests/Unit/Strategy/MySQL/GeometryCoordinateOrderTest.php#testPolygon"
+  }
+]
