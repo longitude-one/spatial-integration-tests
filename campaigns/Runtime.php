@@ -1,4 +1,5 @@
 <?php
+
 /*
  * This file is part of the LongitudeOne Spatial project.
  *
@@ -68,7 +69,7 @@ class Runtime
             throw new \RuntimeException('Cannot capture command output');
         }
         try {
-            $this->checkProcess($args, $this->process($args, $cwd, $output));
+            $this->checkProcess($args, $this->process($args, $cwd, [1 => $output]));
             rewind($output);
             $contents = stream_get_contents($output);
             if (false === $contents) {
@@ -297,9 +298,9 @@ class Runtime
         return null;
     }
 
-    private function process(array $args, ?string $cwd, mixed $stdout, mixed $stderr = \STDERR, ?array $env = null): int
+    private function process(array $args, ?string $cwd, array $streams = [], ?array $env = null): int
     {
-        $process = proc_open($args, [['file', '/dev/null', 'r'], $stdout, $stderr], $pipes, $cwd, $env);
+        $process = proc_open($args, [['file', '/dev/null', 'r']] + $streams, $pipes, $cwd, $env);
         if (!\is_resource($process)) {
             throw new \RuntimeException('Cannot start '.$args[0]);
         }
@@ -309,7 +310,7 @@ class Runtime
 
     private function run(array $args, ?string $cwd = null, ?array $env = null): void
     {
-        $this->checkProcess($args, $this->process($args, $cwd, \STDOUT, \STDERR, $env));
+        $this->checkProcess($args, $this->process($args, $cwd, env: $env));
     }
 
     private function waitForMysql(string $container): void
@@ -320,7 +321,10 @@ class Runtime
             'mysql', '-h127.0.0.1', '-uintegration', 'spatial_integration', '-e', 'SELECT 1',
         ];
         do {
-            if (0 === $this->process($command, null, ['file', '/dev/null', 'w'], ['file', '/dev/null', 'w'])) {
+            if (0 === $this->process($command, null, [
+                1 => ['file', '/dev/null', 'w'],
+                2 => ['file', '/dev/null', 'w'],
+            ])) {
                 return;
             }
             sleep(1);
