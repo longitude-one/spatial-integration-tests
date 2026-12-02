@@ -104,7 +104,7 @@ MySQL graphs accompany the copied literal bytes and are checked against live SQL
 See [corpus maintenance](../tests/Corpus/README.md) for the review process and
 the limits of these guarantees.
 
-`composer verify-corpora` uses a separate Python implementation to recompute exact
+`composer verify-corpora` uses an independent PHP implementation to recompute exact
 text and binary representations from the committed graphs and audit:
 
 - Unique case IDs and fixed expected counts for each strategy.
@@ -157,7 +157,7 @@ they do not establish standards certification or extend supported capabilities.
 
 ## Live MySQL oracle
 
-Before PHPUnit, `audit/database-fixtures.py` checks the WKT/EWKT/WKB/EWKB
+Before PHPUnit, `audit/database-fixtures.php` checks the WKT/EWKT/WKB/EWKB
 corpora and official examples with PostGIS 3.5. In addition to exact EWKB and
 EWKT agreement with each independent graph, `ST_IsValid` must accept the parsed
 geometry. This includes linear collections and EMPTY values in every layout;
@@ -170,7 +170,7 @@ A mandatory live regression constructs matching representations and an explicit
 graph of a self-intersecting polygon. It first proves the old exact comparison
 accepts the pair, then requires the actual presuite verifier to reject it in all
 four formats with `invalid geometry: Self-intersection`. This checks the server
-validity gate independently of the earlier Python structural checks.
+validity gate independently of the earlier PHP structural checks.
 
 MySQL tests require MySQL **8.4** and `pdo_mysql`. Symfony Dotenv reads `.env` and
 ignored `.env.local`; process environment values take precedence. The committed
@@ -203,5 +203,4 @@ error from passing solely through a round trip.
 
 CI starts the same MySQL 8.4 profile, waits for its Docker health check, enables
 `pdo_mysql`, provides connection settings through the environment and runs the
-mandatory suite. Python 3 is required for the independent corpus audit. Hosted CI
-results are separate from successful local execution.
+mandatory suite.

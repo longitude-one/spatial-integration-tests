@@ -63,8 +63,8 @@
             "@test-local",
             "@quality"
         ],
-        "verify-databases": "python3 audit/database-fixtures.py",
-        "verify-corpora": "python3 scripts/verify-corpora.py"
+        "verify-databases": "@php audit/database-fixtures.php",
+        "verify-corpora": "@php audit/verify-corpora.php"
     },
     "autoload-dev": {
         "psr-4": {

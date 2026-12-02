@@ -6,7 +6,7 @@ graphs across the jointly supported strategies.
 
 ## Local execution
 
-Install PHP 8.4 or later in the 8.x series, Composer 2, Python 3 and `pdo_mysql`. Start the disposable MySQL 8.4 service described in
+Install PHP 8.4 or later in the 8.x series, Composer 2, Docker and `pdo_mysql`. Start the disposable MySQL 8.4 service described in
 [Integration strategies and fixture guarantees](docs/test-strategies.md#live-mysql-oracle), then run:
 
 ```sh
@@ -20,33 +20,25 @@ release than the decoder.
 
 See [Contributing](CONTRIBUTING.md) and [Quality tools](quality/README.md) for setup and checks.
 
-## Validate the fixture data with Docker
+## Check fixture structure locally
 
-From the repository root, build the audit image once (internet access required).
-Then run it against the JSON files in your checkout.
+Run `composer verify-corpora` to check the committed JSON files and their exact
+text and binary representations with PHP. To run the same check in Docker:
 
 ```sh
 docker build -t spatial-fixture-audit audit
 docker run --rm --network none -v "$PWD:/repo:ro" spatial-fixture-audit
 ```
 
-The second command reads the files without changing them. It runs the local
-structure and representation checks, then uses GEOS to read the stored values,
-compare coordinates, dimensions and geometry structure, and check planar
-validity. It also checks SRIDs and the companion WKT when present.
-A failure returns a nonzero exit code. A successful run prints counts.
-
-Triangles and polyhedral surfaces receive only the local structural checks.
-MySQL values are checked as a four-byte SRID followed by geometry bytes.
-Server-specific MySQL behavior belongs to the database integration suite.
-The audit runs without PHPUnit, Composer, a database or sibling repositories.
+The container reads the checkout and reports each corpus count. The database
+pre-suite below adds independent parsing and server-side validity checks.
 
 ## Check starting values with PostGIS and MySQL
 
 Start Docker, open a terminal at the repository root, and run:
 
 ```sh
-python3 audit/database-fixtures.py
+php audit/database-fixtures.php
 ```
 
 The command checks the JSON files before any PHP round trip. For example, given
