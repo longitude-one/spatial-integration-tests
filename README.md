@@ -20,6 +20,8 @@ release than the decoder.
 
 See [Contributing](CONTRIBUTING.md) and [Quality tools](quality/README.md) for setup and checks.
 
+See [Integration campaigns](docs/integration-campaigns.md) for nightly and weekly schedules, manual runs and failure diagnosis.
+
 ## Check fixture structure locally
 
 Run `composer verify-corpora` to check the committed JSON files and their exact

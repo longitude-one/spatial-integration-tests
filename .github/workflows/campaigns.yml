@@ -1,0 +1,56 @@
+name: Integration campaigns
+run-name: Integration campaign · ${{ inputs.campaign || (github.event.schedule == '41 3 * * 1' && 'weekly' || 'nightly') }}
+'on':
+  schedule:
+    - cron: '23 2 * * *'
+    - cron: '41 3 * * 1'
+  workflow_dispatch:
+    inputs:
+      campaign:
+        description: Campaign to run
+        required: true
+        type: choice
+        options:
+          - nightly
+          - weekly
+      force:
+        description: Run tests even when inputs match the last success
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: integration-campaign-${{ github.ref }}-${{ inputs.campaign || (github.event.schedule == '41 3 * * 1' && 'weekly' || 'nightly') }}
+jobs:
+  campaign:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      CAMPAIGN: ${{ inputs.campaign || (github.event.schedule == '41 3 * * 1' && 'weekly' || 'nightly') }}
+      COMPOSER_NO_INTERACTION: '1'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+          tools: composer:v2
+          extensions: dom, mbstring, pdo_mysql
+      - name: Select and validate campaign inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          args=("$CAMPAIGN" --github-history)
+          if [[ "$FORCE" == "true" || "$GITHUB_RUN_ATTEMPT" -gt 1 ]]; then args+=(--force); fi
+          python3 campaigns/run.py "${args[@]}"
+      - name: Publish campaign report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: campaign-${{ env.CAMPAIGN }}
+          path: build/campaigns/${{ env.CAMPAIGN }}.json
+          overwrite: true
