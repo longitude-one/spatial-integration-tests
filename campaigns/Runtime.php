@@ -152,6 +152,24 @@ class Runtime
         return null;
     }
 
+    public function localCandidate(string $directory, string $commit, string $version): array
+    {
+        $repository = realpath($directory);
+        if (false === $repository || !preg_match('/^[0-9a-f]{40}$/D', $commit)
+            || !preg_match('/^1\.\d+\.\d+(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/D', $version)) {
+            throw new \RuntimeException('Expected a local repository, full commit SHA and v1 release version');
+        }
+        if ($commit !== $this->command(['git', 'rev-parse', '--verify', "$commit^{commit}"], $repository)) {
+            throw new \RuntimeException("Cannot resolve exact candidate commit $commit");
+        }
+        $manifest = self::decode($this->command(['git', 'show', "$commit:composer.json"], $repository));
+        if (!\is_string($manifest['name'] ?? null)) {
+            throw new \RuntimeException('The candidate Composer package has no name');
+        }
+
+        return ['package' => $manifest['name'], 'repository' => $repository, 'commit' => $commit, 'version' => $version, 'ref' => $commit];
+    }
+
     public function pinnedImage(string $tag): string
     {
         $digest = $this->command(['docker', 'buildx', 'imagetools', 'inspect', $tag, '--format', '{{.Manifest.Digest}}']);
@@ -165,7 +183,10 @@ class Runtime
     public function pinnedPackage(string $package, array $selected): array
     {
         $commit = $selected['commit'];
-        $manifest = $this->fetch("https://raw.githubusercontent.com/$package/$commit/composer.json");
+        $local = $selected['repository'] ?? null;
+        $manifest = null === $local
+            ? $this->fetch("https://raw.githubusercontent.com/$package/$commit/composer.json")
+            : self::decode($this->command(['git', 'show', "$commit:composer.json"], $local));
         if ($manifest['name'] !== $package) {
             throw new \RuntimeException("Unexpected Composer package name at $package@$commit");
         }
@@ -173,8 +194,10 @@ class Runtime
         return [
             ...$manifest,
             'version' => $selected['version'],
-            'source' => ['type' => 'git', 'url' => "https://github.com/$package.git", 'reference' => $commit],
-            'dist' => ['type' => 'zip', 'url' => "https://api.github.com/repos/$package/zipball/$commit", 'reference' => $commit],
+            'source' => ['type' => 'git', 'url' => $local ?? "https://github.com/$package.git", 'reference' => $commit],
+            ...(null === $local ? [
+                'dist' => ['type' => 'zip', 'url' => "https://api.github.com/repos/$package/zipball/$commit", 'reference' => $commit],
+            ] : []),
         ];
     }
 
@@ -220,17 +243,19 @@ class Runtime
             $commit = $match[0];
             $version = 'dev-main';
         } else {
-            $catalog = $this->fetch("https://packagist.org/packages/$package.json", "$package has no published v1 version on Packagist");
-            $release = Campaign::latestV1($package, $catalog['package']['versions']);
-            $version = $ref = $release['version'];
-            $source = $release['source'];
-            if (!\in_array($source['url'], [$repository, "https://github.com/$package"], true)) {
+            $release = Campaign::latestV1($package, $this->publishedReleases($package));
+            $version = $ref = $release['version'] ?? null;
+            $source = $release['source'] ?? null;
+            if (!\is_string($version) || '' === $version || !\is_array($source)) {
+                throw new \RuntimeException("$package has incomplete Packagist release metadata");
+            }
+            if (!\in_array($source['url'] ?? null, [$repository, "https://github.com/$package"], true)) {
                 throw new \RuntimeException("$package has an unexpected Packagist source repository");
             }
-            $commit = $source['reference'];
+            $commit = $source['reference'] ?? null;
         }
-        if (!preg_match('/^[0-9a-f]{40}$/D', $commit)) {
-            throw new \RuntimeException("$package has an invalid commit for $ref: $commit");
+        if (!\is_string($commit) || !preg_match('/^[0-9a-f]{40}$/D', $commit)) {
+            throw new \RuntimeException("$package has an invalid commit for $ref");
         }
 
         return ['ref' => $ref, 'commit' => $commit, 'version' => $version];
@@ -306,6 +331,33 @@ class Runtime
         }
 
         return proc_close($process);
+    }
+
+    private function publishedReleases(string $package): array
+    {
+        $catalog = $this->fetch("https://repo.packagist.org/p2/$package.json", "$package has no published v1 version on Packagist");
+        $releases = $catalog['packages'][$package] ?? null;
+        $format = $catalog['minified'] ?? null;
+        if (!\is_array($releases) || !array_is_list($releases) || !\in_array($format, [null, 'composer/2.0'], true)) {
+            throw new \RuntimeException("$package has an unexpected Packagist catalog format");
+        }
+
+        $version = [];
+        foreach ($releases as $index => $entry) {
+            if (!\is_array($entry)) {
+                throw new \RuntimeException("$package has an invalid Packagist release entry");
+            }
+            // Composer v2 entries carry top-level changes from the previous expanded entry.
+            $version = 'composer/2.0' === $format
+                ? array_filter($entry + $version, static fn (mixed $value): bool => '__unset' !== $value)
+                : $entry;
+            if (!\is_string($version['version_normalized'] ?? null)) {
+                throw new \RuntimeException("$package has an invalid Packagist release version");
+            }
+            $releases[$index] = $version;
+        }
+
+        return $releases;
     }
 
     private function run(array $args, ?string $cwd = null, ?array $env = null): void

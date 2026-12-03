@@ -1,0 +1,33 @@
+<?php
+
+/*
+ * This file is part of the LongitudeOne Spatial project.
+ *
+ * Copyright (c) 2026 Alexandre Tranchant <alexandre.tranchant@gmail.com>
+ *
+ * See LICENSE for copyright and license information.
+ *
+ */
+
+declare(strict_types=1);
+
+use LongitudeOne\SpatialIntegrationTests\Campaign\Campaign;
+use LongitudeOne\SpatialIntegrationTests\Campaign\Runtime;
+
+require __DIR__.'/Campaign.php';
+
+if (5 !== $argc) {
+    fwrite(\STDERR, "Usage: php campaigns/release.php REPOSITORY COMMIT VERSION REPORT\n");
+    exit(2);
+}
+
+[, $repository, $commit, $version, $output] = $argv;
+$campaign = new Campaign(dirname(__DIR__), new Runtime());
+$report = $campaign->execute(
+    'release',
+    persist: static fn (array $data) => Runtime::write($output, $data),
+    candidate: [$repository, $commit, $version],
+);
+echo Runtime::encode($report);
+
+exit('success' === $report['status'] ? 0 : 1);
