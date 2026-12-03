@@ -13,6 +13,10 @@ and installs code from each selected commit. It resolves all other dependencies
 under the selected libraries' constraints. The run uses a temporary copy of the
 committed suite, with its own Composer lock and installed dependencies.
 
+Weekly campaigns and release validation read tagged versions from
+[Packagist's Composer v2 metadata](https://packagist.org/apidoc#get-package-data),
+the same catalog Composer uses to discover releases.
+
 The comparison uses the selected references, the committed suite and configuration,
 the runner and tool versions, PHP extensions and database image digests. A change
 to any of these inputs, or the absence of a retained success, triggers the tests.

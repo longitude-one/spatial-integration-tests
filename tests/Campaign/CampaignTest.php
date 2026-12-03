@@ -314,6 +314,28 @@ final class CampaignTest extends TestCase
         self::assertSame($prior, $runtime->githubReport('weekly'));
     }
 
+    /** A removed source must block validation without falling back to an older release. */
+    public function testRejectsRemovedSourceInLatestPackagistRelease(): void
+    {
+        $runtime = $this->createPartialMock(Runtime::class, ['fetch']);
+        $runtime->expects($this->once())->method('fetch')->willReturn([
+            'minified' => 'composer/2.0',
+            'packages' => [
+                self::ENCODER => [
+                    [
+                        ...self::release('1.0.0-RC.0', '1.0.0.0-RC0'),
+                        'source' => ['url' => 'https://github.com/'.self::ENCODER.'.git', 'reference' => str_repeat('b', 40)],
+                    ],
+                    [...self::release('1.0.0-RC.1', '1.0.0.0-RC1'), 'source' => '__unset'],
+                ],
+            ],
+        ]);
+
+        $this->expectException(CampaignFailure::class);
+        $this->expectExceptionMessageIs(self::ENCODER.' has incomplete Packagist release metadata');
+        $runtime->select('weekly', self::ENCODER);
+    }
+
     /** Test either unpublished candidate against only the published counterpart. */
     public function testReleaseAlwaysRunsForEachExactCandidate(): void
     {
@@ -376,6 +398,36 @@ final class CampaignTest extends TestCase
         self::assertSame('1.10.0-RC.10', Campaign::latestV1(self::ENCODER, $releases)['version']);
         $releases[] = self::release('1.10.0', '1.10.0.0');
         self::assertSame('1.10.0', Campaign::latestV1(self::ENCODER, $releases)['version']);
+    }
+
+    /** Select a newer prerelease from Composer's tagged catalog, including inherited source metadata. */
+    public function testSelectsLatestV1FromMinifiedPackagistMetadata(): void
+    {
+        $latest = str_repeat('a', 40);
+        $runtime = $this->createPartialMock(Runtime::class, ['fetch']);
+        $runtime->expects($this->once())->method('fetch')
+            ->with('https://repo.packagist.org/p2/'.self::ENCODER.'.json', self::ENCODER.' has no published v1 version on Packagist')
+            ->willReturn([
+                'minified' => 'composer/2.0',
+                'packages' => [
+                    self::ENCODER => [
+                        [
+                            ...self::release('2.0.0', '2.0.0.0'),
+                            'source' => ['url' => 'https://github.com/'.self::ENCODER.'.git', 'reference' => $latest],
+                        ],
+                        self::release('1.0.0-RC.1', '1.0.0.0-RC1'),
+                        [
+                            ...self::release('1.0.0-RC.0', '1.0.0.0-RC0'),
+                            'source' => ['url' => 'https://github.com/'.self::ENCODER.'.git', 'reference' => str_repeat('b', 40)],
+                        ],
+                    ],
+                ],
+            ]);
+
+        self::assertSame(
+            ['ref' => '1.0.0-RC.1', 'commit' => $latest, 'version' => '1.0.0-RC.1'],
+            $runtime->select('weekly', self::ENCODER),
+        );
     }
 
     /**
