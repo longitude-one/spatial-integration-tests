@@ -6,12 +6,40 @@ graphs across the jointly supported strategies.
 
 ## Local execution
 
-Install PHP 8.4 or later in the 8.x series, Composer 2, Docker and `pdo_mysql`. Start the disposable MySQL 8.4 service described in
-[Integration strategies and fixture guarantees](docs/test-strategies.md#live-mysql-oracle), then run:
+Install PHP 8.4 or later in the 8.x series, Composer 2, Docker and `pdo_mysql`.
+`composer test-local` runs the fixture audit before PHPUnit. The audit starts and removes its own PostGIS and MySQL containers.
+
+Only the MySQL round-trip tests in PHPUnit need a separate MySQL 8.4 test database.
+If you already have one, set `MYSQL_DSN`, `MYSQL_USER` and `MYSQL_PASSWORD` in `.env.local`.
+Otherwise, start this disposable MySQL container for PHPUnit using the defaults from `.env`.
+
+```sh
+docker run --detach --rm --name spatial-integration-mysql \
+  --publish 127.0.0.1:13306:3306 \
+  --env MYSQL_ROOT_PASSWORD=integration-root \
+  --env MYSQL_DATABASE=spatial_integration \
+  --env MYSQL_USER=integration \
+  --env MYSQL_PASSWORD=integration mysql:8.4
+```
+
+Repeat this command until it returns `1`.
+
+```sh
+docker exec -e MYSQL_PWD=integration spatial-integration-mysql \
+  mysql -h 127.0.0.1 -u integration spatial_integration --batch --skip-column-names -e 'SELECT 1'
+```
+
+Then run the suite.
 
 ```sh
 composer install
 composer test-local
+```
+
+If you started the disposable MySQL container, stop it when you finish.
+
+```sh
+docker stop spatial-integration-mysql
 ```
 
 Composer installs the revisions recorded in `composer.lock`. The suite prints the installed version and source revision of each component before
@@ -19,6 +47,8 @@ PHPUnit runs. The lock file tracks snapshots of the v1 development branches beca
 release than the decoder.
 
 See [Contributing](CONTRIBUTING.md) and [Quality tools](quality/README.md) for setup and checks.
+
+See [Integration campaigns](docs/integration-campaigns.md) for nightly and weekly schedules, manual runs and failure diagnosis.
 
 ## Check fixture structure locally
 

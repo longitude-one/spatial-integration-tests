@@ -4,6 +4,8 @@ parameters:
     paths:
         - ../../quality
         - ../../tests
+    scanDirectories:
+        - ../../campaigns
     excludePaths:
         analyseAndScan:
             - ../*/vendor/*

@@ -172,7 +172,7 @@ function verifyInvalidPolygon(array $command): void
 }
 
 database(
-    'postgis/postgis:16-3.5',
+    getenv('SPATIAL_AUDIT_POSTGIS_IMAGE') ?: 'postgis/postgis:16-3.5',
     ['--platform', 'linux/amd64', '-e', 'POSTGRES_PASSWORD=fixture'],
     ['env', 'PGPASSWORD=fixture', 'psql', '-h', '127.0.0.1', '-U', 'postgres', '-XAt', '-v', 'ON_ERROR_STOP=1'],
     static function (array $command): void {
@@ -186,7 +186,7 @@ database(
 );
 
 database(
-    'mysql:8.4',
+    getenv('SPATIAL_AUDIT_MYSQL_IMAGE') ?: 'mysql:8.4',
     ['-e', 'MYSQL_ROOT_PASSWORD=fixture'],
     ['env', 'MYSQL_PWD=fixture', 'mysql', '-h', '127.0.0.1', '-uroot', '--batch', '--skip-column-names'],
     static fn (array $command) => verify($command, 'MySQL', Corpus::rows('MySQL'), mysqlQuery(...)),

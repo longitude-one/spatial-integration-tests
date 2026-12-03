@@ -30,6 +30,7 @@ $header = str_replace('%year%', __copyright(FIRST_YEAR), $header);
 $finder = PhpCsFixer\Finder::create()
     ->in([
         __DIR__.'/../../audit/',
+        __DIR__.'/../../campaigns/',
         __DIR__.'/../../tests/',
         __DIR__.'/../../quality/',
     ])
