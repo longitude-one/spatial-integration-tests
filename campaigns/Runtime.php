@@ -152,6 +152,24 @@ class Runtime
         return null;
     }
 
+    public function localCandidate(string $directory, string $commit, string $version): array
+    {
+        $repository = realpath($directory);
+        if (false === $repository || !preg_match('/^[0-9a-f]{40}$/D', $commit)
+            || !preg_match('/^1\.\d+\.\d+(?:-[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/D', $version)) {
+            throw new \RuntimeException('Expected a local repository, full commit SHA and v1 release version');
+        }
+        if ($commit !== $this->command(['git', 'rev-parse', '--verify', "$commit^{commit}"], $repository)) {
+            throw new \RuntimeException("Cannot resolve exact candidate commit $commit");
+        }
+        $manifest = self::decode($this->command(['git', 'show', "$commit:composer.json"], $repository));
+        if (!\is_string($manifest['name'] ?? null)) {
+            throw new \RuntimeException('The candidate Composer package has no name');
+        }
+
+        return ['package' => $manifest['name'], 'repository' => $repository, 'commit' => $commit, 'version' => $version, 'ref' => $commit];
+    }
+
     public function pinnedImage(string $tag): string
     {
         $digest = $this->command(['docker', 'buildx', 'imagetools', 'inspect', $tag, '--format', '{{.Manifest.Digest}}']);
@@ -165,7 +183,10 @@ class Runtime
     public function pinnedPackage(string $package, array $selected): array
     {
         $commit = $selected['commit'];
-        $manifest = $this->fetch("https://raw.githubusercontent.com/$package/$commit/composer.json");
+        $local = $selected['repository'] ?? null;
+        $manifest = null === $local
+            ? $this->fetch("https://raw.githubusercontent.com/$package/$commit/composer.json")
+            : self::decode($this->command(['git', 'show', "$commit:composer.json"], $local));
         if ($manifest['name'] !== $package) {
             throw new \RuntimeException("Unexpected Composer package name at $package@$commit");
         }
@@ -173,8 +194,10 @@ class Runtime
         return [
             ...$manifest,
             'version' => $selected['version'],
-            'source' => ['type' => 'git', 'url' => "https://github.com/$package.git", 'reference' => $commit],
-            'dist' => ['type' => 'zip', 'url' => "https://api.github.com/repos/$package/zipball/$commit", 'reference' => $commit],
+            'source' => ['type' => 'git', 'url' => $local ?? "https://github.com/$package.git", 'reference' => $commit],
+            ...(null === $local ? [
+                'dist' => ['type' => 'zip', 'url' => "https://api.github.com/repos/$package/zipball/$commit", 'reference' => $commit],
+            ] : []),
         ];
     }
 

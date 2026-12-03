@@ -57,3 +57,26 @@ branch. A failed or cancelled run triggers a retry even if the inputs match an
 earlier success. Skipped runs carry forward the original success so that repeated
 skips keep the evidence available. If that evidence expires or is deleted, the
 next run executes the tests again.
+
+## Release candidates
+
+The Encoder and Decoder release procedures run this gate after creating their
+release preparation commit. From this repository, the validation command is:
+
+```bash
+php campaigns/release.php "$candidate_repository" "$candidate_sha" 1.2.0-RC.3 "$report_file"
+```
+
+The candidate is installed from its local Git object. The gate resolves the
+other library's highest published v1 version, including prereleases. It installs
+the resolved dependencies in an isolated copy of the suite and runs
+`composer test-local`, including both round-trip suites and the database audit.
+
+The report records the candidate and counterpart, their versions and commits,
+resolved dependencies, suite revision and execution environment. Each attempt
+runs the tests afresh. A successful report returns exit code zero. Preparation
+failures, failing tests, interruption and missing results block tagging in the
+libraries' release procedures.
+
+If the counterpart has no published v1 or Composer cannot resolve its
+dependencies with the candidate, the gate fails during preparation.

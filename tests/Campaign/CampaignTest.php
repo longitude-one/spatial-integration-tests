@@ -267,6 +267,35 @@ final class CampaignTest extends TestCase
         self::assertStringEndsWith($commit, $package['dist']['url']);
     }
 
+    /** Read a candidate manifest from Git and install by its exact local object reference. */
+    public function testPinsUnpublishedCandidateWithoutNetwork(): void
+    {
+        $commit = str_repeat('a', 40);
+        $root = \dirname(__DIR__, 2);
+        $realRoot = realpath($root);
+        self::assertIsString($realRoot);
+        $manifest = ['name' => self::ENCODER, 'require' => ['php' => '^8.4']];
+        $runtime = $this->createPartialMock(Runtime::class, ['command', 'fetch']);
+        $runtime->expects($this->never())->method('fetch');
+        $runtime->expects($this->exactly(3))->method('command')->willReturnCallback(
+            static function (array $command, string $cwd) use ($commit, $manifest, $realRoot): string {
+                self::assertSame($realRoot, $cwd);
+
+                return match ($command) {
+                    ['git', 'rev-parse', '--verify', "$commit^{commit}"] => $commit,
+                    ['git', 'show', "$commit:composer.json"] => self::json($manifest),
+                    default => throw new CampaignFailure('Unexpected candidate Git command'),
+                };
+            },
+        );
+        $selected = $runtime->localCandidate($root, $commit, '1.2.0-RC.3');
+        $package = $runtime->pinnedPackage(self::ENCODER, $selected);
+        self::assertSame('1.2.0-RC.3', $package['version']);
+        self::assertSame($manifest['require'], $package['require']);
+        self::assertSame(['type' => 'git', 'url' => $realRoot, 'reference' => $commit], $package['source']);
+        self::assertArrayNotHasKey('dist', $package);
+    }
+
     /** Reuse a carried-forward proof only from a prior run of the same campaign. */
     public function testReadsHistoryOfSameCampaignAndBranch(): void
     {
@@ -283,6 +312,29 @@ final class CampaignTest extends TestCase
             static fn (array $command): string => self::historyCommand($command, $runs, $prior),
         );
         self::assertSame($prior, $runtime->githubReport('weekly'));
+    }
+
+    /** Test either unpublished candidate against only the published counterpart. */
+    public function testReleaseAlwaysRunsForEachExactCandidate(): void
+    {
+        $decoder = 'longitude-one/spatial-decoder';
+        foreach ([self::ENCODER => $decoder, $decoder => self::ENCODER] as $package => $counterpart) {
+            $campaign = $this->campaign(candidatePackage: $package);
+            $candidate = ['/local', str_repeat('a', 40), '1.2.0-RC.3'];
+            $first = $campaign->execute('release', candidate: $candidate);
+            self::assertSame('success', $first['status']);
+            self::assertSame($package, $first['candidate']['package']);
+            self::assertSame($candidate[1], $first['dependencies'][$package]['reference']);
+            self::assertSame('1.0.0-RC.1', $first['selected'][$counterpart]['version']);
+            self::assertSame('success', $campaign->execute('release', previous: static fn (): array => $first, candidate: $candidate)['status']);
+
+            $candidate[1] = str_repeat('b', 40);
+            $changed = $campaign->execute('release', previous: static fn (): array => $first, candidate: $candidate);
+            self::assertSame('success', $changed['status']);
+            self::assertSame($candidate[1], $changed['dependencies'][$package]['reference']);
+            self::assertNotSame($first['fingerprint'], $changed['fingerprint']);
+        }
+        self::assertSame(6, $this->executions);
     }
 
     /** Report a missing publication instead of falling back to an older major. */
@@ -329,16 +381,22 @@ final class CampaignTest extends TestCase
     /**
      * Simulate tools, installs and test outcomes without external services.
      *
-     * @param string   $root repository root provided to the campaign
-     * @param callable $git  alternative implementation for Git commands
+     * @param string   $root             repository root provided to the campaign
+     * @param callable $git              alternative implementation for Git commands
+     * @param string   $candidatePackage candidate package name
      */
-    private function campaign(string $root = '/suite', ?callable $git = null): Campaign
+    private function campaign(string $root = '/suite', ?callable $git = null, string $candidatePackage = self::ENCODER): Campaign
     {
         $runtime = self::createStub(Runtime::class);
         $runtime->method('command')->willReturnCallback($git ?? $this->gitCommand(...));
         $runtime->method('environment')->willReturnCallback(fn (): array => ['php' => ['version' => $this->php]]);
         $runtime->method('pinnedImage')->willReturnArgument(0);
         $runtime->method('select')->willReturnCallback($this->select(...));
+        $runtime->method('localCandidate')->willReturnCallback(
+            static fn (string $repository, string $commit, string $version): array => [
+                'package' => $candidatePackage, 'repository' => $repository, 'commit' => $commit, 'version' => $version, 'ref' => $commit,
+            ],
+        );
         $runtime->method('withSuite')->willReturnCallback(static function (string $revision, string $root, callable $operation): void {
             $operation($root.'/'.$revision);
         });

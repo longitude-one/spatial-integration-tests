@@ -46,8 +46,13 @@ final class Campaign
         return $latest ?? throw new \RuntimeException("$package has no published v1 version on Packagist");
     }
 
-    public function execute(string $kind, bool $force = false, ?callable $previous = null, ?callable $persist = null): array
-    {
+    public function execute(
+        string $kind,
+        bool $force = false,
+        ?callable $previous = null,
+        ?callable $persist = null,
+        ?array $candidate = null,
+    ): array {
         $report = [
             'campaign' => $kind,
             'status' => 'interrupted',
@@ -58,11 +63,11 @@ final class Campaign
         ];
         try {
             // Read before replacing the output, which can itself be the previous report.
-            $prior = !$force && null !== $previous ? $previous() : null;
+            $prior = !$force && null === $candidate && null !== $previous ? $previous() : null;
             if (null !== $persist) {
                 $persist($report);
             }
-            $this->validate($kind, $prior, $report);
+            $this->validate($kind, $prior, $report, $candidate);
         } catch (\Throwable $error) {
             $report['status'] = 'failure';
             $report['error'] = $error->getMessage();
@@ -74,14 +79,23 @@ final class Campaign
         return $report;
     }
 
-    private function validate(string $kind, ?array $prior, array &$report): void
+    private function validate(string $kind, ?array $prior, array &$report, ?array $candidate): void
     {
         $revision = $this->runtime->command(['git', 'rev-parse', 'HEAD'], $this->root);
         $report['suite_revision'] = $revision;
+        if (null !== $candidate) {
+            $report['candidate'] = $this->runtime->localCandidate(...$candidate);
+            $candidatePackage = $report['candidate']['package'];
+            if (!\in_array($candidatePackage, self::PACKAGES, true)) {
+                throw new \RuntimeException("Unsupported release candidate package: $candidatePackage");
+            }
+        }
         $tree = $this->runtime->command(['git', 'ls-tree', $revision, '--', ...self::INPUTS], $this->root);
         $report['environment'] = $this->runtime->environment();
         foreach (self::PACKAGES as $package) {
-            $report['selected'][$package] = $this->runtime->select($kind, $package);
+            $report['selected'][$package] = ($candidatePackage ?? null) === $package
+                ? $report['candidate']
+                : $this->runtime->select(null === $candidate ? $kind : 'weekly', $package);
         }
         $report['environment']['images'] = array_map($this->runtime->pinnedImage(...), self::IMAGES);
         $report['fingerprint'] = hash('sha256', Runtime::encode([$report['selected'], $report['environment'], $tree]));
