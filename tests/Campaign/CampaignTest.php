@@ -15,7 +15,10 @@ namespace LongitudeOne\SpatialIntegrationTests\Tests\Campaign;
 
 use LongitudeOne\SpatialIntegrationTests\Campaign\Campaign;
 use LongitudeOne\SpatialIntegrationTests\Campaign\Runtime;
+use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use RecursiveDirectoryIterator as DirectoryEntries;
+use RecursiveIteratorIterator as ChildFirstIterator;
 use RuntimeException as CampaignFailure;
 
 /** Controlled package selection, history and campaign execution. */
@@ -51,6 +54,13 @@ final class CampaignTest extends TestCase
         foreach ($this->environmentBefore as $name => $old) {
             putenv(false === $old ? $name : "$name=$old");
         }
+    }
+
+    /** @return iterable<string, array{string}> */
+    public static function rootConfigurations(): iterable
+    {
+        yield 'local override' => ['phpunit.xml'];
+        yield 'distributed configuration' => ['phpunit.xml.dist'];
     }
 
     /**
@@ -106,6 +116,31 @@ final class CampaignTest extends TestCase
     }
 
     /**
+     * Delete the temporary Git repository.
+     *
+     * @param string $root isolated repository root
+     */
+    private static function removeRepository(string $root): void
+    {
+        $paths = new ChildFirstIterator(
+            new DirectoryEntries($root, \FilesystemIterator::SKIP_DOTS),
+            ChildFirstIterator::CHILD_FIRST,
+        );
+        foreach ($paths as $path) {
+            if (!$path instanceof \SplFileInfo) {
+                throw new CampaignFailure("Cannot inspect the temporary repository $root");
+            }
+            if ($path->isDir()) {
+                rmdir($path->getPathname());
+
+                continue;
+            }
+            unlink($path->getPathname());
+        }
+        rmdir($root);
+    }
+
+    /**
      * Model a completed GitHub workflow.
      *
      * @param int    $runId      workflow run ID
@@ -133,6 +168,36 @@ final class CampaignTest extends TestCase
         $this->php = '8.4.1';
         self::assertSame('success', $campaign->execute('nightly', previous: static fn (): array => $previous)['status']);
         self::assertSame(4, $this->executions);
+    }
+
+    /**
+     * A configuration-only commit must invalidate the previous validation.
+     *
+     * @param string $filename root PHPUnit configuration path
+     */
+    #[DataProvider('rootConfigurations')]
+    public function testChangesToRootPhpunitConfigurationTriggerTests(string $filename): void
+    {
+        $root = sys_get_temp_dir().'/campaign-configuration-'.bin2hex(random_bytes(8));
+        self::assertTrue(mkdir($root, 0o700));
+        $git = new Runtime();
+        try {
+            $git->command(['git', 'init', '--quiet', '--template='], $root);
+            $this->commitConfiguration($git, $root, $filename, '<phpunit stopOnFailure="false"/>');
+            $campaign = $this->campaign($root, $git->command(...));
+            $first = $campaign->execute('nightly');
+            self::assertSame('success', $first['status']);
+            self::assertSame('skipped', $campaign->execute('nightly', previous: static fn (): array => $first)['status']);
+
+            $this->commitConfiguration($git, $root, $filename, '<phpunit stopOnFailure="true"/>');
+            self::assertSame($filename, $git->command(['git', 'diff', '--name-only', 'HEAD~', 'HEAD'], $root));
+            $changed = $campaign->execute('nightly', previous: static fn (): array => $first);
+            self::assertSame('success', $changed['status']);
+            self::assertNotSame($first['fingerprint'], $changed['fingerprint']);
+            self::assertSame(2, $this->executions);
+        } finally {
+            self::removeRepository($root);
+        }
     }
 
     /** Ignore failed or interrupted reports and isolate the two campaign histories. */
@@ -263,11 +328,14 @@ final class CampaignTest extends TestCase
 
     /**
      * Simulate tools, installs and test outcomes without external services.
+     *
+     * @param string   $root repository root provided to the campaign
+     * @param callable $git  alternative implementation for Git commands
      */
-    private function campaign(): Campaign
+    private function campaign(string $root = '/suite', ?callable $git = null): Campaign
     {
         $runtime = self::createStub(Runtime::class);
-        $runtime->method('command')->willReturnCallback($this->gitCommand(...));
+        $runtime->method('command')->willReturnCallback($git ?? $this->gitCommand(...));
         $runtime->method('environment')->willReturnCallback(fn (): array => ['php' => ['version' => $this->php]]);
         $runtime->method('pinnedImage')->willReturnArgument(0);
         $runtime->method('select')->willReturnCallback($this->select(...));
@@ -277,7 +345,25 @@ final class CampaignTest extends TestCase
         $runtime->method('prepare')->willReturnCallback($this->prepare(...));
         $runtime->method('testSuite')->willReturnCallback($this->runTests(...));
 
-        return new Campaign('/suite', $runtime);
+        return new Campaign($root, $runtime);
+    }
+
+    /**
+     * Change and commit one root configuration in the isolated Git repository.
+     *
+     * @param Runtime $git      runtime used to invoke Git
+     * @param string  $root     isolated repository root
+     * @param string  $filename configuration path
+     * @param string  $contents XML document
+     */
+    private function commitConfiguration(Runtime $git, string $root, string $filename, string $contents): void
+    {
+        self::assertNotFalse(file_put_contents($root.'/'.$filename, $contents));
+        $git->command(['git', 'add', '--force', '--', $filename], $root);
+        $git->command([
+            'git', '-c', 'user.name=Campaign Test', '-c', 'user.email=campaign@example.invalid',
+            '-c', 'commit.gpgsign=false', '-c', 'core.hooksPath=/dev/null', 'commit', '--quiet', '-m', 'Update test configuration',
+        ], $root);
     }
 
     /**

@@ -22,7 +22,8 @@ final class Campaign
         'postgis' => 'docker.io/postgis/postgis:16-3.5',
     ];
     private const array INPUTS = [
-        '.env', '.github/workflows/campaigns.yml', 'audit', 'campaigns', 'composer.json', 'composer.lock', 'tests',
+        '.env', '.github/workflows/campaigns.yml', 'audit', 'campaigns', 'composer.json', 'composer.lock',
+        'phpunit.xml', 'phpunit.xml.dist', 'tests',
     ];
     private const array PACKAGES = ['longitude-one/spatial-encoder', 'longitude-one/spatial-decoder'];
 
