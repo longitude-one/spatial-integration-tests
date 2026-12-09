@@ -38,6 +38,7 @@ final class DecoderStrategies
             'Wkb' => new Read\WkbDecoderStrategy($options),
             'Ewkb' => new Read\EwkbDecoderStrategy($options),
             'MySQL' => new Read\MySQLDecoderStrategy($options),
+            'MariaDB' => new Read\MariaDbDecoderStrategy($options),
             default => throw new InvalidFixture($strategy),
         });
     }

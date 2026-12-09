@@ -1,9 +1,8 @@
 # Integration strategies and fixture guarantees
 
 Each format has its own directory under `tests/Strategy/`: `Wkt`, `Ewkt`, `Wkb`,
-`Ewkb`, and `MySQL`. Each directory owns its round-trip tests. Committed inputs
-live in the matching `tests/Corpus/<strategy>.json`; neither tested component
-creates them during a test run.
+`Ewkb`, `MySQL`, and `MariaDB`. Each directory owns its round-trip tests. Committed
+inputs live under `tests/Corpus/`. MySQL and MariaDB share `MySQL.json`.
 
 ## Data round trip — Story #4
 
@@ -51,8 +50,8 @@ are recorded in `composer.lock`:
 
 | Component | Source revision |
 | --- | --- |
-| Encoder | `5a6eb418640a817ead03ad1e361aec6823008cfd` |
-| Decoder | `7448e088f46bc0d3354cd0e6b7a7c3c740dd63b8` |
+| Encoder | `9117b958bb1983668d722894a4a0c07fffa2b002` |
+| Decoder | `ad94f1bf83b475f1559e16c9bbf172a0b1deef91` |
 | Spatial Types | `c75bd864d072b71ae9ce50bf9febf5f33ef1ac0c` |
 
 | Strategy | Joint geometry families | Dimensions | EMPTY | SRID | Fixtures |
@@ -62,6 +61,7 @@ are recorded in `composer.lock`:
 | WKB | Same as EWKT | All; surfaces XYZ/XYZM | All, including nested members | Not carried; source SRID 0 | 68 |
 | EWKB | Same as EWKT | All; surfaces XYZ/XYZM | All, including nested members | 0 and 4326 | 136 |
 | MySQL internal binary | Seven linear families | XY | Only GeometryCollection, including nested | 0 and 4326 | 26 |
+| MariaDB internal binary | Seven linear families | XY | Only GeometryCollection, including nested | 0 and 4326 | 26 shared with MySQL |
 
 The seven linear families are Point, LineString, Polygon, MultiPoint,
 MultiLineString, MultiPolygon and GeometryCollection. Binary encoders expose
@@ -70,14 +70,9 @@ cannot satisfy strict byte identity with these encoders. No encoder options are
 exposed by these built-in strategies. Decoder options are exactly `mode` and
 `mutable`, both exercised in every fixture.
 
-CircularString and CompoundCurve are outside the **locked encoder's** capabilities,
-although sibling development corpus revisions contain newer curve tests. WKT
-Triangle/PolyhedralSurface are rejected by the decoder's WKT dialect; its EWKT
-dialect accepts them. PolyhedralSurface XY/XYM, CurvePolygon, MultiCurve,
-MultiSurface and TIN are outside the decoder model subset. GeoJSON has no built-in
-matching decoder. The machine-readable `provenance.json` records every excluded
-source matrix row and reason; exclusions are determined from these APIs before
-running round trips, never from a failing assertion.
+The checked-in round trips cover the fixtures listed above. The machine-readable
+`provenance.json` records the historical capability assessment used to select
+the corpus, including every excluded source matrix row and its reason.
 
 ## Provenance and independent checks
 
@@ -204,3 +199,21 @@ error from passing solely through a round trip.
 CI starts the same MySQL 8.4 profile, waits for its Docker health check, enables
 `pdo_mysql`, provides connection settings through the environment and runs the
 mandatory suite.
+
+## Live MariaDB oracle
+
+MariaDB 11.8 checks all 26 fixtures from `tests/Corpus/MySQL.json` against a
+temporary `GEOMETRY` column. The cases include distinct XY point coordinates,
+nested collections and an empty GeometryCollection, with SRIDs 0 and 4326.
+The SQL reference is built from the committed WKT and SRID. MariaDB's WKT parser
+accepts MultiPoint member coordinates without inner parentheses. For nested
+GeometryCollections, the oracle parses member WKT, assembles the collection with
+MariaDB's `GeometryCollection()` constructor, and applies the SRID with
+`ST_GeomFromWKB(ST_AsWKB(...), srid)`. The database builds this intermediate WKB.
+All comparisons read the raw spatial column and preserve the original fixture bytes.
+
+The decoder reads the server-built bytes and its result is compared with the
+independently authored graph. The encoder writes the graph's encoded bytes into
+the same column. Tests compare the stored bytes exactly and check the decoded
+graph and SRID against the expected values and `ST_SRID()`. Each case exercises
+both spatial families and both mutability settings.

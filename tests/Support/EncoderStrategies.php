@@ -33,6 +33,7 @@ final class EncoderStrategies
             'Wkb' => new Write\WkbBinaryStrategy(),
             'Ewkb' => new Write\EwkbBinaryStrategy(),
             'MySQL' => new Write\MySQLBinaryStrategy(),
+            'MariaDB' => new Write\MariaDbEncoderStrategy(),
             default => throw new InvalidFixture($strategy),
         });
     }

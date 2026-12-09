@@ -7,6 +7,10 @@
         {
             "type": "vcs",
             "url": "https://github.com/longitude-one/spatial-decoder"
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/longitude-one/spatial-encoder"
         }
     ],
     "require": {
