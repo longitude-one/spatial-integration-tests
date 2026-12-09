@@ -263,28 +263,23 @@ class Runtime
 
     public function testSuite(string $work, array $images): void
     {
-        $container = $this->command([
-            'docker', 'run', '--rm', '-d', '-p', '127.0.0.1::3306',
-            '-e', 'MYSQL_ROOT_PASSWORD=integration-root', '-e', 'MYSQL_PASSWORD=integration',
-            '-e', 'MYSQL_USER=integration', '-e', 'MYSQL_DATABASE=spatial_integration', $images['mysql'],
-        ]);
-        try {
-            $this->waitForMysql($container);
-            $address = $this->command(['docker', 'port', $container, '3306/tcp']);
-            $port = substr(strrchr($address, ':'), 1);
-            $env = getenv();
-            unset($env['GH_TOKEN']);
-            $this->run(['composer', 'test-local'], $work, [
-                ...$env,
-                'MYSQL_DSN' => "mysql:host=127.0.0.1;port=$port;dbname=spatial_integration;charset=utf8mb4",
-                'MYSQL_USER' => 'integration',
-                'MYSQL_PASSWORD' => 'integration',
-                'SPATIAL_AUDIT_MYSQL_IMAGE' => $images['mysql'],
-                'SPATIAL_AUDIT_POSTGIS_IMAGE' => $images['postgis'],
-            ]);
-        } finally {
-            $this->run(['docker', 'rm', '-f', $container]);
-        }
+        $this->withDatabase('mysql', $images['mysql'], function (string $mysqlDsn) use ($work, $images): void {
+            $this->withDatabase('mariadb', $images['mariadb'], function (string $mariaDsn) use ($work, $images, $mysqlDsn): void {
+                $env = getenv();
+                unset($env['GH_TOKEN']);
+                $this->run(['composer', 'test-local'], $work, [
+                    ...$env,
+                    'MYSQL_DSN' => $mysqlDsn,
+                    'MYSQL_USER' => 'integration',
+                    'MYSQL_PASSWORD' => 'integration',
+                    'MARIADB_DSN' => $mariaDsn,
+                    'MARIADB_USER' => 'integration',
+                    'MARIADB_PASSWORD' => 'integration',
+                    'SPATIAL_AUDIT_MYSQL_IMAGE' => $images['mysql'],
+                    'SPATIAL_AUDIT_POSTGIS_IMAGE' => $images['postgis'],
+                ]);
+            });
+        });
     }
 
     public function withSuite(string $revision, string $root, callable $operation): void
@@ -365,12 +360,12 @@ class Runtime
         $this->checkProcess($args, $this->process($args, $cwd, env: $env));
     }
 
-    private function waitForMysql(string $container): void
+    private function waitForDatabase(string $container, string $engine): void
     {
         $until = microtime(true) + 120;
         $command = [
             'docker', 'exec', '-e', 'MYSQL_PWD=integration', $container,
-            'mysql', '-h127.0.0.1', '-uintegration', 'spatial_integration', '-e', 'SELECT 1',
+            $engine, '-h127.0.0.1', '-uintegration', 'spatial_integration', '-e', 'SELECT 1',
         ];
         do {
             if (0 === $this->process($command, null, [
@@ -382,7 +377,25 @@ class Runtime
             sleep(1);
         } while (microtime(true) < $until);
 
-        throw new \RuntimeException('The campaign MySQL container did not become ready');
+        throw new \RuntimeException("The campaign $engine container did not become ready");
+    }
+
+    private function withDatabase(string $engine, string $image, callable $operation): void
+    {
+        $prefix = strtoupper($engine);
+        $container = $this->command([
+            'docker', 'run', '--rm', '-d', '-p', '127.0.0.1::3306',
+            '-e', $prefix.'_ROOT_PASSWORD=integration-root', '-e', $prefix.'_PASSWORD=integration',
+            '-e', $prefix.'_USER=integration', '-e', $prefix.'_DATABASE=spatial_integration', $image,
+        ]);
+        try {
+            $this->waitForDatabase($container, $engine);
+            $address = $this->command(['docker', 'port', $container, '3306/tcp']);
+            $port = substr(strrchr($address, ':'), 1);
+            $operation("mysql:host=127.0.0.1;port=$port;dbname=spatial_integration;charset=utf8mb4");
+        } finally {
+            $this->run(['docker', 'rm', '-f', $container]);
+        }
     }
 
     private function withDirectory(callable $operation): mixed

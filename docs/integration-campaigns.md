@@ -49,12 +49,20 @@ selected references and, when available, the versions and references resolved by
 | `success` | The fixture audit and round-trip tests passed. |
 | `skipped` | Inputs match the last successful validation. The report identifies the original validation and its dependencies. |
 | `failure`, stage `preparation` | Input selection, environment inspection or Composer preparation failed. Check the command output before the report. |
-| `failure`, stage `tests` | Check the MySQL startup, fixture audit or PHPUnit output for the failing step or scenario. |
+| `failure`, stage `tests` | Check the database startup, fixture audit or PHPUnit output for the failing step or scenario. |
 | Interrupted or cancelled run | The next scheduled check retries validation. |
 
 A failed install or missing v1 publication fails preparation and is checked again
 on the next scheduled run. The runner does not substitute a branch or an earlier
 release when the selected published versions cannot be installed together.
+
+The runner starts separate MySQL 8.4 and MariaDB 11.8 services and records their
+image digests. For a MariaDB failure at the `tests` stage, look for the
+`MariaDB` test suite, the fixture ID and the failing property or SQL operation
+in the job log. A connection error or readiness timeout points to the service
+startup. The selected Encoder and Decoder must both expose their MariaDB
+strategies. Check the dependency versions and commit references in the report
+if PHPUnit reports a missing strategy class.
 
 GitHub looks at the most recent completed run of the same campaign on the same
 branch. A failed or cancelled run triggers a retry even if the inputs match an

@@ -19,6 +19,7 @@ final class Campaign
 {
     private const array IMAGES = [
         'mysql' => 'docker.io/library/mysql:8.4',
+        'mariadb' => 'docker.io/library/mariadb:11.8',
         'postgis' => 'docker.io/postgis/postgis:16-3.5',
     ];
     private const array INPUTS = [

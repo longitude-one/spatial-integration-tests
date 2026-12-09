@@ -9,9 +9,11 @@ graphs across the jointly supported strategies.
 Install PHP 8.4 or later in the 8.x series, Composer 2, Docker and `pdo_mysql`.
 `composer test-local` runs the fixture audit before PHPUnit. The audit starts and removes its own PostGIS and MySQL containers.
 
-Only the MySQL round-trip tests in PHPUnit need a separate MySQL 8.4 test database.
-If you already have one, set `MYSQL_DSN`, `MYSQL_USER` and `MYSQL_PASSWORD` in `.env.local`.
-Otherwise, start this disposable MySQL container for PHPUnit using the defaults from `.env`.
+PHPUnit needs separate MySQL 8.4 and MariaDB 11.8 test databases. For existing
+test databases, set `MYSQL_DSN`, `MYSQL_USER`, `MYSQL_PASSWORD`, `MARIADB_DSN`,
+`MARIADB_USER` and `MARIADB_PASSWORD` in `.env.local`. Both PDO DSNs start
+with `mysql:`. The MariaDB user needs permission to create temporary tables.
+You can also start these disposable services using the defaults from `.env`.
 
 ```sh
 docker run --detach --rm --name spatial-integration-mysql \
@@ -20,13 +22,22 @@ docker run --detach --rm --name spatial-integration-mysql \
   --env MYSQL_DATABASE=spatial_integration \
   --env MYSQL_USER=integration \
   --env MYSQL_PASSWORD=integration mysql:8.4
+
+docker run --detach --rm --name spatial-integration-mariadb \
+  --publish 127.0.0.1:13307:3306 \
+  --env MARIADB_ROOT_PASSWORD=integration-root \
+  --env MARIADB_DATABASE=spatial_integration \
+  --env MARIADB_USER=integration \
+  --env MARIADB_PASSWORD=integration mariadb:11.8
 ```
 
-Repeat this command until it returns `1`.
+Repeat each check until it returns `1`.
 
 ```sh
 docker exec -e MYSQL_PWD=integration spatial-integration-mysql \
   mysql -h 127.0.0.1 -u integration spatial_integration --batch --skip-column-names -e 'SELECT 1'
+docker exec -e MYSQL_PWD=integration spatial-integration-mariadb \
+  mariadb -h 127.0.0.1 -u integration spatial_integration --batch --skip-column-names -e 'SELECT 1'
 ```
 
 Then run the suite.
@@ -36,15 +47,17 @@ composer install
 composer test-local
 ```
 
-If you started the disposable MySQL container, stop it when you finish.
+Stop any disposable services you started when you finish.
 
 ```sh
-docker stop spatial-integration-mysql
+docker stop spatial-integration-mysql spatial-integration-mariadb
 ```
 
 Composer installs the revisions recorded in `composer.lock`. The suite prints the installed version and source revision of each component before
-PHPUnit runs. The lock file tracks snapshots of the v1 development branches because the tagged encoder currently requires an older Spatial Types
-release than the decoder.
+PHPUnit runs. The lock file tracks snapshots of both v1 development branches
+with the MariaDB strategies. The MariaDB tests construct each reference from
+fixture WKT and SRID in SQL, then check both strategies against the raw spatial
+column. See [fixture guarantees](docs/test-strategies.md#live-mariadb-oracle).
 
 See [Contributing](CONTRIBUTING.md) and [Quality tools](quality/README.md) for setup and checks.
 

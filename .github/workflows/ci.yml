@@ -20,6 +20,9 @@ jobs:
       MYSQL_DSN: mysql:host=127.0.0.1;port=3306;dbname=spatial_integration;charset=utf8mb4
       MYSQL_USER: integration
       MYSQL_PASSWORD: integration
+      MARIADB_DSN: mysql:host=127.0.0.1;port=13307;dbname=spatial_integration;charset=utf8mb4
+      MARIADB_USER: integration
+      MARIADB_PASSWORD: integration
     services:
       mysql:
         image: mysql:8.4
@@ -35,6 +38,20 @@ jobs:
           --health-interval=5s
           --health-timeout=5s
           --health-retries=30
+      mariadb:
+        image: mariadb:11.8
+        env:
+          MARIADB_ROOT_PASSWORD: integration-root
+          MARIADB_DATABASE: spatial_integration
+          MARIADB_USER: integration
+          MARIADB_PASSWORD: integration
+        ports:
+          - 13307:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=30
     steps:
       - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
@@ -47,7 +64,7 @@ jobs:
         run: composer install --prefer-dist --no-interaction
       - name: Validate Composer metadata
         run: composer validate --strict
-      - name: Validate fixtures with PostGIS and MySQL, then run integration tests
+      - name: Validate database fixtures and run integration tests
         run: composer test-local
       - name: Update isolated PHP quality tools
         run: composer update-tools --no-interaction
