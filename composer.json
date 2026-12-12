@@ -61,6 +61,7 @@
             "@composer audit --working-dir=quality/php-code-sniffer"
         ],
         "test": "@test-local",
+        "test-sqlserver": "@php vendor/bin/phpunit --bootstrap vendor/autoload.php --fail-on-skipped tests/Strategy/SqlServer",
         "check": [
             "@composer validate --strict",
             "@audit-dependencies",

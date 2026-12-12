@@ -212,12 +212,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/longitude-one/spatial-decoder.git",
-                "reference": "ad94f1bf83b475f1559e16c9bbf172a0b1deef91"
+                "reference": "17ea1687319eefed00dcaa12c09246f91d8b4ea5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/longitude-one/spatial-decoder/zipball/ad94f1bf83b475f1559e16c9bbf172a0b1deef91",
-                "reference": "ad94f1bf83b475f1559e16c9bbf172a0b1deef91",
+                "url": "https://api.github.com/repos/longitude-one/spatial-decoder/zipball/17ea1687319eefed00dcaa12c09246f91d8b4ea5",
+                "reference": "17ea1687319eefed00dcaa12c09246f91d8b4ea5",
                 "shasum": ""
             },
             "require": {
@@ -342,7 +342,7 @@
                     "url": "https://ko-fi.com/longitudeone"
                 }
             ],
-            "time": "2026-12-09T19:53:06+00:00"
+            "time": "2026-12-12T14:26:39+00:00"
         },
         {
             "name": "longitude-one/spatial-encoder",
@@ -350,12 +350,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/longitude-one/spatial-encoder.git",
-                "reference": "9117b958bb1983668d722894a4a0c07fffa2b002"
+                "reference": "dc1d40bd6f6fd98d2bc8afd747dd44688e236ec0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/longitude-one/spatial-encoder/zipball/9117b958bb1983668d722894a4a0c07fffa2b002",
-                "reference": "9117b958bb1983668d722894a4a0c07fffa2b002",
+                "url": "https://api.github.com/repos/longitude-one/spatial-encoder/zipball/dc1d40bd6f6fd98d2bc8afd747dd44688e236ec0",
+                "reference": "dc1d40bd6f6fd98d2bc8afd747dd44688e236ec0",
                 "shasum": ""
             },
             "require": {
@@ -479,7 +479,7 @@
                     "url": "https://ko-fi.com/longitudeone"
                 }
             ],
-            "time": "2026-12-09T20:08:20+00:00"
+            "time": "2026-12-12T17:22:17+00:00"
         },
         {
             "name": "longitude-one/spatial-types",

@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace LongitudeOne\SpatialIntegrationTests\Tests\Support;
 
+use LongitudeOne\Core\Enum\SpatialModelEnum;
 use LongitudeOne\SpatialEncoder\Encoder;
 use LongitudeOne\SpatialEncoder\Strategy as Write;
 use UnexpectedValueException as InvalidFixture;
@@ -36,5 +37,15 @@ final class EncoderStrategies
             'MariaDB' => new Write\MariaDbEncoderStrategy(),
             default => throw new InvalidFixture($strategy),
         });
+    }
+
+    /**
+     * Select the native SQL Server binary writer for the column type.
+     *
+     * @param SpatialModelEnum $family SQL native type
+     */
+    public static function sqlServer(SpatialModelEnum $family): Write\SqlServerGeographyEncoderStrategy|Write\SqlServerGeometryEncoderStrategy
+    {
+        return $family->isGeography() ? new Write\SqlServerGeographyEncoderStrategy() : new Write\SqlServerGeometryEncoderStrategy();
     }
 }
