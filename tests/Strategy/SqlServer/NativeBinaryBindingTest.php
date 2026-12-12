@@ -122,16 +122,7 @@ final class NativeBinaryBindingTest extends TestCase
      */
     public function testSqlsrvBinaryBinding(): void
     {
-        NativeConnection::connect();
-        self::assertTrue(\extension_loaded('sqlsrv'), 'The SQL Server driver profile requires the sqlsrv extension.');
-        $server = getenv('SQLSERVER_SERVER');
-        self::assertIsString($server, 'Set SQLSERVER_SERVER to the same endpoint as SQLSERVER_DSN.');
-        $connection = sqlsrv_connect($server, [
-            'UID' => getenv('SQLSERVER_USER') ?: '',
-            'PWD' => getenv('SQLSERVER_PASSWORD') ?: '',
-            'TrustServerCertificate' => true,
-        ]);
-        self::assertIsResource($connection);
+        $connection = NativeConnection::sqlsrv();
         [$bytes, $wkt] = self::largeGeometry();
         $stream = self::binaryStream($bytes);
         try {

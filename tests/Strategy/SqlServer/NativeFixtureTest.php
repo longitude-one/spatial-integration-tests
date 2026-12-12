@@ -58,6 +58,8 @@ final class NativeFixtureTest extends TestCase
         yield 'self-intersecting geometry' => [SpatialModelEnum::GEOMETRY, 'POLYGON ((0 0, 4 4, 4 0, 0 4, 0 0))', 1, false];
         yield 'missing geometry elevation' => [SpatialModelEnum::GEOMETRY, 'LINESTRING (0 0 1, 1 1)', 1, true];
         yield 'missing geography elevation' => [SpatialModelEnum::GEOGRAPHY, 'LINESTRING (0 0 1, 1 1)', 1, true];
+        yield 'missing geometry measure' => [SpatialModelEnum::GEOMETRY, 'LINESTRING (0 0 NULL 2, 1 1)', 1, true];
+        yield 'missing geography measure' => [SpatialModelEnum::GEOGRAPHY, 'LINESTRING (0 0 NULL 2, 1 1)', 1, true];
         yield 'Geography complement with simple polygon type' => [SpatialModelEnum::GEOGRAPHY, 'POLYGON ((0 0, 0 4, 4 4, 4 0, 0 0))', 2, true];
     }
 

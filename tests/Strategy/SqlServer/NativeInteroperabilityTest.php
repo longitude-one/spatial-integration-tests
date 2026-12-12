@@ -15,6 +15,7 @@ namespace LongitudeOne\SpatialIntegrationTests\Tests\Strategy\SqlServer;
 
 use LongitudeOne\Core\Enum\CoordinateDimensionEnum;
 use LongitudeOne\Core\Enum\SpatialModelEnum;
+use LongitudeOne\SpatialDecoder\Exception\InvalidArgumentException as InvalidNativeValue;
 use LongitudeOne\SpatialIntegrationTests\Tests\Support\DecoderStrategies;
 use LongitudeOne\SpatialIntegrationTests\Tests\Support\EncoderStrategies;
 use PDOException as SqlException;
@@ -38,7 +39,42 @@ final class NativeInteroperabilityTest extends TestCase
                         yield $name.'-EMPTY' => [$family, NativeCase::empty($type, $dimension, 4326)];
                     }
                 }
+                if (CoordinateDimensionEnum::XYZ === $dimension) {
+                    $cases = iterator_to_array(NativeCase::writes($dimension, 4326));
+                    yield $family->name.'-XYZ-three vertices' => [$family, $cases['three vertices'][1]];
+                }
             }
+        }
+    }
+
+    /** @return iterable<string, array{SpatialModelEnum, string, NativeCase}> */
+    public static function writes(): iterable
+    {
+        foreach (SpatialModelEnum::cases() as $family) {
+            foreach (CoordinateDimensionEnum::cases() as $dimension) {
+                foreach (NativeCase::writes($dimension, 4326) as $name => [$tag, $case]) {
+                    yield $family->name.'-'.$dimension->name.'-'.$name => [$family, $tag, $case];
+                }
+            }
+        }
+    }
+
+    /**
+     * Compare both public decoder modes with the independent PHP graph.
+     *
+     * @param SpatialModelEnum $family spatial column family
+     * @param NativeCase       $case   expected shape, coordinates and metadata
+     * @param string           $bytes  native SQL Server result
+     */
+    private static function assertDecoded(SpatialModelEnum $family, NativeCase $case, string $bytes): void
+    {
+        foreach ([false, true] as $mutable) {
+            $decoded = DecoderStrategies::sqlServer($family, $mutable)->decode($bytes);
+            self::assertSame($family, $decoded->getFamily());
+            self::assertSame($case->graph->type, $decoded->getType()->name);
+            self::assertSame($case->graph->dimension, $decoded->getDimension()->name);
+            self::assertSame($case->graph->srid, $decoded->getSrid());
+            self::assertEquals($case->graph->build($family, $mutable), $decoded);
         }
     }
 
@@ -48,10 +84,11 @@ final class NativeInteroperabilityTest extends TestCase
      * @param NativeCase           $case        independently authored expectation
      * @param array                $coordinates ordinates for the current point
      * @param array<string, mixed> $point       SQL X, Y, Z and M projection
+     * @param string               $route       tested write format or SQL reference
      *
      * @phpstan-param list<float> $coordinates
      */
-    private static function assertOrdinates(NativeCase $case, array $coordinates, array $point): void
+    private static function assertOrdinates(NativeCase $case, array $coordinates, array $point, string $route): void
     {
         $dimension = CoordinateDimensionEnum::from($case->graph->dimension);
         $expected = [$coordinates[0], $coordinates[1],
@@ -64,8 +101,8 @@ final class NativeInteroperabilityTest extends TestCase
 
                 continue;
             }
-            self::assertIsNumeric($ordinate, $name);
-            self::assertSame($expected[$index], (float) $ordinate, $name);
+            self::assertIsString($ordinate);
+            self::assertTrue(Binary64::matches($expected[$index], $ordinate, $route), $name);
         }
     }
 
@@ -93,8 +130,8 @@ final class NativeInteroperabilityTest extends TestCase
         self::assertIsNumeric($row['points']);
         self::assertSame(\count($case->points), (int) $row['points']);
         $members = match (true) {
-            [] === $case->points => 0,
             str_starts_with($case->graph->type, 'MULTI'), 'GEOMETRYCOLLECTION' === $case->graph->type => \count($case->graph->children),
+            [] === $case->points => 0,
             default => 1,
         };
         self::assertIsNumeric($row['members']);
@@ -106,11 +143,14 @@ final class NativeInteroperabilityTest extends TestCase
             $point = $database->row(
                 $family,
                 $source,
-                "SELECT p.{$sqlX} AS x, p.{$sqlY} AS y, p.Z AS z, p.M AS m FROM input CROSS APPLY (SELECT value.STPointN(?) AS p) AS point",
+                "SELECT CAST(p.{$sqlX} AS binary(8)) AS x, CAST(p.{$sqlY} AS binary(8)) AS y,
+                    CAST(p.Z AS binary(8)) AS z, CAST(p.M AS binary(8)) AS m
+                    FROM input CROSS APPLY (SELECT value.STPointN(?) AS p) AS point",
                 [...$values, $index + 1],
                 $bytes
             );
-            self::assertOrdinates($case, $coordinates, $point);
+            $route = SpatialParameter::SOURCE === $source ? substr((string) $values[0], 0, 1) : 'control';
+            self::assertOrdinates($case, $coordinates, $point, $route);
         }
     }
 
@@ -121,7 +161,7 @@ final class NativeInteroperabilityTest extends TestCase
      * @param NativeCase       $case   independently authored expectation
      */
     #[DataProvider('baseline')]
-    public function testPhpToSql(SpatialModelEnum $family, NativeCase $case): void
+    public function testDirectNativeCast(SpatialModelEnum $family, NativeCase $case): void
     {
         $database = NativeConnection::connect();
         $bytes = EncoderStrategies::sqlServer($family)->encode($case->graph->build($family, false));
@@ -141,6 +181,7 @@ final class NativeInteroperabilityTest extends TestCase
         // The V1 encoder clears IsValid on non-empty aggregates. SQL Server exposes
         // AsTextZM and STSrid, while its typed accessors raise spatial error 24144.
         self::assertFalse($stored['valid']);
+        self::assertSame(0, \ord($bytes[5]) & 0x04);
         foreach (['STGeometryType()', 'STNumPoints()', 'STNumGeometries()', 'STPointN(1).Z'] as $accessor) {
             try {
                 $database->row($family, NativeConnection::RAW, 'SELECT value.'.$accessor.' AS result FROM input', bytes: $bytes);
@@ -149,6 +190,57 @@ final class NativeInteroperabilityTest extends TestCase
                 self::assertStringContainsString('24144', $exception->getMessage(), $accessor);
             }
         }
+        $this->expectException(InvalidNativeValue::class);
+        DecoderStrategies::sqlServer($family, false)->decode($bytes);
+    }
+
+    /**
+     * Compare each selected write with an independent SQL witness and an authored graph.
+     *
+     * @param SpatialModelEnum $family column family
+     * @param string           $tag    expected route specified by the fixture
+     * @param NativeCase       $case   independent graph and constructor text
+     */
+    #[DataProvider('writes')]
+    public function testPhpToSql(SpatialModelEnum $family, string $tag, NativeCase $case): void
+    {
+        $database = NativeConnection::connect();
+        $parameter = SpatialParameter::encode($case->graph->build($family, false));
+        self::assertIsString($parameter);
+        self::assertSame($tag, $parameter[0]);
+        if ('T' === $tag) {
+            self::assertSame('T'.$case->graph->srid.';'.$case->wkt, $parameter);
+        }
+        $stored = $database->snapshot($family, SpatialParameter::SOURCE, [$parameter]);
+        $bytes = $stored['bytes'];
+        self::assertIsString($bytes);
+        self::assertTrue($stored['valid']);
+        self::assertSame(1, \ord($bytes[4]));
+        self::assertSame($case->graph->srid, $stored['srid']);
+        self::assertSame($case->wkt, $stored['wkt']);
+        self::assertSame(\strlen($bytes), $stored['length']);
+        self::assertSame(strtoupper(bin2hex($bytes)), $stored['hex']);
+        self::assertSqlStructure($database, $family, $case, SpatialParameter::SOURCE, [$parameter]);
+
+        $witness = $database->snapshot($family, NativeConnection::REFERENCE, [$case->wkt, $case->graph->srid]);
+        self::assertDecoded($family, $case, $bytes);
+        if ('N' !== $tag) {
+            self::assertSame($witness, $stored);
+
+            return;
+        }
+
+        // The text witness can establish empty descendants and offsets, but has no Z or M flags.
+        self::assertSame('N;'.bin2hex($bytes), $parameter);
+        self::assertIsString($witness['bytes']);
+        self::assertSame(substr($witness['bytes'], 6), substr($bytes, 6));
+        $flags = match (CoordinateDimensionEnum::from($case->graph->dimension)) {
+            CoordinateDimensionEnum::XY => 4,
+            CoordinateDimensionEnum::XYZ => 5,
+            CoordinateDimensionEnum::XYM => 6,
+            CoordinateDimensionEnum::XYZM => 7,
+        };
+        self::assertSame($flags, \ord($bytes[5]));
     }
 
     /**
@@ -172,13 +264,6 @@ final class NativeInteroperabilityTest extends TestCase
         self::assertSame(strtoupper(bin2hex($bytes)), $reference['hex']);
         self::assertSqlStructure($database, $family, $case, NativeConnection::REFERENCE, $values);
 
-        foreach ([false, true] as $mutable) {
-            $decoded = DecoderStrategies::sqlServer($family, $mutable)->decode($bytes);
-            self::assertSame($family, $decoded->getFamily());
-            self::assertSame($case->graph->type, $decoded->getType()->name);
-            self::assertSame($case->graph->dimension, $decoded->getDimension()->name);
-            self::assertSame($case->graph->srid, $decoded->getSrid());
-            self::assertEquals($case->graph->build($family, $mutable), $decoded);
-        }
+        self::assertDecoded($family, $case, $bytes);
     }
 }

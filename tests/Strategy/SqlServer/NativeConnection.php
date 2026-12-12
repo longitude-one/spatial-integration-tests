@@ -42,20 +42,48 @@ final readonly class NativeConnection
      */
     public static function connect(): self
     {
+        return new self(self::pdo());
+    }
+
+    /** Access the native PDO connection for statements prepared once and executed repeatedly. */
+    public static function pdo(): DatabaseConnection
+    {
         $dsn = getenv('SQLSERVER_DSN');
         if (false === $dsn || '' === $dsn) {
             TestCase::markTestSkipped('Set SQLSERVER_DSN to run the SQL Server profile.');
         }
         TestCase::assertContains('sqlsrv', DatabaseConnection::getAvailableDrivers(), 'SQLSERVER_DSN requires PDO_SQLSRV.');
         TestCase::assertStringStartsWith('sqlsrv:', $dsn);
-        $connection = new DatabaseConnection(
+
+        return new DatabaseConnection(
             $dsn,
             getenv('SQLSERVER_USER') ?: '',
             getenv('SQLSERVER_PASSWORD') ?: '',
             [DatabaseConnection::ATTR_ERRMODE => DatabaseConnection::ERRMODE_EXCEPTION, DatabaseConnection::ATTR_EMULATE_PREPARES => false]
         );
+    }
 
-        return new self($connection);
+    /**
+     * Open the equivalent SQLSRV session for the same test endpoint.
+     *
+     * @return resource
+     */
+    public static function sqlsrv(): mixed
+    {
+        if (!getenv('SQLSERVER_DSN')) {
+            TestCase::markTestSkipped('Set SQLSERVER_DSN to run the SQL Server profile.');
+        }
+        TestCase::assertTrue(\extension_loaded('sqlsrv'), 'The SQL Server driver profile requires the sqlsrv extension.');
+        $server = getenv('SQLSERVER_SERVER');
+        TestCase::assertIsString($server, 'Set SQLSERVER_SERVER to the same endpoint as SQLSERVER_DSN.');
+        $connection = sqlsrv_connect($server, [
+            'UID' => getenv('SQLSERVER_USER') ?: '',
+            'PWD' => getenv('SQLSERVER_PASSWORD') ?: '',
+            'TrustServerCertificate' => true,
+        ]);
+        TestCase::assertIsResource($connection);
+
+        return $connection;
     }
 
     /**

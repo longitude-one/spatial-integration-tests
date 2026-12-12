@@ -29,8 +29,18 @@ use PHPUnit\Framework\TestCase;
 final class NativePersistenceTest extends TestCase
 {
     /** @return iterable<string, array{SpatialModelEnum, int}> */
+    public static function rejectedSrids(): iterable
+    {
+        yield 'negative Geometry' => [SpatialModelEnum::GEOMETRY, -1];
+        yield 'Geometry above maximum' => [SpatialModelEnum::GEOMETRY, 1_000_000];
+        yield 'explicit Geography zero' => [SpatialModelEnum::GEOGRAPHY, 0];
+        yield 'Geography outside V1 range' => [SpatialModelEnum::GEOGRAPHY, 104001];
+    }
+
+    /** @return iterable<string, array{SpatialModelEnum, int}> */
     public static function storageSrids(): iterable
     {
+        yield 'Geometry upper bound' => [SpatialModelEnum::GEOMETRY, 999999];
         yield 'Geometry zero' => [SpatialModelEnum::GEOMETRY, 0];
         yield 'Geometry WGS 84' => [SpatialModelEnum::GEOMETRY, 4326];
         yield 'Geometry Lambert-93' => [SpatialModelEnum::GEOMETRY, 2154];
@@ -52,9 +62,10 @@ final class NativePersistenceTest extends TestCase
         $stored = $database->snapshot($family, $source);
         self::assertSame($case->graph->srid, $stored['srid']);
         self::assertSame($case->wkt, $stored['wkt']);
+        self::assertTrue($stored['valid']);
         self::assertSame($bytes, $stored['bytes']);
         self::assertSame(\strlen($bytes), $stored['length']);
-        self::assertEquals($case->graph->build($family, false), DecoderStrategies::sqlServer($family, false)->decode($bytes));
+        self::assertEquals($case->graph->build($family, false), DecoderStrategies::sqlServer($family, false)->decode($stored['bytes']));
     }
 
     /**
@@ -68,10 +79,50 @@ final class NativePersistenceTest extends TestCase
             self::assertSame($family->isGeometry() ? 0 : 4326, $default['srid']);
         }
         $point = SpatialBuilder::create()->family(SpatialModelEnum::GEOMETRY)->point(2, 48);
-        $bytes = EncoderStrategies::sqlServer(SpatialModelEnum::GEOMETRY)->encode($point);
-        self::assertSame(0, $database->snapshot(SpatialModelEnum::GEOMETRY, NativeConnection::RAW, bytes: $bytes)['srid']);
+        $parameter = SpatialParameter::encode($point);
+        self::assertIsString($parameter);
+        self::assertSame(0, $database->snapshot(SpatialModelEnum::GEOMETRY, SpatialParameter::SOURCE, [$parameter])['srid']);
         $this->expectException(UnsupportedGeometryStructureException::class);
-        EncoderStrategies::sqlServer(SpatialModelEnum::GEOGRAPHY)->encode(SpatialBuilder::create()->family(SpatialModelEnum::GEOGRAPHY)->point(2, 48));
+        SpatialParameter::encode(SpatialBuilder::create()->family(SpatialModelEnum::GEOGRAPHY)->point(2, 48));
+    }
+
+    /** Geography SRID 4125 is in the numeric range but absent from the SQL Server catalog. */
+    public function testGeographyCatalogGap(): void
+    {
+        $database = NativeConnection::connect();
+        $family = SpatialModelEnum::GEOGRAPHY;
+        $catalog = $database->row($family, 'SELECT spatial_reference_id FROM sys.spatial_reference_systems WHERE spatial_reference_id = 4125', 'SELECT COUNT(*) AS matches FROM input');
+        self::assertContains($catalog['matches'], [0, '0']);
+        $cases = iterator_to_array(NativeCase::writes(CoordinateDimensionEnum::XY, 4125));
+        foreach (['POINT', 'MULTIPOINT first'] as $name) {
+            [$tag, $case] = $cases[$name];
+            $parameter = SpatialParameter::encode($case->graph->build($family, false));
+            self::assertIsString($parameter);
+            self::assertStringStartsWith($tag.'4125;', $parameter);
+            try {
+                $database->snapshot($family, SpatialParameter::SOURCE, [$parameter]);
+                self::fail('SQL Server accepted unsupported Geography SRID 4125.');
+            } catch (SqlException $exception) {
+                self::assertStringContainsString('24204', $exception->getMessage());
+            }
+        }
+        $this->expectException(UnsupportedGeometryStructureException::class);
+        SpatialParameter::encode($cases['POINT-EMPTY'][1]->graph->build($family, false));
+    }
+
+    /**
+     * Reject references outside the profile before sending a constructor parameter.
+     *
+     * @param SpatialModelEnum $family SQL column type
+     * @param int              $srid   out-of-range reference
+     */
+    #[DataProvider('rejectedSrids')]
+    public function testRejectedSrid(SpatialModelEnum $family, int $srid): void
+    {
+        NativeConnection::connect();
+        $point = NativeCase::point(2, 48, CoordinateDimensionEnum::XY, $srid)->graph->build($family, false);
+        $this->expectException(UnsupportedGeometryStructureException::class);
+        SpatialParameter::encode($point);
     }
 
     /**
@@ -89,11 +140,17 @@ final class NativePersistenceTest extends TestCase
         try {
             $initial = NativeCase::point(2, 48, CoordinateDimensionEnum::XY, $srid);
             $updated = NativeCase::point(3, 49, CoordinateDimensionEnum::XYZM, $srid);
-            $first = EncoderStrategies::sqlServer($family)->encode($initial->graph->build($family, false));
-            $second = EncoderStrategies::sqlServer($family)->encode($updated->graph->build($family, false));
-            $database->execute($family, 'INSERT INTO #native_spatial ({type}_value) VALUES (CAST(? AS {type}))', bytes: $first);
+            $first = $database->snapshot($family, NativeConnection::REFERENCE, [$initial->wkt, $srid])['bytes'];
+            $second = $database->snapshot($family, NativeConnection::REFERENCE, [$updated->wkt, $srid])['bytes'];
+            self::assertIsString($first);
+            self::assertIsString($second);
+            $insert = SpatialParameter::encode($initial->graph->build($family, false));
+            $update = SpatialParameter::encode($updated->graph->build($family, false));
+            self::assertIsString($insert);
+            self::assertIsString($update);
+            $database->execute($family, 'INSERT INTO #native_spatial ({type}_value) VALUES ('.SpatialParameter::EXPRESSION.')', [$insert]);
             self::assertStored($database, $family, $source, $initial, $first);
-            $database->execute($family, 'UPDATE #native_spatial SET {type}_value = CAST(? AS {type})', bytes: $second);
+            $database->execute($family, 'UPDATE #native_spatial SET {type}_value = '.SpatialParameter::EXPRESSION, [$update]);
             self::assertStored($database, $family, $source, $updated, $second);
             $database->execute($family, 'UPDATE #native_spatial SET {type}_value = NULL');
             self::assertSame(

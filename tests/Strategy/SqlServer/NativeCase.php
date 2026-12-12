@@ -70,6 +70,27 @@ final readonly class NativeCase
     }
 
     /**
+     * Exercise long payloads on every path without exceeding geographic coordinate bounds.
+     *
+     * @param int $srid spatial reference for the column
+     *
+     * @return iterable<string, self>
+     */
+    public static function largeValues(int $srid): iterable
+    {
+        $dimension = CoordinateDimensionEnum::XY;
+        $empty = self::empty('POINT', $dimension, $srid);
+        $members = array_fill(0, 500, $empty);
+        yield 'N' => self::aggregate('MULTIPOINT', $members, $dimension, $srid);
+        $points = [];
+        for ($index = 0; $index < 600; ++$index) {
+            $points[] = self::point($index % 100, intdiv($index, 100), $dimension, $srid);
+        }
+        yield 'B' => self::aggregate('MULTIPOINT', $points, $dimension, $srid);
+        yield 'T' => self::aggregate('MULTIPOINT', [...$members, ...$points], $dimension, $srid);
+    }
+
+    /**
      * Construct a complete point with distinct Z and M values.
      *
      * @param int                     $first     first public ordinate
@@ -94,6 +115,55 @@ final readonly class NativeCase
         }
 
         return new self(new Node('POINT', $dimension->name, $srid, $coordinates, []), 'POINT ('.implode(' ', $parts).')', [$coordinates]);
+    }
+
+    /**
+     * Specify the expected route independently of the parameter selector.
+     *
+     * @param CoordinateDimensionEnum $dimension declared coordinate layout
+     * @param int                     $srid      common reference
+     *
+     * @return iterable<string, array{string, self}>
+     */
+    public static function writes(CoordinateDimensionEnum $dimension, int $srid): iterable
+    {
+        $baseline = iterator_to_array(self::baseline($dimension, $srid));
+        $empty = [];
+        foreach ($baseline as $type => $case) {
+            $empty[$type] = self::empty($type, $dimension, $srid);
+            yield $type => ['B', $case];
+            yield $type.'-EMPTY' => ['N', $empty[$type]];
+        }
+
+        $point = $baseline['POINT'];
+        $other = self::point(3, 49, $dimension, $srid);
+        $blank = $empty['POINT'];
+        $allEmpty = self::aggregate('GEOMETRYCOLLECTION', [$blank, $empty['LINESTRING']], $dimension, $srid);
+        $nestedEmpty = self::aggregate('GEOMETRYCOLLECTION', [$empty['GEOMETRYCOLLECTION'], $empty['MULTIPOINT']], $dimension, $srid);
+        yield 'empty descendants' => ['N', $allEmpty];
+        yield 'empty collections' => ['N', $nestedEmpty];
+        yield 'nested all empty' => ['N', self::aggregate('GEOMETRYCOLLECTION', [$allEmpty, $empty['POLYGON']], $dimension, $srid)];
+        foreach (['POINT', 'LINESTRING', 'POLYGON'] as $type) {
+            yield 'all empty MULTI'.$type => ['N', self::aggregate('MULTI'.$type, [$empty[$type], $empty[$type]], $dimension, $srid)];
+        }
+
+        foreach (['MULTIPOINT', 'GEOMETRYCOLLECTION'] as $type) {
+            yield $type.' first' => ['T', self::aggregate($type, [$blank, $point], $dimension, $srid)];
+            yield $type.' middle' => ['T', self::aggregate($type, [$point, $blank, $other], $dimension, $srid)];
+            yield $type.' last' => ['T', self::aggregate($type, [$point, $blank], $dimension, $srid)];
+        }
+        $multi = self::aggregate('MULTIPOINT', [$blank, $point, $blank], $dimension, $srid);
+        yield 'nested empty point' => ['T', self::aggregate('GEOMETRYCOLLECTION', [$point, $allEmpty], $dimension, $srid)];
+        yield 'nested multipoint' => ['T', self::aggregate('GEOMETRYCOLLECTION', [$multi, $baseline['LINESTRING']], $dimension, $srid)];
+
+        yield 'three vertices' => ['B', self::aggregate('LINESTRING', [$point, $other, self::point(4, 49, $dimension, $srid)], $dimension, $srid)];
+        foreach (['LINESTRING', 'POLYGON', 'MULTIPOINT', 'MULTIPOLYGON', 'GEOMETRYCOLLECTION'] as $type) {
+            yield 'populated with empty '.$type => ['B', self::aggregate('GEOMETRYCOLLECTION', [$point, $empty[$type]], $dimension, $srid)];
+        }
+        yield 'nested no empty point' => ['B', self::aggregate('GEOMETRYCOLLECTION', [$point, $nestedEmpty], $dimension, $srid)];
+        foreach (['LINESTRING', 'POLYGON'] as $type) {
+            yield 'mixed MULTI'.$type => ['B', self::aggregate('MULTI'.$type, [$empty[$type], $baseline[$type]], $dimension, $srid)];
+        }
     }
 
     /**
@@ -130,6 +200,9 @@ final readonly class NativeCase
     {
         if ('GEOMETRYCOLLECTION' === $parent) {
             return $wkt;
+        }
+        if (str_ends_with($wkt, ' EMPTY')) {
+            return 'EMPTY';
         }
         $offset = strpos($wkt, '(');
         \assert(false !== $offset);

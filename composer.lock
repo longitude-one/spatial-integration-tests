@@ -350,12 +350,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/longitude-one/spatial-encoder.git",
-                "reference": "dc1d40bd6f6fd98d2bc8afd747dd44688e236ec0"
+                "reference": "c4f04b1f931f30abcaecb17c61de9ac4fe3acc59"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/longitude-one/spatial-encoder/zipball/dc1d40bd6f6fd98d2bc8afd747dd44688e236ec0",
-                "reference": "dc1d40bd6f6fd98d2bc8afd747dd44688e236ec0",
+                "url": "https://api.github.com/repos/longitude-one/spatial-encoder/zipball/c4f04b1f931f30abcaecb17c61de9ac4fe3acc59",
+                "reference": "c4f04b1f931f30abcaecb17c61de9ac4fe3acc59",
                 "shasum": ""
             },
             "require": {
@@ -479,7 +479,7 @@
                     "url": "https://ko-fi.com/longitudeone"
                 }
             ],
-            "time": "2026-12-12T17:22:17+00:00"
+            "time": "2026-12-12T20:57:06+00:00"
         },
         {
             "name": "longitude-one/spatial-types",
