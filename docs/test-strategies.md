@@ -1,7 +1,7 @@
 # Integration strategies and fixture guarantees
 
 Each format has its own directory under `tests/Strategy/`: `Wkt`, `Ewkt`, `Wkb`,
-`Ewkb`, `MySQL`, and `MariaDB`. Each directory owns its round-trip tests. Committed
+`Ewkb`, `MySQL`, `MariaDB` and `SqlServer`. Each directory owns its tests. Committed
 inputs live under `tests/Corpus/`. MySQL and MariaDB share `MySQL.json`.
 
 ## Data round trip — Story #4
@@ -217,3 +217,134 @@ independently authored graph. The encoder writes the graph's encoded bytes into
 the same column. Tests compare the stored bytes exactly and check the decoded
 graph and SRID against the expected values and `ST_SRID()`. Each case exercises
 both spatial families and both mutability settings.
+
+## Live SQL Server oracle
+
+Run the profile once per SQL Server instance. Install `pdo_sqlsrv`, `sqlsrv`
+and a Microsoft ODBC driver. Export the settings for a disposable database
+with permission to create local temporary tables. Use an account and
+password for that test instance.
+
+```sh
+export SQLSERVER_SERVER='127.0.0.1,1433'
+export SQLSERVER_DSN="sqlsrv:Server=${SQLSERVER_SERVER};Database=master;TrustServerCertificate=yes"
+export SQLSERVER_USER='<test user>'
+export SQLSERVER_PASSWORD='<test password>'
+composer test-sqlserver
+```
+
+Use the trust setting above for a local disposable instance. The dedicated
+command fails if live tests are skipped. The default suite runs the live tests
+when `SQLSERVER_DSN` is set and checks the committed bytes offline when the
+installed Decoder includes the SQL Server strategy. This lets the same suite
+test earlier published releases.
+
+### One parameter per spatial value
+
+[SpatialParameter](../tests/Strategy/SqlServer/SpatialParameter.php) exercises
+the proposed mapping contract for [Doctrine #202](https://github.com/longitude-one/doctrine-spatial/issues/202).
+The column mapping selects `geometry` or `geography`. Select a single codec
+for the whole value, applying the first matching rule.
+
+| Condition | Example parameter | SQL operation | Cases |
+| --- | --- | --- | ---: |
+| No coordinate positions anywhere in the graph | `N;<native hex>` | `CAST` to the column type | 104 |
+| Populated collection with an empty Point anywhere, including in a MultiPoint | `T4326;<SQL Server WKT>` | `STGeomFromText` | 64 |
+| All other populated values | `B4326;<ISO WKB hex>` | `STGeomFromWKB` | 128 |
+
+These tags are private to the parameter. Bind SQL NULL directly. Bind all
+other values as strings, including hexadecimal payloads. PDO_SQLSRV uses
+`PDO::PARAM_STR` with emulated prepares disabled. SQLSRV binds the string
+by reference, following Doctrine DBAL 4.6 `ParameterType::STRING`. The
+scalar SQL expression in `SpatialParameter::EXPRESSION` references `?` once
+and splits the value at the first `;`. It uses `varchar(max)` and decodes
+hex with `CONVERT(varbinary(max), payload, 2)`. Native bytes include their
+own SRID. Both constructors take the supplied SRID as their second argument.
+
+For example, the XYM text parameter
+`T4326;GEOMETRYCOLLECTION (POINT EMPTY, POINT (2 48 NULL 59))` preserves
+the empty member and places the measure in the fourth slot. SQL Server WKT
+omits dimension markers. An entirely empty collection still needs native flags
+to preserve Z and M. An empty LineString or Polygon alongside a populated
+Point uses WKB. Empty vertices in lines and rings are malformed.
+
+Read all three paths with `CAST(column AS varbinary(max))` and the native V1
+decoder for the mapped family. PHP coordinates remain X/Y. Geography uses
+latitude before longitude in the native representation.
+
+### Coverage and fixture provenance
+
+- `NativeCase::writes()` authors the expected tags independently of the
+  selector. Its 296 cases include the 56 populated combinations of two
+  families, four dimensions and seven Simple Features types. They cover
+  all-empty descendants, repeated and nested empty Points, polygon holes,
+  multipart shapes and two- and three-vertex XYZ lines.
+- `NativeInteroperabilityTest` compares the selected result with an
+  independently constructed SQL text witness. It checks `STIsValid()`,
+  the native version, `STSrid`, `AsTextZM()`, `STGeometryType()`,
+  `STNumPoints()`, `STNumGeometries()` and individual X/Y/Z/M accessors.
+  Empty values use the witness for the shape tables and an explicit
+  flag expectation for the declared dimension. Both decoder modes must
+  reconstruct the independently authored object graph.
+- `PreparedColumnTest` inserts and reloads a spatial column, then reuses one
+  prepared UPDATE across SRID-only changes, NULL and the entire matrix
+  on **each** driver. Separate reads check stored SRID, validity, text,
+  native bytes, lengths and decoded objects. Additional parameters span
+  9,056 native, 8,257 text and 25,224 WKB characters.
+- `NativeBinaryBindingTest` separately verifies raw DBAL binary and stream
+  binding on both drivers. Its 9,632-byte line includes NUL and non-ASCII
+  bytes. These controls check transport independently of persistence.
+- `SignedZeroTest` checks the binary64 projections of X, Y, Z and M
+  against PHP `pack('E', ...)`, including the double adjacent to 48.
+  Only SQL Server parsing WKT may change `-0.0` to `+0.0`. The reverse
+  change, a sign change on either binary path or any other bit difference
+  fails the check. The decoded coordinates must match the server exactly.
+- [SqlServerNative.json](../tests/Corpus/SqlServerNative.json) retains six
+  complete SQL Server 2017 exports for Point, Polygon with a hole and
+  nested GeometryCollection in both families at SRID 4326. Capture used
+  `CONVERT(varchar(max), CAST(value AS varbinary(max)), 2)` and
+  `DATALENGTH(CAST(value AS varbinary(max)))`. Every live run compares
+  fresh exports with those bytes and casts the literals independently
+  of the PHP encoder.
+
+### Observed profile and limitations
+
+Both dedicated runs passed all 490 tests with 28,456 assertions and no skips.
+
+| Component | Version |
+| --- | --- |
+| SQL Server 2017 Developer | `14.0.3530.2` |
+| SQL Server 2025 Enterprise Developer | `17.0.5075.4` |
+| PHP and PHPUnit in the test containers | `8.4.24` and `13.4.8` |
+| PDO_SQLSRV and SQLSRV | `5.13.3` |
+| Microsoft ODBC Driver 17 | `17.11.0001` |
+| Spatial Encoder | `dev-main` at `c4f04b1f931f30abcaecb17c61de9ac4fe3acc59` |
+| Spatial Decoder | `dev-main` at `17ea1687319eefed00dcaa12c09246f91d8b4ea5` |
+| Spatial Types | `1.0.0-RC.1` |
+
+Geometry accepts SRIDs 0 through 999999, with direct storage checks for 0,
+2154, 4326 and 999999. Spatial Types exposes omission and explicit zero
+identically. Geography rejects both. Its V1 profile requires a catalogued
+SRID within 4120–4999. Both 4326 and 4269 survive storage. Geography SRID
+4125 is absent from `sys.spatial_reference_systems`. Both constructors
+reject it with error 24204 and the native writer rejects it in PHP.
+
+The direct native CAST control preserves the original aggregate bytes,
+SRID and text with the validity bit clear. SQL Server reports invalidity
+and raises error 24144 on the four typed accessors. The decoder rejects
+these bytes. This control keeps the native exchange limitation separate
+from the positive WKB and WKT writes.
+
+Check validity and native V1 eligibility separately. The small Geography
+polygon from [Encoder #62](https://github.com/longitude-one/spatial-encoder/issues/62)
+supports `STArea()`. Reversing its ring or constructing a near-antipodal
+edge can produce valid V2 Geography. An antipodal edge raises 24206.
+A point crossing is valid in the tested lines, while a backtracking edge
+is invalid. The native decoder rejects invalid values, V2 and mixed
+missing ordinates. A constructor alone does not enforce this profile.
+
+This suite tests the two PHP driver conventions directly. Doctrine #202
+still owns DBAL and ORM integration, including ensuring that a rejected
+write cannot leave an unusable row or replace a previously stored value.
+
+The vendor format is documented in [MS-SSCLRT, sections 2.1.1 and 2.1.3–2.1.6](https://learn.microsoft.com/en-us/openspecs/sql_server_protocols/ms-ssclrt/77460aa9-8c2f-4449-a65e-1d649ebd77fa).

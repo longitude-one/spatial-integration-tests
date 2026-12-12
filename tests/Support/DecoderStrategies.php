@@ -42,4 +42,17 @@ final class DecoderStrategies
             default => throw new InvalidFixture($strategy),
         });
     }
+
+    /**
+     * Select the native SQL Server binary reader for the column type.
+     *
+     * @param SpatialModelEnum $family  SQL native type
+     * @param bool             $mutable PHP representation
+     */
+    public static function sqlServer(SpatialModelEnum $family, bool $mutable): Read\StringDecoderStrategyInterface
+    {
+        $options = ['mutable' => $mutable];
+
+        return $family->isGeography() ? new Read\SqlServerGeographyDecoderStrategy($options) : new Read\SqlServerGeometryDecoderStrategy($options);
+    }
 }

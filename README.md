@@ -55,9 +55,12 @@ docker stop spatial-integration-mysql spatial-integration-mariadb
 
 Composer installs the revisions recorded in `composer.lock`. The suite prints the installed version and source revision of each component before
 PHPUnit runs. The lock file tracks snapshots of both v1 development branches
-with the MariaDB strategies. The MariaDB tests construct each reference from
+with the MariaDB and SQL Server strategies. The MariaDB tests construct each reference from
 fixture WKT and SRID in SQL, then check both strategies against the raw spatial
 column. See [fixture guarantees](docs/test-strategies.md#live-mariadb-oracle).
+
+Run the dedicated SQL Server profile against a test instance with
+`composer test-sqlserver`. See [SQL Server setup and limitations](docs/test-strategies.md#live-sql-server-oracle).
 
 See [Contributing](CONTRIBUTING.md) and [Quality tools](quality/README.md) for setup and checks.
 
