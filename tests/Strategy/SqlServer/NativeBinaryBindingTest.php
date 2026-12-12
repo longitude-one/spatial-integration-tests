@@ -36,7 +36,7 @@ final class NativeBinaryBindingTest extends TestCase
     {
         $parameters = [[&$value, \SQLSRV_PARAM_IN, $phpType]];
         if (\is_resource($value)) {
-            $parameters[0][] = SQLSRV_SQLTYPE_VARBINARY('max');
+            $parameters[0][] = sqlsrv_sqltype_varbinary('max');
         }
         $statement = sqlsrv_prepare($connection, 'WITH input AS (SELECT CAST(? AS geometry) AS value)
             SELECT CAST(value AS varbinary(max)), DATALENGTH(CAST(value AS varbinary(max))), value.AsTextZM() FROM input', $parameters);
@@ -44,13 +44,13 @@ final class NativeBinaryBindingTest extends TestCase
         try {
             self::assertTrue(sqlsrv_execute($statement), json_encode(sqlsrv_errors(), \JSON_THROW_ON_ERROR));
             self::assertTrue(sqlsrv_fetch($statement));
-            $output = sqlsrv_get_field($statement, 0, SQLSRV_PHPTYPE_STREAM(\SQLSRV_ENC_BINARY));
+            $output = sqlsrv_get_field($statement, 0, sqlsrv_phptype_stream(\SQLSRV_ENC_BINARY));
             self::assertIsResource($output);
             self::assertSame($bytes, stream_get_contents($output));
             $length = sqlsrv_get_field($statement, 1);
             self::assertIsNumeric($length);
             self::assertSame(\strlen($bytes), (int) $length);
-            self::assertSame($wkt, sqlsrv_get_field($statement, 2, SQLSRV_PHPTYPE_STRING(\SQLSRV_ENC_CHAR)));
+            self::assertSame($wkt, sqlsrv_get_field($statement, 2, sqlsrv_phptype_string(\SQLSRV_ENC_CHAR)));
         } finally {
             sqlsrv_free_stmt($statement);
         }
@@ -135,8 +135,8 @@ final class NativeBinaryBindingTest extends TestCase
         [$bytes, $wkt] = self::largeGeometry();
         $stream = self::binaryStream($bytes);
         try {
-            self::assertSqlsrvBinding($connection, $bytes, SQLSRV_PHPTYPE_STRING(\SQLSRV_ENC_BINARY), $bytes, $wkt);
-            self::assertSqlsrvBinding($connection, $stream, SQLSRV_PHPTYPE_STREAM(\SQLSRV_ENC_BINARY), $bytes, $wkt);
+            self::assertSqlsrvBinding($connection, $bytes, sqlsrv_phptype_string(\SQLSRV_ENC_BINARY), $bytes, $wkt);
+            self::assertSqlsrvBinding($connection, $stream, sqlsrv_phptype_stream(\SQLSRV_ENC_BINARY), $bytes, $wkt);
         } finally {
             fclose($stream);
             sqlsrv_close($connection);
