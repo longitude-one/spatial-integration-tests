@@ -24,6 +24,7 @@ use RuntimeException as CampaignFailure;
 /** Controlled package selection, history and campaign execution. */
 final class CampaignTest extends TestCase
 {
+    private const string DECODER = 'longitude-one/spatial-decoder';
     private const string ENCODER = 'longitude-one/spatial-encoder';
 
     private string $commit = 'encoder-revision-a';
@@ -200,6 +201,25 @@ final class CampaignTest extends TestCase
         }
     }
 
+    /** Validate both local candidates in the same execution. */
+    public function testCoordinatedRelease(): void
+    {
+        $decoder = str_repeat('d', 40);
+        $encoder = str_repeat('e', 40);
+        $report = $this->campaign()->execute(
+            'release',
+            candidate: ['/decoder', $decoder, '1.0.0-RC.3'],
+            counterpart: ['/encoder', $encoder, '1.0.0-RC.4'],
+        );
+
+        self::assertSame('success', $report['status']);
+        self::assertSame('complete', $report['stage']);
+        self::assertSame($report['candidate'], $report['candidates'][self::DECODER]);
+        self::assertEquals($report['candidates'], $report['selected']);
+        self::assertSame(['version' => '1.0.0-RC.3', 'reference' => $decoder], $report['dependencies'][self::DECODER]);
+        self::assertSame(['version' => '1.0.0-RC.4', 'reference' => $encoder], $report['dependencies'][self::ENCODER]);
+    }
+
     /** Ignore failed or interrupted reports and isolate the two campaign histories. */
     public function testFailedAndInterruptedReportsDoNotPreventRetries(): void
     {
@@ -312,6 +332,20 @@ final class CampaignTest extends TestCase
             static fn (array $command): string => self::historyCommand($command, $runs, $prior),
         );
         self::assertSame($prior, $runtime->githubReport('weekly'));
+    }
+
+    /** Reject two candidates for the same package before resolving dependencies. */
+    public function testRejectsDuplicateReleaseCandidate(): void
+    {
+        $report = $this->campaign()->execute(
+            'release',
+            candidate: ['/encoder', str_repeat('a', 40), '1.0.0-RC.3'],
+            counterpart: ['/encoder', str_repeat('b', 40), '1.0.0-RC.4'],
+        );
+
+        self::assertSame('failure', $report['status']);
+        self::assertStringContainsString('duplicate release candidate', $report['error']);
+        self::assertSame([], $report['dependencies']);
     }
 
     /** A removed source must block validation without falling back to an older release. */
@@ -446,7 +480,8 @@ final class CampaignTest extends TestCase
         $runtime->method('select')->willReturnCallback($this->select(...));
         $runtime->method('localCandidate')->willReturnCallback(
             static fn (string $repository, string $commit, string $version): array => [
-                'package' => $candidatePackage, 'repository' => $repository, 'commit' => $commit, 'version' => $version, 'ref' => $commit,
+                'package' => '/decoder' === $repository ? self::DECODER : $candidatePackage,
+                'repository' => $repository, 'commit' => $commit, 'version' => $version, 'ref' => $commit,
             ],
         );
         $runtime->method('withSuite')->willReturnCallback(static function (string $revision, string $root, callable $operation): void {

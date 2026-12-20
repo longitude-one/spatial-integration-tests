@@ -53,6 +53,7 @@ final class Campaign
         ?callable $previous = null,
         ?callable $persist = null,
         ?array $candidate = null,
+        ?array $counterpart = null,
     ): array {
         $report = [
             'campaign' => $kind,
@@ -68,7 +69,7 @@ final class Campaign
             if (null !== $persist) {
                 $persist($report);
             }
-            $this->validate($kind, $prior, $report, $candidate);
+            $this->validate($kind, $prior, $report, $candidate, $counterpart);
         } catch (\Throwable $error) {
             $report['status'] = 'failure';
             $report['error'] = $error->getMessage();
@@ -80,23 +81,31 @@ final class Campaign
         return $report;
     }
 
-    private function validate(string $kind, ?array $prior, array &$report, ?array $candidate): void
+    private function validate(string $kind, ?array $prior, array &$report, ?array $candidate, ?array $counterpart): void
     {
         $revision = $this->runtime->command(['git', 'rev-parse', 'HEAD'], $this->root);
         $report['suite_revision'] = $revision;
-        if (null !== $candidate) {
-            $report['candidate'] = $this->runtime->localCandidate(...$candidate);
-            $candidatePackage = $report['candidate']['package'];
-            if (!\in_array($candidatePackage, self::PACKAGES, true)) {
-                throw new \RuntimeException("Unsupported release candidate package: $candidatePackage");
+        $candidates = [];
+        if (null !== $counterpart && ('release' !== $kind || null === $candidate)) {
+            throw new \RuntimeException('A counterpart requires a primary release candidate');
+        }
+        foreach (array_filter([$candidate, $counterpart]) as $input) {
+            $selection = $this->runtime->localCandidate(...$input);
+            $package = $selection['package'];
+            if (!\in_array($package, self::PACKAGES, true) || isset($candidates[$package])) {
+                throw new \RuntimeException("Unsupported or duplicate release candidate package: $package");
             }
+            $report['candidate'] ??= $selection;
+            $candidates[$package] = $selection;
+        }
+        if (null !== $counterpart) {
+            $report['candidates'] = $candidates;
         }
         $tree = $this->runtime->command(['git', 'ls-tree', $revision, '--', ...self::INPUTS], $this->root);
         $report['environment'] = $this->runtime->environment();
         foreach (self::PACKAGES as $package) {
-            $report['selected'][$package] = ($candidatePackage ?? null) === $package
-                ? $report['candidate']
-                : $this->runtime->select(null === $candidate ? $kind : 'weekly', $package);
+            $report['selected'][$package] = $candidates[$package]
+                ?? $this->runtime->select(null === $candidate ? $kind : 'weekly', $package);
         }
         $report['environment']['images'] = array_map($this->runtime->pinnedImage(...), self::IMAGES);
         $report['fingerprint'] = hash('sha256', Runtime::encode([$report['selected'], $report['environment'], $tree]));

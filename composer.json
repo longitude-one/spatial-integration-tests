@@ -72,6 +72,7 @@
         "verify-corpora": "@php audit/verify-corpora.php"
     },
     "autoload-dev": {
+        "files": ["tests/core-compatibility.php"],
         "psr-4": {
             "LongitudeOne\\SpatialIntegrationTests\\Tests\\": "tests/"
         }
