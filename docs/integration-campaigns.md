@@ -19,7 +19,8 @@ Weekly campaigns and release validation read tagged versions from
 the same catalog Composer uses to discover releases.
 
 The comparison uses the selected references, the committed suite and configuration,
-the runner and tool versions, PHP extensions and database image digests. A change
+the runner and tool versions, PHP extensions, SQL Server ODBC driver registration
+and database image digests. A change
 to any of these inputs, or the absence of a retained success, triggers the tests.
 The jobs compare these inputs before installing packages or starting databases.
 

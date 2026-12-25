@@ -15,6 +15,8 @@ namespace LongitudeOne\SpatialIntegrationTests\Campaign;
 
 class Runtime
 {
+    private const string SQLSERVER_PASSWORD = 'Integration-2026-Strong-Pass!';
+
     public static function decode(string $json): array
     {
         $data = json_decode($json, true, flags: \JSON_THROW_ON_ERROR);
@@ -100,6 +102,7 @@ class Runtime
             'php' => ['version' => \PHP_VERSION, 'extensions' => $extensions],
             'composer' => $this->command(['composer', '--version', '--no-ansi']),
             'docker' => trim($this->command(['docker', 'info', '--format', '{{.ServerVersion}}'])),
+            'sqlserver_odbc' => $this->command(['odbcinst', '-q', '-d', '-n', 'ODBC Driver 18 for SQL Server']),
         ];
     }
 
@@ -279,7 +282,7 @@ class Runtime
                         'SQLSERVER_SERVER' => $server,
                         'SQLSERVER_DSN' => "sqlsrv:Server=$server;Database=master;TrustServerCertificate=yes",
                         'SQLSERVER_USER' => 'sa',
-                        'SQLSERVER_PASSWORD' => 'Integration-2026-Strong-Pass!',
+                        'SQLSERVER_PASSWORD' => self::SQLSERVER_PASSWORD,
                         'SPATIAL_AUDIT_MYSQL_IMAGE' => $images['mysql'],
                         'SPATIAL_AUDIT_POSTGIS_IMAGE' => $images['postgis'],
                     ];
@@ -435,7 +438,7 @@ class Runtime
         if (!\extension_loaded('pdo_sqlsrv') || !\extension_loaded('sqlsrv')) {
             throw new \RuntimeException('SQL Server requires the pdo_sqlsrv and sqlsrv PHP extensions');
         }
-        $password = 'Integration-2026-Strong-Pass!';
+        $password = self::SQLSERVER_PASSWORD;
         $container = $this->command([
             'docker', 'run', '--rm', '-d', '--platform', 'linux/amd64', '-p', '127.0.0.1::1433',
             '-e', 'ACCEPT_EULA=Y', '-e', "MSSQL_SA_PASSWORD=$password", $image,
@@ -452,7 +455,11 @@ class Runtime
                     return;
                 } catch (\PDOException $error) {
                     if (microtime(true) >= $until) {
-                        $logs = $this->command(['docker', 'logs', '--tail', '30', $container]);
+                        try {
+                            $logs = $this->command(['docker', 'logs', '--tail', '30', $container]);
+                        } catch (\RuntimeException) {
+                            $logs = 'Container logs unavailable';
+                        }
                         throw new \RuntimeException("The campaign SQL Server container did not become ready: {$error->getMessage()}\n$logs", previous: $error);
                     }
                     sleep(1);
