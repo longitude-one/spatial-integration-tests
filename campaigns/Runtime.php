@@ -452,7 +452,8 @@ class Runtime
                     return;
                 } catch (\PDOException $error) {
                     if (microtime(true) >= $until) {
-                        throw new \RuntimeException('The campaign SQL Server container did not become ready', previous: $error);
+                        $logs = $this->command(['docker', 'logs', '--tail', '30', $container]);
+                        throw new \RuntimeException("The campaign SQL Server container did not become ready: {$error->getMessage()}\n$logs", previous: $error);
                     }
                     sleep(1);
                 }
