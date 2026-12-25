@@ -21,6 +21,7 @@ final class Campaign
         'mysql' => 'docker.io/library/mysql:8.4',
         'mariadb' => 'docker.io/library/mariadb:11.8',
         'postgis' => 'docker.io/postgis/postgis:16-3.5',
+        'sqlserver' => 'mcr.microsoft.com/mssql/server:2022-latest',
     ];
     private const array INPUTS = [
         '.env', '.github/workflows/campaigns.yml', 'audit', 'campaigns', 'composer.json', 'composer.lock',

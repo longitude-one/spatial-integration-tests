@@ -1,7 +1,8 @@
 # Integration campaigns
 
 Both campaigns run the database fixture audit and the same round-trip suites as
-`composer test-local`. Each campaign keeps its own last successful validation.
+`composer test-local`, followed by `composer test-sqlserver` with PHPUnit's
+`--fail-on-skipped` flag. Each campaign keeps its own last successful validation.
 
 | Campaign | Schedule (UTC) | Encoder and Decoder inputs |
 | --- | --- | --- |
@@ -56,13 +57,18 @@ A failed install or missing v1 publication fails preparation and is checked agai
 on the next scheduled run. The runner does not substitute a branch or an earlier
 release when the selected published versions cannot be installed together.
 
-The runner starts separate MySQL 8.4 and MariaDB 11.8 services and records their
-image digests. For a MariaDB failure at the `tests` stage, look for the
-`MariaDB` test suite, the fixture ID and the failing property or SQL operation
+The runner starts separate MySQL 8.4, MariaDB 11.8 and SQL Server 2022 services
+and records their image digests. SQL Server requires the `pdo_sqlsrv` and `sqlsrv`
+PHP extensions. A missing SQL Server connection, skipped SQL Server test or failed
+SQL Server assertion fails the campaign.
+
+For a MariaDB failure at the `tests` stage, look for the `MariaDB` test suite,
+the fixture ID and the failing property or SQL operation
 in the job log. A connection error or readiness timeout points to the service
 startup. The selected Encoder and Decoder must both expose their MariaDB
 strategies. Check the dependency versions and commit references in the report
-if PHPUnit reports a missing strategy class.
+if PHPUnit reports a missing strategy class. For SQL Server, check the database
+startup and the dedicated `composer test-sqlserver` output.
 
 GitHub looks at the most recent completed run of the same campaign on the same
 branch. A failed or cancelled run triggers a retry even if the inputs match an
@@ -82,7 +88,8 @@ php campaigns/release.php "$candidate_repository" "$candidate_sha" 1.2.0-RC.3 "$
 The candidate is installed from its local Git object. The gate resolves the
 other library's highest published v1 version, including prereleases. It installs
 the resolved dependencies in an isolated copy of the suite and runs
-`composer test-local`, including both round-trip suites and the database audit.
+`composer test-local` and `composer test-sqlserver`, including both round-trip
+suites, the database audit and a strict SQL Server profile.
 
 The report records the candidate and counterpart, their versions and commits,
 resolved dependencies, suite revision and execution environment. Each attempt

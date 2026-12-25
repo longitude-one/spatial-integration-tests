@@ -265,19 +265,27 @@ class Runtime
     {
         $this->withDatabase('mysql', $images['mysql'], function (string $mysqlDsn) use ($work, $images): void {
             $this->withDatabase('mariadb', $images['mariadb'], function (string $mariaDsn) use ($work, $images, $mysqlDsn): void {
-                $env = getenv();
-                unset($env['GH_TOKEN']);
-                $this->run(['composer', 'test-local'], $work, [
-                    ...$env,
-                    'MYSQL_DSN' => $mysqlDsn,
-                    'MYSQL_USER' => 'integration',
-                    'MYSQL_PASSWORD' => 'integration',
-                    'MARIADB_DSN' => $mariaDsn,
-                    'MARIADB_USER' => 'integration',
-                    'MARIADB_PASSWORD' => 'integration',
-                    'SPATIAL_AUDIT_MYSQL_IMAGE' => $images['mysql'],
-                    'SPATIAL_AUDIT_POSTGIS_IMAGE' => $images['postgis'],
-                ]);
+                $this->withSqlServer($images['sqlserver'], function (string $server) use ($work, $images, $mysqlDsn, $mariaDsn): void {
+                    $env = getenv();
+                    unset($env['GH_TOKEN']);
+                    $env = [
+                        ...$env,
+                        'MYSQL_DSN' => $mysqlDsn,
+                        'MYSQL_USER' => 'integration',
+                        'MYSQL_PASSWORD' => 'integration',
+                        'MARIADB_DSN' => $mariaDsn,
+                        'MARIADB_USER' => 'integration',
+                        'MARIADB_PASSWORD' => 'integration',
+                        'SQLSERVER_SERVER' => $server,
+                        'SQLSERVER_DSN' => "sqlsrv:Server=$server;Database=master;TrustServerCertificate=yes",
+                        'SQLSERVER_USER' => 'sa',
+                        'SQLSERVER_PASSWORD' => 'Integration-2026-Strong-Pass!',
+                        'SPATIAL_AUDIT_MYSQL_IMAGE' => $images['mysql'],
+                        'SPATIAL_AUDIT_POSTGIS_IMAGE' => $images['postgis'],
+                    ];
+                    $this->run(['composer', 'test-local'], $work, $env);
+                    $this->run(['composer', 'test-sqlserver'], $work, $env);
+                });
             });
         });
     }
@@ -419,6 +427,38 @@ class Runtime
                 }
             }
             rmdir($directory);
+        }
+    }
+
+    private function withSqlServer(string $image, callable $operation): void
+    {
+        if (!\extension_loaded('pdo_sqlsrv') || !\extension_loaded('sqlsrv')) {
+            throw new \RuntimeException('SQL Server requires the pdo_sqlsrv and sqlsrv PHP extensions');
+        }
+        $password = 'Integration-2026-Strong-Pass!';
+        $container = $this->command([
+            'docker', 'run', '--rm', '-d', '--platform', 'linux/amd64', '-p', '127.0.0.1::1433',
+            '-e', 'ACCEPT_EULA=Y', '-e', "MSSQL_SA_PASSWORD=$password", $image,
+        ]);
+        try {
+            $address = $this->command(['docker', 'port', $container, '1433/tcp']);
+            $server = '127.0.0.1,'.substr(strrchr($address, ':'), 1);
+            $until = microtime(true) + 120;
+            while (true) {
+                try {
+                    new \PDO("sqlsrv:Server=$server;Database=master;TrustServerCertificate=yes;LoginTimeout=2", 'sa', $password);
+                    $operation($server);
+
+                    return;
+                } catch (\PDOException $error) {
+                    if (microtime(true) >= $until) {
+                        throw new \RuntimeException('The campaign SQL Server container did not become ready', previous: $error);
+                    }
+                    sleep(1);
+                }
+            }
+        } finally {
+            $this->run(['docker', 'rm', '-f', $container]);
         }
     }
 }

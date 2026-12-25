@@ -38,7 +38,7 @@ jobs:
           php-version: '8.4'
           coverage: none
           tools: composer:v2
-          extensions: dom, mbstring, pdo_mysql
+          extensions: dom, mbstring, pdo_mysql, pdo_sqlsrv, sqlsrv
       - name: Select and validate campaign inputs
         env:
           GH_TOKEN: ${{ github.token }}
