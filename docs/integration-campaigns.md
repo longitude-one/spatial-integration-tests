@@ -59,8 +59,9 @@ release when the selected published versions cannot be installed together.
 
 The runner starts separate MySQL 8.4, MariaDB 11.8 and SQL Server 2022 services
 and records their image digests. SQL Server requires the `pdo_sqlsrv` and `sqlsrv`
-PHP extensions. A missing SQL Server connection, skipped SQL Server test or failed
-SQL Server assertion fails the campaign.
+PHP extensions and Microsoft ODBC Driver 18. The GitHub workflow installs all
+three; local runners must provide them. A missing SQL Server connection, a
+skipped SQL Server test or a failed SQL Server assertion fails the campaign.
 
 For a MariaDB failure at the `tests` stage, look for the `MariaDB` test suite,
 the fixture ID and the failing property or SQL operation
