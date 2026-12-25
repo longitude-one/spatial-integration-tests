@@ -15,6 +15,8 @@ namespace LongitudeOne\SpatialIntegrationTests\Campaign;
 
 class Runtime
 {
+    private const string SQLSERVER_PASSWORD = 'Integration-2026-Strong-Pass!';
+
     public static function decode(string $json): array
     {
         $data = json_decode($json, true, flags: \JSON_THROW_ON_ERROR);
@@ -100,6 +102,7 @@ class Runtime
             'php' => ['version' => \PHP_VERSION, 'extensions' => $extensions],
             'composer' => $this->command(['composer', '--version', '--no-ansi']),
             'docker' => trim($this->command(['docker', 'info', '--format', '{{.ServerVersion}}'])),
+            'sqlserver_odbc' => $this->command(['odbcinst', '-q', '-d', '-n', 'ODBC Driver 18 for SQL Server']),
         ];
     }
 
@@ -265,19 +268,27 @@ class Runtime
     {
         $this->withDatabase('mysql', $images['mysql'], function (string $mysqlDsn) use ($work, $images): void {
             $this->withDatabase('mariadb', $images['mariadb'], function (string $mariaDsn) use ($work, $images, $mysqlDsn): void {
-                $env = getenv();
-                unset($env['GH_TOKEN']);
-                $this->run(['composer', 'test-local'], $work, [
-                    ...$env,
-                    'MYSQL_DSN' => $mysqlDsn,
-                    'MYSQL_USER' => 'integration',
-                    'MYSQL_PASSWORD' => 'integration',
-                    'MARIADB_DSN' => $mariaDsn,
-                    'MARIADB_USER' => 'integration',
-                    'MARIADB_PASSWORD' => 'integration',
-                    'SPATIAL_AUDIT_MYSQL_IMAGE' => $images['mysql'],
-                    'SPATIAL_AUDIT_POSTGIS_IMAGE' => $images['postgis'],
-                ]);
+                $this->withSqlServer($images['sqlserver'], function (string $server) use ($work, $images, $mysqlDsn, $mariaDsn): void {
+                    $env = getenv();
+                    unset($env['GH_TOKEN']);
+                    $env = [
+                        ...$env,
+                        'MYSQL_DSN' => $mysqlDsn,
+                        'MYSQL_USER' => 'integration',
+                        'MYSQL_PASSWORD' => 'integration',
+                        'MARIADB_DSN' => $mariaDsn,
+                        'MARIADB_USER' => 'integration',
+                        'MARIADB_PASSWORD' => 'integration',
+                        'SQLSERVER_SERVER' => $server,
+                        'SQLSERVER_DSN' => "sqlsrv:Server=$server;Database=master;TrustServerCertificate=yes",
+                        'SQLSERVER_USER' => 'sa',
+                        'SQLSERVER_PASSWORD' => self::SQLSERVER_PASSWORD,
+                        'SPATIAL_AUDIT_MYSQL_IMAGE' => $images['mysql'],
+                        'SPATIAL_AUDIT_POSTGIS_IMAGE' => $images['postgis'],
+                    ];
+                    $this->run(['composer', 'test-local'], $work, $env);
+                    $this->run(['composer', 'test-sqlserver'], $work, $env);
+                });
             });
         });
     }
@@ -419,6 +430,43 @@ class Runtime
                 }
             }
             rmdir($directory);
+        }
+    }
+
+    private function withSqlServer(string $image, callable $operation): void
+    {
+        if (!\extension_loaded('pdo_sqlsrv') || !\extension_loaded('sqlsrv')) {
+            throw new \RuntimeException('SQL Server requires the pdo_sqlsrv and sqlsrv PHP extensions');
+        }
+        $password = self::SQLSERVER_PASSWORD;
+        $container = $this->command([
+            'docker', 'run', '--rm', '-d', '--platform', 'linux/amd64', '-p', '127.0.0.1::1433',
+            '-e', 'ACCEPT_EULA=Y', '-e', "MSSQL_SA_PASSWORD=$password", $image,
+        ]);
+        try {
+            $address = $this->command(['docker', 'port', $container, '1433/tcp']);
+            $server = '127.0.0.1,'.substr(strrchr($address, ':'), 1);
+            $until = microtime(true) + 120;
+            while (true) {
+                try {
+                    new \PDO("sqlsrv:Server=$server;Database=master;TrustServerCertificate=yes;LoginTimeout=2", 'sa', $password);
+                    $operation($server);
+
+                    return;
+                } catch (\PDOException $error) {
+                    if (microtime(true) >= $until) {
+                        try {
+                            $logs = $this->command(['docker', 'logs', '--tail', '30', $container]);
+                        } catch (\RuntimeException) {
+                            $logs = 'Container logs unavailable';
+                        }
+                        throw new \RuntimeException("The campaign SQL Server container did not become ready: {$error->getMessage()}\n$logs", previous: $error);
+                    }
+                    sleep(1);
+                }
+            }
+        } finally {
+            $this->run(['docker', 'rm', '-f', $container]);
         }
     }
 }

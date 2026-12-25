@@ -123,21 +123,26 @@ final class PreparedColumnTest extends TestCase
     public function testPdo(SpatialModelEnum $family): void
     {
         $database = NativeConnection::pdo();
+        $database->exec('DROP TABLE IF EXISTS #spatial');
         $database->exec(self::sql($family, self::CREATE));
-        $insert = $database->prepare(self::sql($family, self::INSERT));
-        $update = $database->prepare(self::sql($family, self::UPDATE));
-        $read = $database->prepare(self::READ);
-        foreach (self::sequence($family) as $index => [$parameter, $case]) {
-            $statement = 0 === $index ? $insert : $update;
-            $statement->bindValue(1, $parameter, null === $parameter ? DatabaseConnection::PARAM_NULL : DatabaseConnection::PARAM_STR);
-            $statement->execute();
-            $statement->closeCursor();
-            $read->execute();
-            $row = $read->fetch(DatabaseConnection::FETCH_ASSOC);
-            self::assertIsArray($row);
-            self::assertFalse($read->fetch());
-            $read->closeCursor();
-            self::assertStored($row, $family, $case);
+        try {
+            $insert = $database->prepare(self::sql($family, self::INSERT));
+            $update = $database->prepare(self::sql($family, self::UPDATE));
+            $read = $database->prepare(self::READ);
+            foreach (self::sequence($family) as $index => [$parameter, $case]) {
+                $statement = 0 === $index ? $insert : $update;
+                $statement->bindValue(1, $parameter, null === $parameter ? DatabaseConnection::PARAM_NULL : DatabaseConnection::PARAM_STR);
+                $statement->execute();
+                $statement->closeCursor();
+                $read->execute();
+                $row = $read->fetch(DatabaseConnection::FETCH_ASSOC);
+                self::assertIsArray($row);
+                self::assertFalse($read->fetch());
+                $read->closeCursor();
+                self::assertStored($row, $family, $case);
+            }
+        } finally {
+            $database->exec('DROP TABLE IF EXISTS #spatial');
         }
     }
 
@@ -151,6 +156,7 @@ final class PreparedColumnTest extends TestCase
     {
         $database = NativeConnection::sqlsrv();
         try {
+            sqlsrv_query($database, 'DROP TABLE IF EXISTS #spatial');
             $create = sqlsrv_query($database, self::sql($family, self::CREATE));
             self::assertIsResource($create);
             sqlsrv_free_stmt($create);
@@ -171,6 +177,7 @@ final class PreparedColumnTest extends TestCase
                 self::assertStored($row, $family, $case);
             }
         } finally {
+            sqlsrv_query($database, 'DROP TABLE IF EXISTS #spatial');
             sqlsrv_close($database);
         }
     }
