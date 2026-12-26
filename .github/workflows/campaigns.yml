@@ -1,5 +1,5 @@
 name: Integration campaigns
-run-name: Decoder #122 against published Encoder RC.4
+run-name: Encoder #72 against published Decoder 1.0.0
 'on':
   workflow_dispatch:
 permissions:
@@ -31,23 +31,23 @@ jobs:
       - name: Validate exact release candidates
         run: |
           set -euo pipefail
-          decoder="$RUNNER_TEMP/spatial-decoder"
-          decoder_sha=881de3624c991123f045b57d22c6addbcd68b4d3
-          git init -q "$decoder"
-          git -C "$decoder" fetch --no-tags https://github.com/longitude-one/spatial-decoder.git refs/pull/122/head
-          test "$(git -C "$decoder" rev-parse FETCH_HEAD)" = "$decoder_sha"
-          git -C "$decoder" switch --create candidate "$decoder_sha"
+          encoder="$RUNNER_TEMP/spatial-encoder"
+          encoder_sha=56427e6ce29c505a016d446653ad3e96385a1513
+          git init -q "$encoder"
+          git -C "$encoder" fetch --no-tags https://github.com/longitude-one/spatial-encoder.git refs/pull/72/head
+          test "$(git -C "$encoder" rev-parse FETCH_HEAD)" = "$encoder_sha"
+          git -C "$encoder" switch --create candidate "$encoder_sha"
           mkdir -p build/release
-          php campaigns/release.php "$decoder" "$decoder_sha" 1.0.0 build/release/candidates.json
-          jq -e --arg sha "$decoder_sha" '
+          php campaigns/release.php "$encoder" "$encoder_sha" 1.0.0 build/release/candidates.json
+          jq -e --arg sha "$encoder_sha" '
             .status == "success" and .stage == "complete"
-            and .dependencies["longitude-one/spatial-decoder"] == {version:"1.0.0",reference:$sha}
-            and .dependencies["longitude-one/spatial-encoder"] == {version:"1.0.0-RC.4",reference:"f4d0dd331ab18ae1cf3cde2ee2cf3284bf91669a"}
-            and (.selected["longitude-one/spatial-encoder"] | has("repository") | not)
+            and .dependencies["longitude-one/spatial-encoder"] == {version:"1.0.0",reference:$sha}
+            and .dependencies["longitude-one/spatial-decoder"] == {version:"1.0.0",reference:"881de3624c991123f045b57d22c6addbcd68b4d3"}
+            and (.selected["longitude-one/spatial-decoder"] | has("repository") | not)
           ' build/release/candidates.json
       - name: Publish campaign report
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: decoder-122-gate
+          name: encoder-72-gate-${{ github.run_attempt }}
           path: build/release/candidates.json
