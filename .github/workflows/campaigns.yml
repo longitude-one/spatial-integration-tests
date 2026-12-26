@@ -37,10 +37,12 @@ jobs:
           encoder_sha=56427e6ce29c505a016d446653ad3e96385a1513
           git init -q "$decoder"
           git init -q "$encoder"
-          git -C "$decoder" fetch --no-tags --depth=1 https://github.com/longitude-one/spatial-decoder.git refs/pull/122/head
-          git -C "$encoder" fetch --no-tags --depth=1 https://github.com/longitude-one/spatial-encoder.git refs/pull/72/head
+          git -C "$decoder" fetch --no-tags https://github.com/longitude-one/spatial-decoder.git refs/pull/122/head
+          git -C "$encoder" fetch --no-tags https://github.com/longitude-one/spatial-encoder.git refs/pull/72/head
           test "$(git -C "$decoder" rev-parse FETCH_HEAD)" = "$decoder_sha"
           test "$(git -C "$encoder" rev-parse FETCH_HEAD)" = "$encoder_sha"
+          git -C "$decoder" switch --create candidate "$decoder_sha"
+          git -C "$encoder" switch --create candidate "$encoder_sha"
           mkdir -p build/release
           php campaigns/release.php "$decoder" "$decoder_sha" 1.0.0 build/release/candidates.json \
             --with-candidate "$encoder" "$encoder_sha" 1.0.0
