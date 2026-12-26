@@ -1,33 +1,15 @@
 name: Integration campaigns
-run-name: Integration campaign · ${{ inputs.campaign || (github.event.schedule == '41 3 * * 1' && 'weekly' || 'nightly') }}
+run-name: Stable candidates · Decoder #122 and Encoder #72
 'on':
-  schedule:
-    - cron: '23 2 * * *'
-    - cron: '41 3 * * 1'
   workflow_dispatch:
-    inputs:
-      campaign:
-        description: Campaign to run
-        required: true
-        type: choice
-        options:
-          - nightly
-          - weekly
-      force:
-        description: Run tests even when inputs match the last success
-        type: boolean
-        default: false
 permissions:
   contents: read
   actions: read
-concurrency:
-  group: integration-campaign-${{ github.ref }}-${{ inputs.campaign || (github.event.schedule == '41 3 * * 1' && 'weekly' || 'nightly') }}
 jobs:
   campaign:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
-      CAMPAIGN: ${{ inputs.campaign || (github.event.schedule == '41 3 * * 1' && 'weekly' || 'nightly') }}
       COMPOSER_NO_INTERACTION: '1'
     steps:
       - uses: actions/checkout@v7
@@ -46,18 +28,25 @@ jobs:
           sudo apt-get update
           sudo env ACCEPT_EULA=Y apt-get install -y msodbcsql18
           odbcinst -q -d
-      - name: Select and validate campaign inputs
-        env:
-          GH_TOKEN: ${{ github.token }}
-          FORCE: ${{ inputs.force }}
+      - name: Validate exact release candidates
         run: |
-          args=("$CAMPAIGN" --github-history)
-          if [[ "$FORCE" == "true" || "$GITHUB_RUN_ATTEMPT" -gt 1 ]]; then args+=(--force); fi
-          php campaigns/run.php "${args[@]}"
+          set -euo pipefail
+          decoder="$RUNNER_TEMP/spatial-decoder"
+          encoder="$RUNNER_TEMP/spatial-encoder"
+          decoder_sha=881de3624c991123f045b57d22c6addbcd68b4d3
+          encoder_sha=56427e6ce29c505a016d446653ad3e96385a1513
+          git init -q "$decoder"
+          git init -q "$encoder"
+          git -C "$decoder" fetch --no-tags --depth=1 https://github.com/longitude-one/spatial-decoder.git refs/pull/122/head
+          git -C "$encoder" fetch --no-tags --depth=1 https://github.com/longitude-one/spatial-encoder.git refs/pull/72/head
+          test "$(git -C "$decoder" rev-parse FETCH_HEAD)" = "$decoder_sha"
+          test "$(git -C "$encoder" rev-parse FETCH_HEAD)" = "$encoder_sha"
+          mkdir -p build/release
+          php campaigns/release.php "$decoder" "$decoder_sha" 1.0.0 build/release/candidates.json \
+            --with-candidate "$encoder" "$encoder_sha" 1.0.0
       - name: Publish campaign report
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: campaign-${{ env.CAMPAIGN }}
-          path: build/campaigns/${{ env.CAMPAIGN }}.json
-          overwrite: true
+          name: stable-candidates-report
+          path: build/release/candidates.json
